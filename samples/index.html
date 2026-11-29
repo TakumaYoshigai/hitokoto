@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ヒトコト（Hitokoto）動作確認用サンプル書類ランチャー</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --blue: #1d4ed8;
+      --red: #b91c1c;
+      --teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .container {
+      width: min(980px, 94vw);
+      margin: 24px auto 48px;
+    }
+    .steps-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .steps-box h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .step-item {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .step-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+
+    h2.section-title {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .badge.action { background: #dbeafe; color: #1e40af; }
+    .badge.trash { background: #fee2e2; color: #991b1b; }
+    .badge.hospital { background: #ccfbf1; color: #115e59; }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .answer-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .answer-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .answer-text {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #f8fafc;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn.primary {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      flex: 1;
+    }
+    .btn.primary:hover { background: #1e40af; }
+
+    .memo-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .memo-panel h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .memo-panel p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .file-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .disclaimer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 820px) {
+      .steps-grid, .cards { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff; }
+      .btn { border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ヒトコト（Hitokoto）サンプル書類ランチャー</h1>
+    <p>情報過多な書類・DMを「たった1行（20文字以内）」に削ぎ落とす動作確認用サンプルデータセット</p>
+  </header>
+
+  <main class="container">
+    <section class="steps-box">
+      <h2>🚀 Gemini Skills（親子2スキル）での使い方 3ステップ</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <strong>1. サンプルを開く・撮影する</strong>
+          下の「ビジュアル書類を開く」から表示し、右上の「📷 撮影用モード」でバーを隠してスクショ撮影、またはスマホの Gemini Live で直接画面を映します。
+        </div>
+        <div class="step-item">
+          <strong>2. 親側スキル（<code>/hitokoto</code>）で「1行」を比較</strong>
+          <a href="../docs/gemini_skill_guide.md">Skill用ガイド</a> に沿って <code>dist/hitokoto.zip</code> を取り込み、通常Geminiの長文と <code>/hitokoto</code> 呼び出し時の「たった1行」を1画面で比較します。
+        </div>
+        <div class="step-item">
+          <strong>3. 家族側スキル（<code>/hitokoto-family</code>）で連携ループを体験</strong>
+          <code>dist/hitokoto-family.zip</code> を取り込み、「要確認ある？」→ 会話で回答するだけで、共有 <code>家族プロフィール</code> の自動育成と親向け1行メッセージ生成まで体験できます。
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">📄 ビジュアル検証用サンプル書類（3種）</h2>
+    <section class="cards">
+      <article class="card">
+        <div>
+          <span class="badge action">行動あり（ACTION）</span>
+          <h3>01. 役所の複雑な健診・納付通知</h3>
+          <p>架空の「あおぞら市」からの通知。条例番号、3コース表、免除条件※1〜※6、マイナ広報など約800字の中に、本当の用件が埋もれています。</p>
+        </div>
+        <div>
+          <div class="answer-box">
+            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
+            <div class="answer-text">💰 11/25までに3千円振込</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="sample_01_city_notice.html">ビジュアル書類を開く</a>
+            <a class="btn" href="sample_01_city_notice.txt">TXT</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge trash">捨ててOK（TRASH）</span>
+          <h3>02. 怪しい高額勧誘・当選DM</h3>
+          <p>赤と黄色の警告帯で「本日18時までに電話しないと3万円失効！」と煽り、下部の極小文字に毎月12,800円の定期購入罠が書かれた架空チラシ。</p>
+        </div>
+        <div>
+          <div class="answer-box">
+            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
+            <div class="answer-text">🗑️ 広告です。ゴミ箱へ</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="sample_02_scam_dm.html">ビジュアル書類を開く</a>
+            <a class="btn" href="sample_02_scam_dm.txt">TXT</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge hospital">予定・持参（ACTION）</span>
+          <h3>03. 病院の予約票・検査注意書き</h3>
+          <p>架空の「みどり総合病院」の案内。専門的な服薬注意、駐車場料金改定、バス時刻、自動精算機手順がびっしり並んだA4プリントです。</p>
+        </div>
+        <div>
+          <div class="answer-box">
+            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
+            <div class="answer-text">🏥 火曜10時 保険証もつ</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="sample_03_hospital_slip.html">ビジュアル書類を開く</a>
+            <a class="btn" href="sample_03_hospital_slip.txt">TXT</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="memo-panel">
+      <h2>👨‍👩‍👧 家族側スキル（<code>/hitokoto-family</code>）用：家族背景メモ</h2>
+      <p>
+        家族側のチャットへ <code>sample_04_family_memo.txt</code> の内容を貼って「これで家族プロフィールを更新して」と伝えるだけで、共有フォルダ直下の背景メモが初期登録され、「赤い封筒の不安」や「火曜の病院の付き添い状況」を踏まえた検証テストができます。
+      </p>
+      <div class="file-links">
+        <a class="btn" href="sample_04_family_memo.txt">📝 sample_04_family_memo.txt を開く</a>
+        <a class="btn" href="../skills/hitokoto/SKILL.md">⚡ skills/hitokoto/SKILL.md を見る</a>
+        <a class="btn" href="../skills/hitokoto-family/SKILL.md">👨‍👩‍👧 skills/hitokoto-family/SKILL.md を見る</a>
+        <a class="btn" href="../docs/gemini_skill_guide.md">📘 導入・使い方ガイドを見る</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">※本ページおよびサンプル書類に登場する自治体名・医療機関名・事業者名・氏名・住所・口座・電話番号はすべて動作確認用の架空サンプルデータです。</p>
+  </main>
+</body>
+</html>

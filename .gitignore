@@ -1,0 +1,15 @@
+# OS・エディタ生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 環境変数・ログファイル
+.env
+.env.local
+.env.*.local
+*.log
+
+# ローカル専用ファイル・個人用ルール
+.local/
+.agents/rules/local.md
+.agents/rules/*.local.md
