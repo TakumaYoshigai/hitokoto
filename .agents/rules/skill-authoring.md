@@ -36,4 +36,4 @@ description: "skills/ 配下の SKILL.md や references を編集する際の設
 
 - `skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` は、常に完全一致（同一バイト内容）に保つこと。
 - 共有フォルダ命名規約（`ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有`、親フォルダ直下の `家族プロフィール_[呼び名]`、日別サブフォルダ `YYYY-MM-DD/`、接頭辞 `【要確認】` / `【ログ】`）を変更する場合は、両 `SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させる。
-- `skills/` 配下を編集したあとは、必ず `.agents/skills/build-skill-packages/scripts/build_and_verify.ps1` を実行し、`dist/hitokoto.zip` と `dist/hitokoto-family.zip` を再生成・検証すること。
+- `skills/` 配下を編集したあとは、必ず `.agents/skills/build-skill-packages/scripts/build_and_verify.ps1`（Linux / macOS 環境では `python3 .agents/skills/build-skill-packages/scripts/build_and_verify.py`）を実行し、POSIX 互換パスでのビルドと整合性検証が PASS することを確認すること（`dist/` は Git 管理外・Releases 配布のためコミットしない）。

@@ -13,3 +13,6 @@ desktop.ini
 .local/
 .agents/rules/local.md
 .agents/rules/*.local.md
+
+# ビルド生成物（配布用 ZIP は GitHub Releases で自動ビルド・配布）
+dist/

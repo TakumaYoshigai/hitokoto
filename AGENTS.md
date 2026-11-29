@@ -9,12 +9,13 @@
 - `skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` は、常に完全一致（同一内容）に保つこと。
 - 共有フォルダ命名規約（`ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有`、親フォルダ直下の `家族プロフィール_[呼び名]`、日別サブフォルダ `YYYY-MM-DD/`、ドキュメント接頭辞 `【要確認】` / `【ログ】`）を変更する場合は、`skills/hitokoto/SKILL.md`・`skills/hitokoto-family/SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させること。
 
-## 配布用 ZIP パッケージの更新と検証
+## 配布用 ZIP パッケージのビルドと検証
 
-- `skills/hitokoto/` または `skills/hitokoto-family/` を編集したら、対応する `dist/hitokoto.zip` / `dist/hitokoto-family.zip` を必ず再生成すること。
+- `dist/` は `.gitignore` 対象（Git 管理外）とし、配布用 ZIP は `v*` タグの GitHub Actions（`.github/workflows/release.yml`）で自動ビルド・検証して GitHub Releases へ添付する。
+- `skills/hitokoto/` または `skills/hitokoto-family/` を編集したら、必ず `python3 .agents/skills/build-skill-packages/scripts/build_and_verify.py`（Windows では `.agents/skills/build-skill-packages/scripts/build_and_verify.ps1`）を実行し、ビルドと整合性検証がすべて PASS することを確認すること（生成した `dist/*.zip` はコミットしない）。
 - ZIP のエントリパスは `hitokoto/SKILL.md`、`hitokoto/references/...`（および `hitokoto-family/SKILL.md`、`hitokoto-family/references/...`）のように各スキルフォルダをルートとし、POSIX 互換のスラッシュ区切り（`/`）を使うこと。
 - OS 生成ファイル（`.DS_Store`、`Thumbs.db`、`desktop.ini`）や Git 管理対象外のローカルファイルを ZIP に混入させないこと。
-- 再生成後は ZIP 内エントリ一覧を確認し、実ファイル構成と一致することを検証すること。
+- ビルド時は ZIP 内エントリ一覧・サイズ・SHA-256 が実ファイル構成と一致することを検証すること。
 
 ## 設計不変条件とプライバシー保護
 

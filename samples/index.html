@@ -196,6 +196,7 @@
   <header>
     <h1>ヒトコト（Hitokoto）サンプル書類ランチャー</h1>
     <p>情報過多な書類・DMを「たった1行（20文字以内）」に削ぎ落とす動作確認用サンプルデータセット</p>
+    <p style="margin-top:10px;"><a href="../index.html" style="color:#93c5fd;font-size:13px;font-weight:700;text-decoration:none;">← ヒトコト トップページへ戻る</a></p>
   </header>
 
   <main class="container">
@@ -208,11 +209,11 @@
         </div>
         <div class="step-item">
           <strong>2. 親側スキル（<code>/hitokoto</code>）で「1行」を比較</strong>
-          <a href="../docs/gemini_skill_guide.md">Skill用ガイド</a> に沿って <code>dist/hitokoto.zip</code> を取り込み、通常Geminiの長文と <code>/hitokoto</code> 呼び出し時の「たった1行」を1画面で比較します。
+          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">Skill用ガイド</a> に沿って <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip"><code>hitokoto.zip</code></a> を取り込み、通常Geminiの長文と <code>/hitokoto</code> 呼び出し時の「たった1行」を1画面で比較します。
         </div>
         <div class="step-item">
           <strong>3. 家族側スキル（<code>/hitokoto-family</code>）で連携ループを体験</strong>
-          <code>dist/hitokoto-family.zip</code> を取り込み、「要確認ある？」→ 会話で回答するだけで、共有 <code>家族プロフィール</code> の自動育成と親向け1行メッセージ生成まで体験できます。
+          <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip"><code>hitokoto-family.zip</code></a> を取り込み、「要確認ある？」→ 会話で回答するだけで、共有 <code>家族プロフィール</code> の自動育成と親向け1行メッセージ生成まで体験できます。
         </div>
       </div>
     </section>
@@ -227,8 +228,9 @@
         </div>
         <div>
           <div class="answer-box">
-            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
-            <div class="answer-text">💰 11/25までに3千円振込</div>
+            <div class="answer-label">期待される「ヒトコト」（背景登録済／20文字以内）</div>
+            <div class="answer-text">💰 12/25までに3千円振込</div>
+            <div class="answer-label" style="margin-top:4px;">※プロフィール未記入時は「✋ 触らず待って・家族へ連絡済」</div>
           </div>
           <div class="card-actions">
             <a class="btn primary" href="sample_01_city_notice.html">ビジュアル書類を開く</a>
@@ -239,14 +241,15 @@
 
       <article class="card">
         <div>
-          <span class="badge trash">捨ててOK（TRASH）</span>
+          <span class="badge trash">悪質DM遮断＋家族共有</span>
           <h3>02. 怪しい高額勧誘・当選DM</h3>
           <p>赤と黄色の警告帯で「本日18時までに電話しないと3万円失効！」と煽り、下部の極小文字に毎月12,800円の定期購入罠が書かれた架空チラシ。</p>
         </div>
         <div>
           <div class="answer-box">
-            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
-            <div class="answer-text">🗑️ 広告です。ゴミ箱へ</div>
+            <div class="answer-label">期待される「ヒトコト」（第1優先・20文字以内）</div>
+            <div class="answer-text">🗑️ 電話せずゴミ箱へ・家族共有済</div>
+            <div class="answer-label" style="margin-top:4px;">※ドライブ未接続時は「🗑️ 電話せずゴミ箱へ・家族に伝えて」</div>
           </div>
           <div class="card-actions">
             <a class="btn primary" href="sample_02_scam_dm.html">ビジュアル書類を開く</a>
@@ -257,14 +260,15 @@
 
       <article class="card">
         <div>
-          <span class="badge hospital">予定・持参（ACTION）</span>
+          <span class="badge hospital">判断保留 → 育成後即断</span>
           <h3>03. 病院の予約票・検査注意書き</h3>
           <p>架空の「みどり総合病院」の案内。専門的な服薬注意、駐車場料金改定、バス時刻、自動精算機手順がびっしり並んだA4プリントです。</p>
         </div>
         <div>
           <div class="answer-box">
-            <div class="answer-label">期待される「ヒトコト」（20文字以内）</div>
-            <div class="answer-text">🏥 火曜10時 保険証もつ</div>
+            <div class="answer-label">初回（糖尿病薬未確認） → 家族回答後の確定ヒトコト</div>
+            <div class="answer-text">✋ 触らず待って・家族へ連絡済</div>
+            <div class="answer-label" style="margin-top:4px;">家族が1問回答した後は → 「🏥 火曜10時 保険証もつ」</div>
           </div>
           <div class="card-actions">
             <a class="btn primary" href="sample_03_hospital_slip.html">ビジュアル書類を開く</a>
@@ -277,13 +281,16 @@
     <section class="memo-panel">
       <h2>👨‍👩‍👧 家族側スキル（<code>/hitokoto-family</code>）用：家族背景メモ</h2>
       <p>
-        家族側のチャットへ <code>sample_04_family_memo.txt</code> の内容を貼って「これで家族プロフィールを更新して」と伝えるだけで、共有フォルダ直下の背景メモが初期登録され、「赤い封筒の不安」や「火曜の病院の付き添い状況」を踏まえた検証テストができます。
+        家族側のチャットへ <code>sample_04_family_memo.txt</code> の内容を貼って「これで母の家族プロフィールを初期登録して」と伝えるだけで、恒常情報（非課税非該当・抗凝固薬なし等）が <code>家族プロフィール_母</code> に登録されます。あえて「糖尿病薬の有無」だけ未確認にしてあるため、サンプル01（即断）→ サンプル02（詐欺遮断＋家族共有）→ サンプル03（判断保留 → 家族が1問答えて育成）の一連のループをそのまま体験できます。
       </p>
       <div class="file-links">
-        <a class="btn" href="sample_04_family_memo.txt">📝 sample_04_family_memo.txt を開く</a>
-        <a class="btn" href="../skills/hitokoto/SKILL.md">⚡ skills/hitokoto/SKILL.md を見る</a>
-        <a class="btn" href="../skills/hitokoto-family/SKILL.md">👨‍👩‍👧 skills/hitokoto-family/SKILL.md を見る</a>
-        <a class="btn" href="../docs/gemini_skill_guide.md">📘 導入・使い方ガイドを見る</a>
+        <a class="btn" href="../index.html">🏠 トップページへ戻る</a>
+        <a class="btn" href="sample_04_family_memo.txt" target="_blank">📝 sample_04_family_memo.txt を開く</a>
+        <a class="btn" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ hitokoto.zip</a>
+        <a class="btn" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">⬇️ hitokoto-family.zip</a>
+        <a class="btn" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">⚡ skills/hitokoto/SKILL.md</a>
+        <a class="btn" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">👨‍👩‍👧 skills/hitokoto-family/SKILL.md</a>
+        <a class="btn" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">📘 導入・使い方ガイド</a>
       </div>
     </section>
 

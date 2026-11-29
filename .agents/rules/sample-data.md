@@ -18,7 +18,7 @@ description: "samples/ 配下の検証用サンプル書類・ランチャーを
 
 ## 3. `samples/index.html` との同期
 
-- 各サンプルを変更した場合は、`samples/index.html` 上の「期待されるヒトコト（20文字以内）」・概要説明・ファイルリンク（`../docs/gemini_skill_guide.md`、`../skills/...`、`dist/*.zip` 表記など）が実態と一致しているか確認・更新すること。
+- 各サンプルを変更した場合は、`samples/index.html` 上の「期待されるヒトコト（20文字以内）」・概要説明・ファイルリンク（`../index.html`、GitHub Releases の ZIP ダウンロードリンク等）が実態と一致しているか確認・更新すること。
 
 ## 4. 撮影・印刷互換の維持
 

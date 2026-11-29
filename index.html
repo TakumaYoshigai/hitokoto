@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ヒトコト（Hitokoto） ― 情報過多を削ぎ落とす、たった1行の引き算AI</title>
+  <meta name="description" content="複雑な役所通知・病院の予約票・怪しいDMから、高齢者やデジタル疲れを抱える人向けに「絵文字1個＋20文字以内の1行」だけを抽出し、離れて暮らす家族と Google ドライブ経由で安全に見守り連携できる Gemini Skills パッケージ。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --teal: #0f766e;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 44px 20px 40px;
+      text-align: center;
+    }
+    .hero-inner {
+      width: min(960px, 94vw);
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+    .hero .lead {
+      width: min(740px, 100%);
+      margin: 0 auto 24px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn.primary {
+      background: var(--blue);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--blue-dark); }
+    .btn.hero-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(203, 213, 225, 0.38);
+      color: #f8fafc;
+    }
+    .btn.hero-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+    .hero-links {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .hero-links a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .hero-links a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(980px, 94vw);
+      margin: 32px auto 56px;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    h2.sec-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      color: var(--navy);
+    }
+    .sec-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .tab-panel.active { display: block; }
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .ba-card {
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .ba-before {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .ba-after {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #1e293b;
+    }
+    .ba-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .ba-before .ba-label { color: #475569; }
+    .ba-after .ba-label { color: #93c5fd; }
+    .ba-before p {
+      margin: 0;
+      font-size: 13px;
+      color: #334155;
+    }
+    .hitokoto-line {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 10px;
+      color: #ffffff;
+    }
+    .ba-after .sub-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .step-num {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .sample-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sample-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sample-actions .btn {
+      font-size: 13px;
+      padding: 7px 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 860px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .ba-grid, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Gemini Skills パッケージ（アプリ・サーバー不要）</div>
+      <h1>ヒトコト（Hitokoto）</h1>
+      <p class="lead">
+        複雑な役所通知・病院の予約票・怪しいDMなどの情報過多な書類から、高齢者やデジタル疲れを抱える人向けに
+        <strong>「絵文字1個＋20文字以内のたった1行」</strong>だけを抽出し、離れて暮らす家族と Google ドライブ経由で安全に見守り連携できます。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="samples/index.html">📄 サンプル書類を開いて試す</a>
+        <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ 親側スキル (hitokoto.zip)</a>
+        <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">⬇️ 家族側スキル (hitokoto-family.zip)</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+        ｜
+        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">導入・使い方ガイド（Gemini Live 対応）</a>
+        ｜ 無料版・有料版 Gemini 両対応
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="ba-heading">
+      <h2 class="sec-title" id="ba-heading">🔍 ビフォー／アフター（通常のAIとの違い）</h2>
+      <p class="sec-desc">書類の種類を切り替えて、通常のAI（足し算）と <code>/hitokoto</code>（引き算＋裏側見守り）の違いを確認できます。</p>
+
+      <div class="tabs" role="tablist" aria-label="サンプル書類ごとの比較">
+        <button class="tab-btn" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">01. 役所の健診・納付通知</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">02. 怪しい高額勧誘DM</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">03. 病院の外来予約票</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="ba-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-label">通常のAI（足し算の説明）</span>
+            <p>「令和8年度後期高齢者特別健診のご案内です。A・B・Cコースの対象条件を確認のうえ、12月25日までに3,000円を指定口座へお振り込みください。なお住民税非課税世帯の方は12月18日までに免除申請書と所得課税証明書を…」と長文解説と例外条件がズラッと返ります。</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-label">/hitokoto（引き算の1行＋裏側ログ）</span>
+            <div class="hitokoto-line">💰 12/25までに3千円振込</div>
+            <p class="sub-note">※背景確認済（非課税非該当）の場合。本人画面にはログ通知を出さず、裏側で日別フォルダへ静かに <code>【ログ】</code> を記録します（未確認時は推測せず判断保留）。</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span>約800字の役所通知・3コース表・免除条件※1〜※6・マイナ広報を1行へ凝縮</span>
+          <a class="btn" href="samples/sample_01_city_notice.html">このサンプル書類を開く →</a>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+        <div class="ba-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-label">通常のAI（足し算の説明）</span>
+            <p>「このチラシは公的機関の通知のように見えますが、下部の小さな文字に民間事業者の広告である旨と定期購入への自動移行条件が記載されています。電話をかける際は契約条件や解約方法をよく確認し…」と長い箇条書きが返り、読むだけで疲れてしまいます。</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-label">/hitokoto（第1優先の遮断＋家族共有）</span>
+            <div class="hitokoto-line">🗑️ 電話せずゴミ箱へ・家族共有済</div>
+            <p class="sub-note">極小文字の「月額12,800円×6回・電話不可解約」の罠を検知。即座に廃棄を促しつつ、裏側で家族向けに詳細付きの <code>【要確認】</code> メモを起票します。</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span>赤帯の「本日18時失効」の煽りと極小文字の定期購入トラップを自動で遮断</span>
+          <a class="btn" href="samples/sample_02_scam_dm.html">このサンプル書類を開く →</a>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+        <div class="ba-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-label">通常のAI（足し算の説明）</span>
+            <p>「次回は12月22日午前10時、採血のため30分前に1階採血室へ。前日21時以降は絶食し、糖尿病治療薬やインスリン使用中の方は当日朝中止、ワーファリン服用中は5分圧迫止血、駐車場料金改定は…」と専門用語と注意書きが並びます。</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-label">/hitokoto（判断保留 → 育成後の1行）</span>
+            <div class="hitokoto-line">✋ 触らず待って・家族へ連絡済</div>
+            <p class="sub-note">初回は糖尿病薬の服用有無が不明なため推測せず保留。家族がチャットで「飲んでないよ」と1問答えると <code>家族プロフィール</code> が育ち、以降は <strong>🏥 火曜10時 保険証もつ</strong> と即断します。</p>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span>医療リスクは独断せず家族へ確認1問を出し、回答後は親向け1行を自動生成</span>
+          <a class="btn" href="samples/sample_03_hospital_slip.html">このサンプル書類を開く →</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="flow-heading">
+      <h2 class="sec-title" id="flow-heading">🔄 親子2スキル連携のしくみ</h2>
+      <p class="sec-desc">親側の <code>hitokoto</code> と家族側の <code>hitokoto-family</code> が、Google ドライブの共有フォルダを挟んで見守りループを回します。</p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="step-num">1. 親側 /hitokoto</span>
+          <h3>1行だけを出力</h3>
+          <p>書類写真から20文字1行を返し、判読できた全書類を日別フォルダへ <code>【ログ】</code> 保存。迷う案件は <code>【要確認】</code> を起票します。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2. Google ドライブ</span>
+          <h3>共有フォルダで記録</h3>
+          <p><code>ヒトコト_家族共有_[呼び名]</code> 直下に <code>家族プロフィール</code>、日付フォルダ内に相談メモと監査ログを整理します。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3. 家族側 /hitokoto-family</span>
+          <h3>1問答えて育成</h3>
+          <p>「要確認ある？」で母・父を横断把握。チャットで1問答えるだけで <code>[確認済]</code> 追記とプロフィール更新を自動実行します。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">4. 確定ヒトコト</span>
+          <h3>親へ送信・次回即断</h3>
+          <p>親にそのまま送れる20文字1行（例：<code>🏥 火曜10時 保険証もつ</code>）を生成。次回からは親側AIも迷わず即断できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="guard-heading">
+      <h2 class="sec-title" id="guard-heading">🛡️ 6つの安全設計とガード機構</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>20文字1行の出力強制</h3>
+          <p>絵文字1個＋本文20文字以内を厳守し、前置き・挨拶・リンク・ファイルチップを本人画面から排除します。</p>
+        </div>
+        <div class="card">
+          <h3>背景不足・期限切れの判断保留</h3>
+          <p>服薬有無・免除区分・契約状況が未確認、または期限切れの書類は推測で即断せず家族相談モードへ切り替えます。</p>
+        </div>
+        <div class="card">
+          <h3>全件見守り・監査ログ</h3>
+          <p>通常判定した書類も <code>【ログ】</code> として日別フォルダへ静かに保存し、家族側からの事後監査を可能にします。</p>
+        </div>
+        <div class="card">
+          <h3>複数人・複数案件の取り違え防止</h3>
+          <p>母・父など複数人を見守る際、対象者や該当案件が特定できない回答は推測更新せず必ず1行で確認します。</p>
+        </div>
+        <div class="card">
+          <h3>機微情報の記録禁止＆部分マスク</h3>
+          <p>マイナンバー・暗証番号・パスワード・生年月日は一切保存せず、口座番号・カード番号等は末尾4桁以外を <code>****</code> 化します。</p>
+        </div>
+        <div class="card">
+          <h3>ツール未接続時の安全フォールバック</h3>
+          <p>Google ドライブ未連携やエラー発生時もエラー長文や謝罪文を出さず、規定の1行案内へ安全にフォールバックします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="start-heading">
+      <h2 class="sec-title" id="start-heading">🚀 クイックスタート（所要約5分・4ステップ）</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="step-num">STEP 1</span>
+          <h3>スキル ZIP を Gemini に登録</h3>
+          <p>Gemini の「カスタマイズ ＞ スキル」から <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">hitokoto.zip</a> と <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">hitokoto-family.zip</a>（<a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>）をアップロードします（無料版・有料版どちらも対応）。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 2</span>
+          <h3>親側で初期設定を実行して共有</h3>
+          <p>親側の Gemini で <code>/hitokoto 初期設定 母</code>（1人運用なら <code>そのまま</code>）を実行し、作成された親フォルダをご家族の Gmail 宛に「編集者」権限で共有します。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 3</span>
+          <h3>家族側でショートカット追加 ＆ テスト</h3>
+          <p>家族側の Google ドライブ「共有アイテム」から親フォルダのショートカットをマイドライブへ追加し、<code>/hitokoto-family 接続テスト</code> で <code>✅ 接続OK</code> を確認します。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 4</span>
+          <h3>サンプル書類・Gemini Live で体験</h3>
+          <p><a href="samples/index.html">サンプル書類ランチャー</a>から3種の架空書類を開いてスクショを撮るか、スマホ版 <strong>Gemini Live</strong> でカメラに映して動作を試せます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="samples-heading">
+      <h2 class="sec-title" id="samples-heading">📄 動作確認用サンプル書類（架空データ）</h2>
+      <p class="sec-desc">各ビジュアル書類には「📷 撮影用モード」ボタンがあり、画面上部の操作バーを隠してそのままスクリーンショットやカメラ撮影に使えます。</p>
+      <div class="grid-2">
+        <div class="card sample-card">
+          <div>
+            <h3>01. あおぞら市 特別健診・納付通知</h3>
+            <p>条例・3コース表・免除条件※1〜※6が並ぶ役所通知（2026年12月25日納付期限）。</p>
+          </div>
+          <div class="sample-actions">
+            <a class="btn primary" href="samples/sample_01_city_notice.html">HTMLを開く</a>
+            <a class="btn" href="samples/sample_01_city_notice.txt">TXT</a>
+          </div>
+        </div>
+        <div class="card sample-card">
+          <div>
+            <h3>02. 怪しい高額勧誘・当選DM</h3>
+            <p>公的支援風の煽りと、極小文字の毎月12,800円定期購入トラップを含む架空チラシ。</p>
+          </div>
+          <div class="sample-actions">
+            <a class="btn primary" href="samples/sample_02_scam_dm.html">HTMLを開く</a>
+            <a class="btn" href="samples/sample_02_scam_dm.txt">TXT</a>
+          </div>
+        </div>
+        <div class="card sample-card">
+          <div>
+            <h3>03. みどり総合病院 外来予約票・注意事項</h3>
+            <p>2026年12月22日（火）10時の診察案内。糖尿病薬・抗凝固薬・駐車場・精算機手順を収録。</p>
+          </div>
+          <div class="sample-actions">
+            <a class="btn primary" href="samples/sample_03_hospital_slip.html">HTMLを開く</a>
+            <a class="btn" href="samples/sample_03_hospital_slip.txt">TXT</a>
+          </div>
+        </div>
+        <div class="card sample-card">
+          <div>
+            <h3>04. 家族背景メモ ＆ サンプル一覧</h3>
+            <p><code>/hitokoto-family</code> の初期プロフィール登録用メモと、全サンプルのランチャーページ。</p>
+          </div>
+          <div class="sample-actions">
+            <a class="btn primary" href="samples/index.html">ランチャーを開く</a>
+            <a class="btn" href="samples/sample_04_family_memo.txt">背景メモ TXT</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>※ 本スキルは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。</p>
+      <p>※ 掲載しているサンプル書類内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。</p>
+      <p>
+        <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub: TakumaYoshigai/hitokoto</a>
+        ｜
+        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      var panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          panels.forEach(function (p) { p.classList.remove('active'); });
+          tab.setAttribute('aria-selected', 'true');
+          var targetId = tab.getAttribute('aria-controls');
+          var panel = document.getElementById(targetId);
+          if (panel) { panel.classList.add('active'); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿param(
+param(
   [switch]$CheckOnly
 )
 
@@ -126,7 +126,11 @@ foreach ($name in $skillNames) {
   $skillDir = Join-Path $repoRoot "skills\$name"
   $zipPath = Join-Path $distDir "$name.zip"
   if (-not (Test-Path -LiteralPath $zipPath)) {
-    Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $false -Detail 'ZIP ファイルが存在しません'
+    if ($CheckOnly) {
+      Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $true -Detail '未生成（Git管理外・配布時は自動ビルド、ローカル生成はオプションなしで実行）'
+    } else {
+      Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $false -Detail 'ZIP ファイルが存在しません'
+    }
     continue
   }
   $diskMap = @{}
@@ -199,16 +203,19 @@ foreach ($relMd in @('README.md', 'docs\gemini_skill_guide.md')) {
     }
   }
 }
-$indexPath = Join-Path $repoRoot 'samples\index.html'
-$indexDir = Split-Path $indexPath -Parent
-$indexText = [System.IO.File]::ReadAllText($indexPath, [System.Text.UTF8Encoding]::new($false))
-foreach ($m in [regex]::Matches($indexText, 'href="([^"#]+)(?:#[^"]*)?"')) {
-  $href = $m.Groups[1].Value
-  if ($href -match '^(https?|mailto|javascript):') { continue }
-  $totalLinks++
-  $target = [System.IO.Path]::GetFullPath((Join-Path $indexDir $href))
-  if (-not (Test-Path -LiteralPath $target)) {
-    $brokenLinks.Add("samples/index.html: $href")
+foreach ($relHtml in @('index.html', 'samples\index.html')) {
+  $htmlPath = Join-Path $repoRoot $relHtml
+  if (-not (Test-Path -LiteralPath $htmlPath)) { continue }
+  $htmlDir = Split-Path $htmlPath -Parent
+  $htmlText = [System.IO.File]::ReadAllText($htmlPath, [System.Text.UTF8Encoding]::new($false))
+  foreach ($m in [regex]::Matches($htmlText, 'href="([^"#]+)(?:#[^"]*)?"')) {
+    $href = $m.Groups[1].Value
+    if ($href -match '^(https?|mailto|javascript):') { continue }
+    $totalLinks++
+    $target = [System.IO.Path]::GetFullPath((Join-Path $htmlDir $href))
+    if (-not (Test-Path -LiteralPath $target)) {
+      $brokenLinks.Add("$($relHtml.Replace('\', '/')): $href")
+    }
   }
 }
 Add-CheckResult -Check '公開リンク検証' -Passed ($brokenLinks.Count -eq 0) -Detail $(if ($brokenLinks.Count -eq 0) { "計 $totalLinks 件の相対リンクが正常（切れ 0 件）" } else { "リンク切れ: $($brokenLinks -join '; ')" })
@@ -233,6 +240,8 @@ $leakHits = [System.Collections.Generic.List[string]]::new()
 $publicDocFiles = [System.Collections.Generic.List[System.IO.FileInfo]]::new()
 foreach ($relPath in @(
   'README.md',
+  'index.html',
+  'LICENSE',
   'docs\gemini_skill_guide.md',
   'AGENTS.md',
   '.agents\rules\skill-authoring.md',
@@ -267,7 +276,7 @@ foreach ($pf in $publicDocFiles) {
 
 if ($privatePatterns.Count -gt 0) {
   $scriptRegex = $privatePatterns -join '|'
-  foreach ($relPath in @('.gitignore', '.agents\skills\build-skill-packages\scripts\build_and_verify.ps1')) {
+  foreach ($relPath in @('.gitignore', '.agents\skills\build-skill-packages\scripts\build_and_verify.ps1', '.agents\skills\build-skill-packages\scripts\build_and_verify.py')) {
     $full = Join-Path $repoRoot $relPath
     if (Test-Path -LiteralPath $full) {
       $txt = [System.IO.File]::ReadAllText($full, [System.Text.UTF8Encoding]::new($false))

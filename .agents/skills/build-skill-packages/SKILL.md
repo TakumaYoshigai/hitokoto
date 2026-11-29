@@ -10,17 +10,27 @@ description: skills/hitokoto と skills/hitokoto-family の配布用 ZIP（dist/
 ## 実行手順
 
 1. **配布用 ZIP の再生成と全体検証（スキル編集後）**
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/build-skill-packages/scripts/build_and_verify.ps1
-   ```
+   - **Windows (PowerShell)**:
+     ```powershell
+     powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/build-skill-packages/scripts/build_and_verify.ps1
+     ```
+   - **Linux / macOS (Python 3)**:
+     ```bash
+     python3 .agents/skills/build-skill-packages/scripts/build_and_verify.py
+     ```
    - `dist/hitokoto.zip` および `dist/hitokoto-family.zip` を POSIX 互換のスラッシュ区切り（`/`）で原子的に再生成します。
-   - OS 生成ファイル（`.DS_Store`・`Thumbs.db`・`desktop.ini`）や Git 対象外のローカルファイルを除外してパッケージ化します。
+   - OS 生成ファイル（`.DS_Store`・`Thumbs.db`・`desktop.ini`）や Git 対象外の非公開ローカルファイルを除外してパッケージ化します。
 
 2. **読み取り専用の検証のみを実行（レビュー・確認時）**
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/build-skill-packages/scripts/build_and_verify.ps1 -CheckOnly
-   ```
-   - ZIP を上書きせず、現在の `dist/*.zip` と `skills/*` の内容が最新一致しているかを含めて検査します。
+   - **Windows (PowerShell)**:
+     ```powershell
+     powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/build-skill-packages/scripts/build_and_verify.ps1 -CheckOnly
+     ```
+   - **Linux / macOS (Python 3)**:
+     ```bash
+     python3 .agents/skills/build-skill-packages/scripts/build_and_verify.py --check-only
+     ```
+   - ZIP を上書きせず、テンプレート同期・フロントマター・リンク・非リーク等を検査します（`dist/` 配下に ZIP が未生成の場合は「Git 管理外・自動ビルド対象」としてスキップし、存在する場合は内容一致を検証します）。
 
 ## 検証項目と合格基準
 
@@ -28,6 +38,6 @@ description: skills/hitokoto と skills/hitokoto-family の配布用 ZIP（dist/
 
 1. **2 スキル間テンプレート同期**：`skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` の SHA256 ハッシュが一致していること。
 2. **`SKILL.md` フロントマター**：`hitokoto` / `hitokoto-family` ともに `name` がフォルダ名と一致し、空でない `description` を持つこと。
-3. **ZIP エントリ・内容一致**：バックスラッシュ `\` や OS 不要ファイル・ローカル専用ファイルを含まず、ファイル一覧・バイト長・SHA256 が `skills/<name>/` と完全一致すること。
-4. **公開リンク切れ検証**：`README.md`、`docs/gemini_skill_guide.md`、`samples/index.html` のローカル相対リンクがすべて実ファイルに解決すること。
+3. **ZIP エントリ・内容一致**：ビルド実行時（または `dist/*.zip` が存在する場合）に、バックスラッシュ `\` や OS 不要ファイル・非公開ローカルファイルを含まず、ファイル一覧・バイト長・SHA256 が `skills/<name>/` と完全一致すること。
+4. **公開リンク切れ検証**：`README.md`、`index.html`、`docs/gemini_skill_guide.md`、`samples/index.html` のローカル相対リンクがすべて実ファイルに解決すること。
 5. **非公開ローカルファイル非リーク・`AGENTS.md` 規約**：公開ドキュメント・スキル・サンプルへ非公開ローカルファイルへの言及が漏れていないこと、および `AGENTS.md` がフロントマターなし・24,000 バイト未満であること。
