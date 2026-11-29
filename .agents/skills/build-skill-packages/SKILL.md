@@ -39,5 +39,5 @@ description: skills/hitokoto と skills/hitokoto-family の配布用 ZIP（dist/
 1. **2 スキル間テンプレート同期**：`skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` の SHA256 ハッシュが一致していること。
 2. **`SKILL.md` フロントマター**：`hitokoto` / `hitokoto-family` ともに `name` がフォルダ名と一致し、空でない `description` を持つこと。
 3. **ZIP エントリ・内容一致**：ビルド実行時（または `dist/*.zip` が存在する場合）に、バックスラッシュ `\` や OS 不要ファイル・非公開ローカルファイルを含まず、ファイル一覧・バイト長・SHA256 が `skills/<name>/` と完全一致すること。
-4. **公開リンク切れ検証**：`README.md`、`index.html`、`docs/gemini_skill_guide.md`、`samples/index.html` のローカル相対リンクがすべて実ファイルに解決すること。
+4. **公開リンク切れ検証**：`README.md`、`index.html`、`docs/gemini_skill_guide.md` のローカル相対リンクがすべて実ファイルに解決すること。
 5. **非公開ローカルファイル非リーク・`AGENTS.md` 規約**：公開ドキュメント・スキル・サンプルへ非公開ローカルファイルへの言及が漏れていないこと、および `AGENTS.md` がフロントマターなし・24,000 バイト未満であること。

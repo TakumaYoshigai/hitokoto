@@ -1,6 +1,6 @@
 # 『ヒトコト（Hitokoto）』Gemini Skill ＆ Gemini Live 実践ガイド
 
-[← README へ戻る](../README.md) ｜ [📄 サンプル書類ランチャーを開く](../samples/index.html)
+[← README へ戻る](../README.md) ｜ [🌐 Web配布・体験ページを開く](https://takumayoshigai.github.io/hitokoto/)
 
 Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Gemini Live** を使って、アプリを1行も書かずに「引き算のAI」を体験・導入するための実践ガイドです。
 
@@ -131,10 +131,10 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Gemini L
 
 通常AIとの違いが一番わかりやすく体感できる比較手順です。同じ1つのチャット画面で切り替えられます。
 
-1. [Web版サンプル書類ランチャー](https://takumayoshigai.github.io/hitokoto/samples/index.html)（またはローカルの `samples/index.html`）から `sample_02_scam_dm.html`（赤い煽り文句だらけのDM）を開き、**「📷 撮影用モード」** を押してスクリーンショットを撮ります。
-2. **ビフォー（通常AI）**：スキルを呼び出さず、通常の Gemini にそのまま画像を貼り付けて *「この書類はどうすればいいですか？」* と送信します。
+1. [samples/sample_02_scam_dm.txt](../samples/sample_02_scam_dm.txt)（赤い煽り文句だらけの架空DMテキスト）の内容をコピー（またはテキストを印刷・表示して撮影）します。
+2. **ビフォー（通常AI）**：スキルを呼び出さず、通常の Gemini にそのまま貼り付けて *「この書類はどうすればいいですか？」* と送信します。
    * → 丁寧な長文解説・複数の注意点がズラッと返り、「情報過多で余計に疲れる」状態が一目でわかります。
-3. **アフター（`/hitokoto` スキル発動）**：同じ画面のすぐ下の入力欄で **`/hitokoto`** を呼び出し、まったく同じ画像を無言で送信します。
+3. **アフター（`/hitokoto` スキル発動）**：同じ画面のすぐ下の入力欄で **`/hitokoto`** を呼び出し、まったく同じ内容を送信します。
    * → 返ってくるのは **`🗑️ 電話せずゴミ箱へ・家族共有済`**（ドライブ未接続時は `🗑️ 電話せずゴミ箱へ・家族に伝えて`）のたった1行！裏側では家族向けに悪質トラップの詳細をまとめた `【要確認】` メモが自動起票されます。
    * 長文の真下に1行だけが並ぶ画面は、音声なしでもコンセプトが一瞬で伝わります。
 
@@ -144,7 +144,7 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Gemini L
 
 スマホ版 Gemini アプリの **Gemini Live（カメラ共有モード）** を使うと、文字を一切読まずに「紙をカメラに映すだけ」の未来体験をテストできます。
 
-1. PC画面に `sample_01〜03.html` を表示し、**「📷 撮影用モード」** でバーを隠します（または印刷します）。
+1. お手元のチラシ・郵便物を用意するか、PC画面に `samples/sample_01〜03.txt` を拡大表示（または印刷）します。
 2. スマホで Gemini Live を起動し、カメラアイコンをオンにします。
 3. 最初にあなたの声で、次の **一言指示** を伝えてから書類にカメラを向けます。
 
@@ -161,4 +161,4 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Gemini L
 
 ---
 
-[← README へ戻る](../README.md) ｜ [📄 サンプル書類ランチャーを開く](../samples/index.html)
+[← README へ戻る](../README.md) ｜ [🌐 Web配布・体験ページを開く](https://takumayoshigai.github.io/hitokoto/)

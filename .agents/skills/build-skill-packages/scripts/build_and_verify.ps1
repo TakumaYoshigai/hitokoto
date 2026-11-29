@@ -203,7 +203,7 @@ foreach ($relMd in @('README.md', 'docs\gemini_skill_guide.md')) {
     }
   }
 }
-foreach ($relHtml in @('index.html', 'samples\index.html')) {
+foreach ($relHtml in @('index.html')) {
   $htmlPath = Join-Path $repoRoot $relHtml
   if (-not (Test-Path -LiteralPath $htmlPath)) { continue }
   $htmlDir = Split-Path $htmlPath -Parent

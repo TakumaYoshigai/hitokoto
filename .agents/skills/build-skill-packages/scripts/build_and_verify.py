@@ -185,7 +185,7 @@ def main() -> int:
             if not target.exists():
                 broken_links.append(f"{rel_md}: {href}")
 
-    for rel_html in ["index.html", "samples/index.html"]:
+    for rel_html in ["index.html"]:
         html_path = repo_root / rel_html
         if not html_path.is_file():
             continue

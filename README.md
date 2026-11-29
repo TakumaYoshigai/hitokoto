@@ -80,8 +80,8 @@ flowchart TD
 3. **家族側でショートカット追加 ＆ 接続テスト**
    * 家族側の Google ドライブ「共有アイテム」から親フォルダを1度開き、**「整理 ＞ ショートカットを追加」** でマイドライブへ配置します。
    * 家族側の Gemini チャットで **`/hitokoto-family 接続テスト`** を実行し、`✅ 接続OK` を確認します。
-4. **サンプル書類で動作確認する**
-   * [samples/index.html](samples/index.html) をブラウザで開き（または [Web版サンプル書類ランチャー](https://takumayoshigai.github.io/hitokoto/samples/index.html) から）、架空の「役所通知」「怪しいDM」「病院の予約票」で `/hitokoto` と `/hitokoto-family` の動作を試せます。
+4. **サンプルテキストで動作確認する**
+   * `samples/` 配下の架空テキストサンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、`/hitokoto` と `/hitokoto-family` の動作をすぐ試せます（[Web配布・体験ページ](https://takumayoshigai.github.io/hitokoto/) からも確認できます）。
 
 > **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します。さらにスマホ版アプリの **Gemini Live** を使えば、文字を一切読まないカメラ＋音声のみの体験にも対応できます（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
 
@@ -108,10 +108,9 @@ flowchart TD
 * [skills/hitokoto/references/family_context_template.md](skills/hitokoto/references/family_context_template.md) ― 家族プロフィール（背景メモ）テンプレート
 * [skills/hitokoto-family/SKILL.md](skills/hitokoto-family/SKILL.md) ― 家族側『ヒトコト・ファミリー』スキル本体定義（複数人横断要約＋取り違え防止ガード＋プロフィール自動育成＋接続テスト）
 * [skills/hitokoto-family/references/family_context_template.md](skills/hitokoto-family/references/family_context_template.md) ― 家族側スキル同梱の家族プロフィールテンプレート
-* [samples/index.html](samples/index.html) ― 動作確認用サンプル書類ランチャーページ
-* `samples/sample_01_city_notice.{html,txt}` ― 架空の自治体 健診・振込通知
-* `samples/sample_02_scam_dm.{html,txt}` ― 架空の怪しい高額勧誘DM
-* `samples/sample_03_hospital_slip.{html,txt}` ― 架空の病院 外来予約票・注意書き
+* [samples/sample_01_city_notice.txt](samples/sample_01_city_notice.txt) ― 架空の自治体 健診・振込通知（テキスト）
+* [samples/sample_02_scam_dm.txt](samples/sample_02_scam_dm.txt) ― 架空の怪しい高額勧誘DM（テキスト）
+* [samples/sample_03_hospital_slip.txt](samples/sample_03_hospital_slip.txt) ― 架空の病院 外来予約票・注意書き（テキスト）
 * [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― `/hitokoto-family` 初期テスト用の架空の家族・ケアマネジャー背景メモ
 * [AGENTS.md](AGENTS.md) ― Antigravity 向けリポジトリ開発ルール
 * `.github/workflows/` ― CI 整合性検証・タグ連動の自動リリースワークフロー
