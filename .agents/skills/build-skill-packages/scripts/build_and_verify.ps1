@@ -208,9 +208,9 @@ foreach ($relHtml in @('index.html')) {
   if (-not (Test-Path -LiteralPath $htmlPath)) { continue }
   $htmlDir = Split-Path $htmlPath -Parent
   $htmlText = [System.IO.File]::ReadAllText($htmlPath, [System.Text.UTF8Encoding]::new($false))
-  foreach ($m in [regex]::Matches($htmlText, 'href="([^"#]+)(?:#[^"]*)?"')) {
+  foreach ($m in [regex]::Matches($htmlText, '(?:href|src)="([^"#]+)(?:#[^"]*)?"')) {
     $href = $m.Groups[1].Value
-    if ($href -match '^(https?|mailto|javascript):') { continue }
+    if ($href -match '^(https?|mailto|javascript|data):') { continue }
     $totalLinks++
     $target = [System.IO.Path]::GetFullPath((Join-Path $htmlDir $href))
     if (-not (Test-Path -LiteralPath $target)) {

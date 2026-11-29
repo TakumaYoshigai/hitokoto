@@ -9,64 +9,160 @@
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --soft: #f1f5f9;
       --navy: #0f172a;
-      --text: #0f172a;
+      --text: #1e293b;
       --muted: #475569;
       --border: #cbd5e1;
       --blue: #1d4ed8;
       --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
       --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
       --red: #b91c1c;
+      --red-soft: #fef2f2;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
-      line-height: 1.65;
+      font-size: 15px;
+      line-height: 1.7;
     }
     a { color: var(--blue); }
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      width: min(1040px, 94vw);
+      margin: 0 auto;
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--navy);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
       color: #ffffff;
-      padding: 44px 20px 40px;
-      text-align: center;
+      padding: 44px 0 48px;
     }
     .hero-inner {
-      width: min(960px, 94vw);
+      width: min(1040px, 94vw);
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
     }
     .hero-badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.22);
+      background: rgba(147, 197, 253, 0.18);
       border: 1px solid rgba(147, 197, 253, 0.45);
-      color: #bfdbfe;
+      color: #dbeafe;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 12px;
     }
     .hero h1 {
       margin: 0 0 10px;
-      font-size: clamp(26px, 4vw, 38px);
+      font-size: clamp(28px, 4vw, 40px);
       line-height: 1.25;
       letter-spacing: 0.02em;
     }
+    .hero-catch {
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 700;
+      color: #fef08a;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
     .hero .lead {
-      width: min(740px, 100%);
-      margin: 0 auto 24px;
-      color: #cbd5e1;
-      font-size: 15px;
+      margin: 0 0 22px;
+      color: #e2e8f0;
+      font-size: 14.5px;
     }
     .hero-actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
+    .hero-links {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .hero-links a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .hero-links a:hover { text-decoration: underline; }
+    .hero-media {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+    }
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -79,51 +175,140 @@
       font-weight: 700;
       border: 1px solid var(--border);
       background: #ffffff;
-      color: var(--text);
+      color: var(--navy);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      font-family: inherit;
     }
     .btn:hover { background: #e2e8f0; }
+    .btn:active { transform: translateY(1px); }
     .btn.primary {
       background: var(--blue);
       border-color: #3b82f6;
       color: #ffffff;
     }
     .btn.primary:hover { background: var(--blue-dark); }
+    .btn.teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn.teal:hover { background: #115e59; }
     .btn.hero-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(203, 213, 225, 0.38);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(226, 232, 240, 0.42);
+      color: #ffffff;
     }
-    .btn.hero-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-    .hero-links {
+    .btn.hero-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn.sm {
+      padding: 6px 12px;
       font-size: 13px;
-      color: #94a3b8;
     }
-    .hero-links a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-    .hero-links a:hover { text-decoration: underline; }
 
+    /* Main Layout */
     .container {
-      width: min(980px, 94vw);
-      margin: 32px auto 56px;
+      width: min(1040px, 94vw);
+      margin: 36px auto 64px;
     }
     section {
-      margin-bottom: 40px;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
     }
     h2.sec-title {
       margin: 0 0 8px;
-      font-size: 21px;
+      font-size: 22px;
       color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .sec-desc {
-      margin: 0 0 16px;
-      font-size: 14px;
+      margin: 0 0 18px;
+      font-size: 14.5px;
       color: var(--muted);
     }
 
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    /* Concept Section */
+    .concept-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .concept-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .point-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .point-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .point-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .point-item strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .point-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Before/After Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -131,7 +316,7 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -139,6 +324,7 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
     .tab-btn[aria-selected="true"] {
       background: var(--navy);
@@ -149,7 +335,7 @@
       display: none;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
@@ -160,43 +346,26 @@
       gap: 16px;
       margin-bottom: 14px;
     }
-    .ba-card {
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .ba-before {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-    }
-    .ba-after {
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #1e293b;
-    }
+    .ba-card { border-radius: 10px; padding: 16px; }
+    .ba-before { background: #f1f5f9; border: 1px solid #cbd5e1; }
+    .ba-after { background: #0f172a; color: #f8fafc; border: 1px solid #1e293b; }
     .ba-label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
       display: block;
     }
     .ba-before .ba-label { color: #475569; }
     .ba-after .ba-label { color: #93c5fd; }
-    .ba-before p {
-      margin: 0;
-      font-size: 13px;
-      color: #334155;
-    }
+    .ba-before p { margin: 0; font-size: 13.5px; color: #334155; }
     .hitokoto-line {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       margin: 4px 0 10px;
       color: #ffffff;
     }
-    .ba-after .sub-note {
-      margin: 0;
-      font-size: 12.5px;
-      color: #cbd5e1;
-    }
+    .ba-after .sub-note { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+    .ba-after code { background: #1e293b; color: #e2e8f0; }
     .panel-footer {
       display: flex;
       justify-content: space-between;
@@ -207,56 +376,198 @@
       color: var(--muted);
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .card {
+    /* Family Loop Banner */
+    .loop-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .loop-banner img {
+      max-width: 720px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
     }
     .step-num {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       background: #dbeafe;
       color: #1e40af;
       font-size: 11.5px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
+    .step-num.teal { background: #ccfbf1; color: #115e59; }
+
+    /* Visual Step-by-Step Guide */
+    .prep-banner {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .prep-banner h3 { margin: 0 0 8px; font-size: 16px; color: var(--blue-dark); }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .who-card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .who-card strong { display: block; font-size: 14px; color: var(--navy); }
+    .who-card span { font-size: 12.5px; color: var(--muted); }
+
+    .guide-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .guide-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .guide-step-head h3 {
+      margin: 0;
+      font-size: 17.5px;
       color: var(--navy);
     }
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .card code {
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 4px;
+    .who-tag {
       font-size: 12px;
-      color: #0f172a;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .who-tag.family { background: #ccfbf1; color: #115e59; }
+    .who-tag.both { background: #fef3c7; color: #92400e; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .guide-text ol, .guide-text ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .guide-text li { margin-bottom: 6px; }
+    .svg-frame {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
     }
 
+    /* Copy Box */
+    .copy-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .copy-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      word-break: break-word;
+      flex: 1 1 240px;
+    }
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .copy-btn:hover { background: #334155; }
+    .copy-btn.copied {
+      background: #0f766e;
+      border-color: #14b8a6;
+    }
+
+    .alert-box {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .alert-box.warn {
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+    .alert-box.tip {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+    }
+
+    details.fold {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    details.fold summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+    details.fold .fold-body {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Sample Cards */
     .sample-card {
       display: flex;
       flex-direction: column;
@@ -268,55 +579,130 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .sample-actions .btn {
-      font-size: 13px;
-      padding: 7px 12px;
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+    }
+    .faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 20px;
+      padding-top: 24px;
       font-size: 12.5px;
       color: #64748b;
     }
-    footer p { margin: 4px 0; }
+    footer p { margin: 5px 0; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
+      .hero-inner, .concept-box, .guide-grid { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
-      .ba-grid, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .ba-grid, .grid-4, .grid-2, .prep-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <nav class="topnav" aria-label="ページ内ナビゲーション">
+    <div class="topnav-inner">
+      <a class="brand" href="#">💬 ヒトコト（Hitokoto）</a>
+      <div class="nav-links">
+        <a href="#what-is-skill">スキルとは？</a>
+        <a href="#before-after">違いを見る</a>
+        <a href="#guide">導入ガイド</a>
+        <a href="#samples-heading">試してみる</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">Gemini Skills パッケージ（アプリ・サーバー不要）</div>
-      <h1>ヒトコト（Hitokoto）</h1>
-      <p class="lead">
-        複雑な役所通知・病院の予約票・怪しいDMなどの情報過多な書類から、高齢者やデジタル疲れを抱える人向けに
-        <strong>「絵文字1個＋20文字以内のたった1行」</strong>だけを抽出し、離れて暮らす家族と Google ドライブ経由で安全に見守り連携できます。
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#samples-heading">📄 サンプルテキストで試す</a>
-        <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ 親側スキル (hitokoto.zip)</a>
-        <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">⬇️ 家族側スキル (hitokoto-family.zip)</a>
+      <div>
+        <div class="hero-badge">専用アプリ・サーバー不要｜無料版 Gemini 対応</div>
+        <h1>ヒトコト（Hitokoto）</h1>
+        <p class="hero-catch">複雑な手紙やチラシを「たった1行」に。<br />離れて暮らす親を守る、引き算のAI。</p>
+        <p class="lead">
+          役所の通知、病院の予約票、怪しいDM…。文字だらけの書類から<strong>「絵文字1個＋20文字以内の1行」</strong>だけを取り出し、迷う案件だけは裏側で Google ドライブ経由でご家族へそっと知らせます。いつもの Gemini に小さなファイルを1回入れるだけで始められます。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#guide">📘 5分でできる導入ガイド</a>
+          <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ 親側 (hitokoto.zip)</a>
+          <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">⬇️ 家族側 (hitokoto-family.zip)</a>
+        </div>
+        <div class="hero-links">
+          <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+          ｜
+          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">詳細ガイド（Markdown）</a>
+          ｜
+          <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">Releases 一覧</a>
+        </div>
       </div>
-      <div class="hero-links">
-        <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
-        ｜
-        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">導入・使い方ガイド（Gemini Live 対応）</a>
-        ｜ 無料版・有料版 Gemini 両対応
+      <div class="hero-media">
+        <img src="assets/hero-illustration.jpg" alt="高齢の母親がスマートフォンで郵便物を確認し、離れて暮らす娘が安心して見守っているイラスト" />
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section aria-labelledby="ba-heading">
+    <!-- What is Gemini Skill -->
+    <section id="what-is-skill" aria-labelledby="skill-heading">
+      <h2 class="sec-title" id="skill-heading">💡 そもそも「Gemini のスキル」って何？</h2>
+      <p class="sec-desc">プログラミングや専用アプリは一切いりません。「いつもの Gemini に、振る舞いのルールブックを1回渡すだけ」のシンプルな仕組みです。</p>
+      <div class="concept-box">
+        <div class="concept-img">
+          <img src="assets/skill-concept.jpg" alt="山積みの複雑な書類が、スキルを渡したチャット画面を通ってたった1枚のシンプルな結論カードになる仕組みのイラスト" />
+        </div>
+        <div class="point-list">
+          <div class="point-item">
+            <span class="point-num">1</span>
+            <div>
+              <strong>いつもの Gemini に ZIP ファイルを1回入れるだけ</strong>
+              <span>「スキル」とは、Gemini に特別なルールを覚えさせる小さな設定ファイル（<code>.zip</code>）です。1度登録すれば、チャット欄に <code>/hitokoto</code> と打つ（または選ぶ）だけでいつでも呼び出せます。</span>
+            </div>
+          </div>
+          <div class="point-item">
+            <span class="point-num">2</span>
+            <div>
+              <strong>親御さん用・ご家族用の 2 つのファイルに分かれています</strong>
+              <span>親御さんの Gemini には「20文字1行に削ぎ落とす <code>hitokoto.zip</code>」、ご家族の Gemini には「確認メモをまとめて返信できる <code>hitokoto-family.zip</code>」を入れます。</span>
+            </div>
+          </div>
+          <div class="point-item">
+            <span class="point-num">3</span>
+            <div>
+              <strong>無料版でもOK！ドライブ連携なしでも単体で試せます</strong>
+              <span>Google ドライブ連携をオンにすれば家族との見守り連携までフル活用でき、オフのままでも「1行に削ぎ落とすフィルター」としてすぐ体験できます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After -->
+    <section id="before-after" aria-labelledby="ba-heading">
       <h2 class="sec-title" id="ba-heading">🔍 ビフォー／アフター（通常のAIとの違い）</h2>
-      <p class="sec-desc">書類の種類を切り替えて、通常のAI（足し算）と <code>/hitokoto</code>（引き算＋裏側見守り）の違いを確認できます。</p>
+      <p class="sec-desc">書類の種類を切り替えて、通常のAI（親切な長文＝足し算）と <code>/hitokoto</code>（迷わせない1行＝引き算）の違いを比べられます。</p>
 
       <div class="tabs" role="tablist" aria-label="サンプル書類ごとの比較">
         <button class="tab-btn" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">01. 役所の健診・納付通知</button>
@@ -338,7 +724,7 @@
         </div>
         <div class="panel-footer">
           <span>約800字の役所通知・3コース表・免除条件※1〜※6・マイナ広報を1行へ凝縮</span>
-          <a class="btn" href="samples/sample_01_city_notice.txt">サンプルテキストを開く →</a>
+          <a class="btn sm" href="samples/sample_01_city_notice.txt">サンプルテキストを開く →</a>
         </div>
       </div>
 
@@ -356,7 +742,7 @@
         </div>
         <div class="panel-footer">
           <span>赤帯の「本日18時失効」の煽りと極小文字の定期購入トラップを自動で遮断</span>
-          <a class="btn" href="samples/sample_02_scam_dm.txt">サンプルテキストを開く →</a>
+          <a class="btn sm" href="samples/sample_02_scam_dm.txt">サンプルテキストを開く →</a>
         </div>
       </div>
 
@@ -374,14 +760,18 @@
         </div>
         <div class="panel-footer">
           <span>医療リスクは独断せず家族へ確認1問を出し、回答後は親向け1行を自動生成</span>
-          <a class="btn" href="samples/sample_03_hospital_slip.txt">サンプルテキストを開く →</a>
+          <a class="btn sm" href="samples/sample_03_hospital_slip.txt">サンプルテキストを開く →</a>
         </div>
       </div>
     </section>
 
+    <!-- Family Loop -->
     <section aria-labelledby="flow-heading">
       <h2 class="sec-title" id="flow-heading">🔄 親子2スキル連携のしくみ</h2>
       <p class="sec-desc">親側の <code>hitokoto</code> と家族側の <code>hitokoto-family</code> が、Google ドライブの共有フォルダを挟んで見守りループを回します。</p>
+      <div class="loop-banner">
+        <img src="assets/family-loop.jpg" alt="親と子のスマートフォンが中央の共有クラウドフォルダを通じて見守りループで繋がっているイラスト" />
+      </div>
       <div class="grid-4">
         <div class="card">
           <span class="step-num">1. 親側 /hitokoto</span>
@@ -394,18 +784,232 @@
           <p><code>ヒトコト_家族共有_[呼び名]</code> 直下に <code>家族プロフィール</code>、日付フォルダ内に相談メモと監査ログを整理します。</p>
         </div>
         <div class="card">
-          <span class="step-num">3. 家族側 /hitokoto-family</span>
+          <span class="step-num teal">3. 家族側 /hitokoto-family</span>
           <h3>1問答えて育成</h3>
           <p>「要確認ある？」で母・父を横断把握。チャットで1問答えるだけで <code>[確認済]</code> 追記とプロフィール更新を自動実行します。</p>
         </div>
         <div class="card">
-          <span class="step-num">4. 確定ヒトコト</span>
+          <span class="step-num teal">4. 確定ヒトコト</span>
           <h3>親へ送信・次回即断</h3>
           <p>親にそのまま送れる20文字1行（例：<code>🏥 火曜10時 保険証もつ</code>）を生成。次回からは親側AIも迷わず即断できます。</p>
         </div>
       </div>
     </section>
 
+    <!-- Visual Setup Guide -->
+    <section id="guide" aria-labelledby="guide-heading">
+      <h2 class="sec-title" id="guide-heading">📘 はじめての導入ガイド（画面図解つき・所要約5分）</h2>
+      <p class="sec-desc">「スキルを触ったことがない」という方でも迷わないよう、画面の押し場所とそのままコピーできるコマンドをまとめました。</p>
+
+      <div class="prep-banner">
+        <h3>📦 最初に2つのファイルをダウンロード（パソコンのブラウザ推奨）</h3>
+        <p style="margin:0;font-size:13.5px;color:#1e3a8a;">
+          初回設定はパソコン（またはタブレット）のブラウザで行うとスムーズです。設定完了後は、親御さんはスマホから写真を撮るだけで使えます（ZIPは解凍せず、そのまま Gemini へアップロードします）。
+        </p>
+        <div class="prep-grid">
+          <div class="who-card">
+            <div>
+              <strong>👵 親御さんの Gemini に入れる</strong>
+              <span>20文字1行フィルター＋裏側ログ</span>
+            </div>
+            <a class="btn primary sm" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ hitokoto.zip</a>
+          </div>
+          <div class="who-card">
+            <div>
+              <strong>👨‍👩‍👧 ご家族（あなた）の Gemini に入れる</strong>
+              <span>確認メモまとめ＋プロフィール育成</span>
+            </div>
+            <a class="btn teal sm" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">⬇️ hitokoto-family.zip</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <article class="guide-step">
+        <div class="guide-step-head">
+          <span class="who-tag both">STEP 1｜親側・家族側 それぞれ実施（約1分）</span>
+          <h3>Gemini の「カスタマイズ ＞ スキル」から ZIP を登録する</h3>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-text">
+            <ol>
+              <li>パソコンで <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a> を開きます（まずは親御さんの Google アカウントでログイン。1人でお試しの場合は同じアカウントで両方の ZIP を入れてもOKです）。</li>
+              <li>左メニュー（または設定アイコン）から <strong>「カスタマイズ ＞ スキル」</strong> を開きます。</li>
+              <li><strong>「作成」</strong>（または「スキルをアップロード／インポート」）を押し、ダウンロードした <code>hitokoto.zip</code> を<strong>解凍せずにそのまま</strong>選択して保存します。</li>
+              <li>同様に、ご家族側の Gemini アカウントにも <code>hitokoto-family.zip</code> を登録します。</li>
+            </ol>
+            <details class="fold">
+              <summary>▶ メニューに「スキル」が見当たらない場合（旧UI「Gem を作成」での登録）</summary>
+              <div class="fold-body">
+                アカウントによって表示が切り替わっていない場合は、左メニューの <strong>「Gem を作成」</strong> を開き、以下のファイル内容をコピー＆ペーストして保存しても同じように動作します。
+                <ul>
+                  <li>親側（<code>hitokoto</code>）：<a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto/SKILL.md</a> の本文を「カスタム指示」に貼り付け、<a href="https://github.com/TakumaYoshigai/hitokoto/tree/main/skills/hitokoto/references" target="_blank" rel="noopener noreferrer">references 内の2ファイル</a>を知識ファイルに添付。</li>
+                  <li>家族側（<code>hitokoto-family</code>）：<a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto-family/SKILL.md</a> と <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/references/family_context_template.md" target="_blank" rel="noopener noreferrer">family_context_template.md</a> を同様に設定。</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gemini画面でカスタマイズからスキルを開きZIPをアップロードする図解">
+              <rect x="0" y="0" width="420" height="230" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+              <!-- Sidebar -->
+              <rect x="8" y="8" width="128" height="214" rx="8" fill="#f1f5f9" />
+              <text x="20" y="30" font-size="11" font-weight="700" fill="#334155">Gemini メニュー</text>
+              <rect x="16" y="42" width="112" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="24" y="59" font-size="10.5" fill="#475569">新しいチャット</text>
+              <rect x="16" y="76" width="112" height="28" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" />
+              <text x="24" y="94" font-size="10.5" font-weight="700" fill="#1e40af">① カスタマイズ</text>
+              <rect x="24" y="110" width="104" height="26" rx="6" fill="#1d4ed8" />
+              <text x="34" y="127" font-size="10.5" font-weight="700" fill="#ffffff">② スキル</text>
+              <!-- Main Area -->
+              <text x="152" y="32" font-size="12" font-weight="700" fill="#0f172a">スキル管理画面</text>
+              <rect x="292" y="14" width="114" height="28" rx="6" fill="#1d4ed8" />
+              <text x="304" y="32" font-size="10.5" font-weight="700" fill="#ffffff">③ 作成 / ZIP読込</text>
+              <!-- Dropzone -->
+              <rect x="152" y="54" width="254" height="106" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="5 4" stroke-width="1.5" />
+              <rect x="218" y="70" width="122" height="36" rx="8" fill="#ffffff" stroke="#93c5fd" />
+              <text x="234" y="92" font-size="11" font-weight="700" fill="#1e40af">📦 hitokoto.zip</text>
+              <text x="195" y="128" font-size="10.5" fill="#334155">④ 解凍せずそのままアップロード</text>
+              <text x="208" y="145" font-size="10" fill="#64748b">（保存するとチャットで /hitokoto が使えます）</text>
+              <!-- Saved pill -->
+              <rect x="152" y="172" width="254" height="40" rx="8" fill="#f0fdfa" stroke="#99f6e4" />
+              <text x="166" y="196" font-size="11" font-weight="700" fill="#0f766e">✅ 登録完了！チャット欄に /hitokoto で呼び出し</text>
+            </svg>
+            <div class="svg-caption">Gemini のメニュー操作イメージ（①カスタマイズ → ②スキル → ③ZIPアップロード）</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="guide-step">
+        <div class="guide-step-head">
+          <span class="who-tag">STEP 2｜親側アカウントで実施（約2分）</span>
+          <h3>親側で初期設定を実行し、共有フォルダを家族へ共有する</h3>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-text">
+            <ol>
+              <li>親側の Gemini チャットを開き、下のコマンドをそのままコピーして送信します（1人だけ見守る場合は <code>母</code> の部分を <code>そのまま</code> に変更）。</li>
+            </ol>
+            <div class="copy-box">
+              <span class="copy-text">/hitokoto 初期設定 母</span>
+              <button class="copy-btn" type="button" data-copy="/hitokoto 初期設定 母">📋 コピー</button>
+            </div>
+            <ol start="2">
+              <li>Google ドライブ上に <code>ヒトコト_家族共有_母</code> フォルダと、その直下の <code>家族プロフィール_母</code> が自動作成されます。</li>
+              <li>Google ドライブで <code>ヒトコト_家族共有_母</code> を開き、「共有」から家族の Gmail アドレスを指定して <strong>「編集者」権限</strong> で共有します。</li>
+            </ol>
+            <div class="alert-box warn">
+              <strong>⚠️ ここがポイント：</strong>「リンクを知っている全員」ではなく、必ず<strong>ご家族の Gmail アドレスを指定 ＋ 編集者</strong>で共有してください（日別フォルダにも自動で引き継がれます）。
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Googleドライブでヒトコト_家族共有_母フォルダを家族のGmailアドレスへ編集者権限で共有する図解">
+              <rect x="0" y="0" width="420" height="230" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+              <rect x="14" y="14" width="392" height="36" rx="8" fill="#f1f5f9" />
+              <text x="26" y="37" font-size="11.5" font-weight="700" fill="#0f172a">📁 ヒトコト_家族共有_母 を共有</text>
+              <!-- Email Input -->
+              <text x="20" y="72" font-size="10.5" font-weight="700" fill="#334155">① ご家族の Gmail アドレスを入力</text>
+              <rect x="20" y="80" width="268" height="32" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" />
+              <text x="30" y="100" font-size="11" fill="#1e293b">family-example@gmail.com</text>
+              <rect x="296" y="80" width="104" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+              <text x="314" y="100" font-size="11" font-weight="700" fill="#1e40af">② 編集者 ▼</text>
+              <!-- Warning box -->
+              <rect x="20" y="126" width="380" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+              <text x="32" y="145" font-size="10.5" font-weight="700" fill="#991b1b">× 「リンクを知っている全員」は使わない（プライバシー保護＆</text>
+              <text x="32" y="160" font-size="10.5" fill="#991b1b">    Gemini スキルが家族側の共有アイテムで見つけにくくなります）</text>
+              <!-- Send btn -->
+              <rect x="300" y="182" width="100" height="32" rx="8" fill="#1d4ed8" />
+              <text x="322" y="202" font-size="11" font-weight="700" fill="#ffffff">③ 送信</text>
+            </svg>
+            <div class="svg-caption">親側の Google ドライブでの共有設定イメージ（1回だけ設定すればOK）</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="guide-step">
+        <div class="guide-step-head">
+          <span class="who-tag family">STEP 3｜家族側アカウントで実施（約1分）</span>
+          <h3>ドライブでショートカットを追加し、接続テストを確認する</h3>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-text">
+            <ol>
+              <li>家族側の Google ドライブを開き、左メニューの <strong>「共有アイテム」</strong> から <code>ヒトコト_家族共有_母</code> を1度開きます。</li>
+              <li>フォルダを右クリックし、<strong>「整理 ＞ ショートカットを追加」</strong> で自分の「マイドライブ」へ配置します（これで Gemini スキルから安定して見つかります）。</li>
+              <li>家族側の Gemini 設定で <strong>「Google Workspace 連携」</strong> と <strong>「Gemini アプリ アクティビティ」</strong> がオンになっていることを確認し、チャットで次を実行します。</li>
+            </ol>
+            <div class="copy-box">
+              <span class="copy-text">/hitokoto-family 接続テスト</span>
+              <button class="copy-btn" type="button" data-copy="/hitokoto-family 接続テスト">📋 コピー</button>
+            </div>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#0f766e;font-weight:700;">→ 画面に「✅ 接続OK」と表示されればセットアップ完了です！</p>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="家族側ドライブの共有アイテムからマイドライブへショートカットを追加する図解">
+              <rect x="0" y="0" width="420" height="230" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+              <rect x="8" y="8" width="118" height="214" rx="8" fill="#f1f5f9" />
+              <text x="18" y="30" font-size="10.5" font-weight="700" fill="#334155">家族側ドライブ</text>
+              <rect x="14" y="42" width="106" height="24" rx="5" fill="#ffffff" />
+              <text x="22" y="58" font-size="10" fill="#475569">マイドライブ</text>
+              <rect x="14" y="72" width="106" height="26" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+              <text x="20" y="89" font-size="10" font-weight="700" fill="#115e59">① 共有アイテム</text>
+
+              <rect x="142" y="20" width="260" height="38" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5" />
+              <text x="154" y="43" font-size="11" font-weight="700" fill="#0f172a">📁 ヒトコト_家族共有_母（右クリック）</text>
+
+              <rect x="176" y="64" width="222" height="82" rx="8" fill="#ffffff" stroke="#94a3b8" />
+              <text x="190" y="86" font-size="10.5" fill="#475569">共有 ／ ダウンロード</text>
+              <rect x="182" y="96" width="210" height="28" rx="5" fill="#ccfbf1" />
+              <text x="190" y="114" font-size="10.5" font-weight="700" fill="#115e59">② 整理 ＞ ショートカットを追加</text>
+              <text x="190" y="138" font-size="10" fill="#64748b">→ 保存先「マイドライブ」を選択</text>
+
+              <rect x="142" y="160" width="260" height="54" rx="8" fill="#0f172a" />
+              <text x="154" y="182" font-size="10.5" fill="#cbd5e1">③ 家族側 Gemini で実行：</text>
+              <text x="154" y="202" font-size="11.5" font-weight="700" fill="#5eead4">/hitokoto-family 接続テスト → ✅ 接続OK</text>
+            </svg>
+            <div class="svg-caption">共有アイテムからマイドライブへショートカットを置くことで安定連携</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="guide-step">
+        <div class="guide-step-head">
+          <span class="who-tag both">STEP 4｜ふだんの使い方 ＆ スマホ音声（Gemini Live）</span>
+          <h3>あとは写真やテキストを送るだけ！文字ゼロの音声モードにも対応</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p style="margin:0 0 8px;font-size:14px;"><strong>💬 チャットでの使い方</strong></p>
+            <ul style="margin:0 0 10px;padding-left:20px;font-size:13.5px;">
+              <li><strong>親側</strong>：チャット欄で <code>/hitokoto</code> を選び、書類の写真やテキストを送るだけで「たった1行」が返ります。</li>
+              <li><strong>家族側</strong>：まとめて確認したいときは次のコマンドを送ります。</li>
+            </ul>
+            <div class="copy-box">
+              <span class="copy-text">/hitokoto-family 要確認ある？</span>
+              <button class="copy-btn" type="button" data-copy="/hitokoto-family 要確認ある？">📋 コピー</button>
+            </div>
+            <div class="alert-box tip">
+              💡 もしスマホが苦手な親御さんの場合は、先に家族側で <code>/hitokoto-family 母を新規登録</code> と打ってフォルダを作り、親御さんへ共有する「逆共有」も使えます。
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 8px;font-size:14px;"><strong>🎙️ スマホ版 Gemini Live（文字ゼロ・カメラ＋音声）</strong></p>
+            <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">
+              スマホで Gemini Live のカメラをオンにし、最初に次のひと言を話しかけてから紙を映すと、音声だけで10秒以内の結論を教えてくれます。
+            </p>
+            <div class="copy-box">
+              <span class="copy-text">これからカメラに書類や郵便物を映します。難しい説明や細かい注意書きは全部省いて、私が今やるべきことだけを10秒以内の一言で優しく教えてください。もし怪しい広告やチラシだったら「広告だから捨てて大丈夫ですよ」とだけ教えてください。</span>
+              <button class="copy-btn" type="button" data-copy="これからカメラに書類や郵便物を映します。難しい説明や細かい注意書きは全部省いて、私が今やるべきことだけを10秒以内の一言で優しく教えてください。もし怪しい広告やチラシだったら「広告だから捨てて大丈夫ですよ」とだけ教えてください。">📋 コピー</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Safety Guards -->
     <section aria-labelledby="guard-heading">
       <h2 class="sec-title" id="guard-heading">🛡️ 6つの安全設計とガード機構</h2>
       <div class="grid-3">
@@ -436,35 +1040,10 @@
       </div>
     </section>
 
-    <section aria-labelledby="start-heading">
-      <h2 class="sec-title" id="start-heading">🚀 クイックスタート（所要約5分・4ステップ）</h2>
-      <div class="grid-2">
-        <div class="card">
-          <span class="step-num">STEP 1</span>
-          <h3>スキル ZIP を Gemini に登録</h3>
-          <p>Gemini の「カスタマイズ ＞ スキル」から <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">hitokoto.zip</a> と <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip">hitokoto-family.zip</a>（<a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>）をアップロードします（無料版・有料版どちらも対応）。</p>
-        </div>
-        <div class="card">
-          <span class="step-num">STEP 2</span>
-          <h3>親側で初期設定を実行して共有</h3>
-          <p>親側の Gemini で <code>/hitokoto 初期設定 母</code>（1人運用なら <code>そのまま</code>）を実行し、作成された親フォルダをご家族の Gmail 宛に「編集者」権限で共有します。</p>
-        </div>
-        <div class="card">
-          <span class="step-num">STEP 3</span>
-          <h3>家族側でショートカット追加 ＆ テスト</h3>
-          <p>家族側の Google ドライブ「共有アイテム」から親フォルダのショートカットをマイドライブへ追加し、<code>/hitokoto-family 接続テスト</code> で <code>✅ 接続OK</code> を確認します。</p>
-        </div>
-        <div class="card">
-          <span class="step-num">STEP 4</span>
-          <h3>サンプル書類・Gemini Live で体験</h3>
-          <p><a href="#samples-heading">動作確認用サンプルテキスト</a>をコピーして Gemini へ貼り付けるか、お手元のチラシ・郵便物をスマホ版 <strong>Gemini Live</strong> でカメラに映して動作を試せます。</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="samples-heading">
-      <h2 class="sec-title" id="samples-heading">📄 動作確認用サンプルテキスト（架空データ）</h2>
-      <p class="sec-desc">テキストを開いてそのままコピー＆ペーストするだけで、個人情報を使わずに <code>/hitokoto</code> と <code>/hitokoto-family</code> の動作を試せます。</p>
+    <!-- Sample Texts -->
+    <section id="samples-heading" aria-labelledby="samples-title">
+      <h2 class="sec-title" id="samples-title">📄 個人情報を使わずに試せるサンプルテキスト（架空データ）</h2>
+      <p class="sec-desc">ご自宅の郵便物を撮影する前に、まずは架空サンプルの「📋 本文をコピー」ボタンから Gemini に貼り付けて動きを試せます。</p>
       <div class="grid-2">
         <div class="card sample-card">
           <div>
@@ -472,7 +1051,8 @@
             <p>条例・3コース表・免除条件※1〜※6が並ぶ役所通知（2026年12月25日納付期限）。</p>
           </div>
           <div class="sample-actions">
-            <a class="btn primary" href="samples/sample_01_city_notice.txt">テキストを開く</a>
+            <button class="btn primary sm sample-copy-btn" type="button" data-src="samples/sample_01_city_notice.txt">📋 本文をコピーして試す</button>
+            <a class="btn sm" href="samples/sample_01_city_notice.txt">テキストを開く</a>
           </div>
         </div>
         <div class="card sample-card">
@@ -481,7 +1061,8 @@
             <p>公的支援風の煽りと、極小文字の毎月12,800円定期購入トラップを含む架空チラシ。</p>
           </div>
           <div class="sample-actions">
-            <a class="btn primary" href="samples/sample_02_scam_dm.txt">テキストを開く</a>
+            <button class="btn primary sm sample-copy-btn" type="button" data-src="samples/sample_02_scam_dm.txt">📋 本文をコピーして試す</button>
+            <a class="btn sm" href="samples/sample_02_scam_dm.txt">テキストを開く</a>
           </div>
         </div>
         <div class="card sample-card">
@@ -490,7 +1071,8 @@
             <p>2026年12月22日（火）10時の診察案内。糖尿病薬・抗凝固薬・駐車場・精算機手順を収録。</p>
           </div>
           <div class="sample-actions">
-            <a class="btn primary" href="samples/sample_03_hospital_slip.txt">テキストを開く</a>
+            <button class="btn primary sm sample-copy-btn" type="button" data-src="samples/sample_03_hospital_slip.txt">📋 本文をコピーして試す</button>
+            <a class="btn sm" href="samples/sample_03_hospital_slip.txt">テキストを開く</a>
           </div>
         </div>
         <div class="card sample-card">
@@ -499,17 +1081,49 @@
             <p><code>/hitokoto-family</code> の初期プロフィール登録用メモ（非課税非該当・抗凝固薬なし・糖尿病薬のみ未確認）。</p>
           </div>
           <div class="sample-actions">
-            <a class="btn primary" href="samples/sample_04_family_memo.txt">背景メモを開く</a>
+            <button class="btn teal sm sample-copy-btn" type="button" data-src="samples/sample_04_family_memo.txt">📋 本文をコピーして試す</button>
+            <a class="btn sm" href="samples/sample_04_family_memo.txt">背景メモを開く</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 class="sec-title" id="faq-heading">❓ よくある質問（FAQ）</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Q1. 無料版の Gemini でも使えますか？</summary>
+          <p>はい、無料版・有料版いずれの Gemini でも利用できます。Google ドライブと連携する場合は、Gemini の設定で「Google Workspace 連携」をオンにしてください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2. スマホしかありませんが導入できますか？</summary>
+          <p>最初の ZIP 登録やフォルダ共有の設定は、パソコン（またはタブレット）のブラウザで行うと画面が見やすく確実です。一度ご家族が設定を終えれば、親御さんはスマホの Gemini アプリから写真を撮ったり話しかけたりするだけで使えます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3. Gemini の画面に「スキル」が見当たりません。</summary>
+          <p>アカウントの段階的な提供状況により、旧UIの「Gem を作成」のみ表示されている場合があります。その場合も STEP 1 の折りたたみ内にある手順で <code>SKILL.md</code> の本文と参照ファイルを「カスタム指示」へ登録すれば同じ動作になります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4. <code>/hitokoto-family 接続テスト</code> で親フォルダが見つかりません。</summary>
+          <p>① 親側で「リンク共有」ではなく家族の Gmail アドレス指定＋「編集者」権限で共有されているか、② 家族側 Google ドライブの「共有アイテム」から親フォルダを1度開き「整理 ＞ ショートカットを追加」でマイドライブに置いたか、③ Gemini 設定で「Google Workspace 連携」と「Gemini アプリ アクティビティ」がオンになっているか、の3点をご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q5. Google ドライブ連携を使わずに単体でも試せますか？</summary>
+          <p>はい。Google ドライブ連携がオフの環境でもエラー長文を出さず、通常判定なら「20文字1行」、判断保留なら「<code>✋ 触らず待って・家族に紙を見せて</code>」へ自動でフォールバックします。また、チャットで <code>/hitokoto 家族レポートも出して</code> と添えると、チャット画面内だけで親子2層表示も確認できます。</p>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>※ 本スキルは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。</p>
-      <p>※ 掲載しているサンプル書類内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。</p>
+      <p>※ 掲載しているサンプルテキスト内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。</p>
       <p>
         <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub: TakumaYoshigai/hitokoto</a>
+        ｜
+        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md" target="_blank" rel="noopener noreferrer">詳細ガイド</a>
+        ｜
+        <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
         ｜
         <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
       </p>
@@ -518,6 +1132,7 @@
 
   <script>
     (function () {
+      // Tab switching
       var tabs = document.querySelectorAll('[role="tab"]');
       var panels = document.querySelectorAll('[role="tabpanel"]');
       tabs.forEach(function (tab) {
@@ -528,6 +1143,69 @@
           var targetId = tab.getAttribute('aria-controls');
           var panel = document.getElementById(targetId);
           if (panel) { panel.classList.add('active'); }
+        });
+      });
+
+      function copyTextWithFallback(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function flashButton(btn, msg, original) {
+        btn.textContent = msg;
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      }
+
+      // Command copy buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        var original = btn.textContent;
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy') || '';
+          copyTextWithFallback(text).then(function () {
+            flashButton(btn, '✅ コピー済', original);
+          }).catch(function () {
+            flashButton(btn, '選択してコピーしてください', original);
+          });
+        });
+      });
+
+      // Sample TXT fetch & copy buttons
+      document.querySelectorAll('.sample-copy-btn').forEach(function (btn) {
+        var original = btn.textContent;
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-src');
+          if (!src) { return; }
+          fetch(src).then(function (res) {
+            if (!res.ok) { throw new Error('fetch failed'); }
+            return res.text();
+          }).then(function (txt) {
+            return copyTextWithFallback(txt);
+          }).then(function () {
+            flashButton(btn, '✅ 本文をコピーしました', original);
+          }).catch(function () {
+            window.open(src, '_blank', 'noopener,noreferrer');
+          });
         });
       });
     })();

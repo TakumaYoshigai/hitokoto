@@ -99,7 +99,8 @@ flowchart TD
 ## 📁 収録ファイル一覧
 
 * [README.md](README.md) ― 本ドキュメント
-* [index.html](index.html) ― GitHub Pages 用 紹介・ZIP配布・サンプル体験トップページ
+* [index.html](index.html) ― GitHub Pages 用 紹介・ZIP配布・ビジュアル導入ガイド
+* `assets/` ― GitHub Pages 用の説明イラスト一式（`.jpg`）
 * [LICENSE](LICENSE) ― MIT ライセンス全文
 * [docs/gemini_skill_guide.md](docs/gemini_skill_guide.md) ― スキルの導入手順 ＆ 2スキル連携・Gemini Live 活用ガイド
 * [GitHub Releases（配布用 ZIP）](https://github.com/TakumaYoshigai/hitokoto/releases/latest) ― `hitokoto.zip` / `hitokoto-family.zip` を自動ビルド・配布（ローカル生成時は `build_and_verify.py` / `.ps1` を使用）

@@ -190,9 +190,9 @@ def main() -> int:
         if not html_path.is_file():
             continue
         html_text = html_path.read_text(encoding="utf-8")
-        for m in re.finditer(r'href="([^"#]+)(?:#[^"]*)?"', html_text):
+        for m in re.finditer(r'(?:href|src)="([^"#]+)(?:#[^"]*)?"', html_text):
             href = m.group(1)
-            if re.match(r"^(https?|mailto|javascript):", href):
+            if re.match(r"^(https?|mailto|javascript|data):", href):
                 continue
             total_links += 1
             target = (html_path.parent / href).resolve()
