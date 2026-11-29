@@ -71,7 +71,7 @@ jobs:
           ## 関連リンク
 
           - [Web配布・体験ページ（GitHub Pages）](https://takumayoshigai.github.io/hitokoto/)
-          - [導入・使い方ガイド（Gemini Live 対応）](https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md)
+          - [導入・使い方ガイド](https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_skill_guide.md)
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then

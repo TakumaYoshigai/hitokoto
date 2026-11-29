@@ -4,7 +4,7 @@
 
 専用アプリのインストールやサーバー構築は不要で、いつもの **Gemini** と **Google ドライブ** だけで今日から使えます。
 
-> **Web配布・体験ページ**：[https://takumayoshigai.github.io/hitokoto/](https://takumayoshigai.github.io/hitokoto/) ｜ **対応環境**：Gemini（無料版・有料版） / Google ドライブ / Gemini Live ｜ **ライセンス**：[MIT](LICENSE)
+> **Web配布・体験ページ**：[https://takumayoshigai.github.io/hitokoto/](https://takumayoshigai.github.io/hitokoto/) ｜ **対応環境**：Gemini（無料版・有料版） / Google ドライブ ｜ **ライセンス**：[MIT](LICENSE)
 
 ---
 
@@ -83,14 +83,14 @@ flowchart TD
 4. **サンプルテキストで動作確認する**
    * `samples/` 配下の架空テキストサンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、`/hitokoto` と `/hitokoto-family` の動作をすぐ試せます（[Web配布・体験ページ](https://takumayoshigai.github.io/hitokoto/) からも確認できます）。
 
-> **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します。さらにスマホ版アプリの **Gemini Live** を使えば、文字を一切読まないカメラ＋音声のみの体験にも対応できます（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
+> **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
 
 ---
 
 ## 💡 活用シーンの広がり
 
 * **離れて暮らす親・複数人の遠距離見守り**：母・父・義父母など複数の家族を1つのチャットから横断把握し、取り違えなく見守れます。
-* **スマホ操作が難しい高齢者への音声連携**：Gemini Live のカメラ共有と組み合わせることで、紙を映すだけの文字ゼロ運用にも広げられます。
+* **スマホ操作が難しい高齢者へのやさしい運用**：親御さんはスマホの Gemini アプリで書類の写真を撮って送るだけ。家族側からフォルダを先に作成して共有する逆共有や、チャット内で親子2層表示できる家族レポート併用モードにも対応しています。
 * **デジタル疲れ・書類整理の負担軽減**：高齢者だけでなく、複雑な通知やDMの仕分けに疲れた方自身の日常フィルターとして使えます。
 * **地域サポート・家族間での手軽な展開**：専用開発なしで ZIP パッケージをインポートするだけで、同じ仕組みを他の家庭にもそのまま渡せます。
 
@@ -102,7 +102,7 @@ flowchart TD
 * [index.html](index.html) ― GitHub Pages 用 紹介・ZIP配布・ビジュアル導入ガイド
 * `assets/` ― GitHub Pages 用の説明イラスト一式（`.jpg`）
 * [LICENSE](LICENSE) ― MIT ライセンス全文
-* [docs/gemini_skill_guide.md](docs/gemini_skill_guide.md) ― スキルの導入手順 ＆ 2スキル連携・Gemini Live 活用ガイド
+* [docs/gemini_skill_guide.md](docs/gemini_skill_guide.md) ― スキルの導入手順 ＆ 2スキル連携・運用ガイド
 * [GitHub Releases（配布用 ZIP）](https://github.com/TakumaYoshigai/hitokoto/releases/latest) ― `hitokoto.zip` / `hitokoto-family.zip` を自動ビルド・配布（ローカル生成時は `build_and_verify.py` / `.ps1` を使用）
 * [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) ― 親側『ヒトコト』スキル本体定義（20文字以内ルール＋日別 `【ログ】`/`【要確認】` 記録＋セットアップモード）
 * [skills/hitokoto/references/scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) ― スキル同梱の詐欺DM・判断保留・視覚ノイズ判定チェックリスト
