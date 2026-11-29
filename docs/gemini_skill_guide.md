@@ -26,7 +26,7 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Google �
 * **家族側スキル（見守り用）**：[hitokoto-family.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip)（展開フォルダ：`skills/hitokoto-family/`）
 
 ### 方法A：ZIPアップロードで取り込む（推奨）
-1. パソコンで [Gemini](https://gemini.google.com/) を開きます。
+1. パソコンで [Gemini](https://gemini.google.com/) を開きます。（パソコンがない場合は下記の「方法C：スマホだけで導入する」を参照してください）
 2. メニューの **「カスタマイズ ＞ スキル ＞ 作成」**（または「スキルをインポート／アップロード」）を開きます。
 3. **[hitokoto.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip)** を選択してアップロード・保存します。
    * 続けて家族側のアカウント（または動作確認用として同じアカウント）に **[hitokoto-family.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip)** も同じ手順でアップロード・保存しておくと、親子連携ループまで一気通貫でテストできます。
@@ -36,6 +36,21 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Google �
 * **名前**：`hitokoto`（家族側は `hitokoto-family`）
 * **説明**：各 `SKILL.md` 先頭の `description` 欄の文言をコピー
 * **カスタム指示**：各 `SKILL.md` の YAML（`---` 〜 `---`）より下の本文をコピー＆ペーストし、必要に応じて `references/` 内のMarkdownファイルも知識ファイルとして添付して保存します。
+
+### 方法C：スマホだけで導入する（パソコンがない場合）
+スマホ版 Gemini アプリ単体ではスキル登録画面が見つからないことがあるため、スマホの**ブラウザ**を「PC版サイト」表示にして登録します（表示名やメニュー配置は端末・ブラウザ・アカウント環境により異なる場合があります）。
+
+1. **Gemini アプリではなく、スマホのブラウザ**（Android は Chrome、iPhone は Safari または Chrome）で [https://gemini.google.com/](https://gemini.google.com/) を開きます。
+   * リンクをタップして Gemini アプリが自動で起動してしまう場合は、リンクを長押しして「新しいタブで開く」を選ぶか、ブラウザのアドレスバーに直接 `gemini.google.com` と入力してください。
+2. ブラウザを **PC版サイト表示**に切り替えて再読み込みします（環境により表示名は異なります）。
+   * **Android の Chrome**：右上の「⋮」→「PC版サイト」にチェック
+   * **iPhone の Safari**：アドレスバーの「ぁあ」（または「AA」）→「デスクトップ用Webサイトを表示」
+   * **iPhone の Chrome**：画面メニューの「…」→「PC版サイトを見る」
+3. ログイン中の Google アカウントを確認してから **「カスタマイズ ＞ スキル ＞ 作成」**（または「スキルをインポート／アップロード」）を開き、事前にダウンロードしておいた `hitokoto.zip`（家族側は `hitokoto-family.zip`）を選択して保存します。
+   * ZIP の保存先は、Android では「ダウンロード」、iPhone では「ファイル」アプリ内です。**ZIP ファイル自体はタップしないでください**（特に iPhone の「ファイル」アプリでは、タップするとその場で解凍されてしまいます）。
+4. 環境によって ZIP を選べない場合やアップロードボタンが出ない場合は、上記 **方法B（手動作成）** に切り替えます。GitHub 上で [`skills/hitokoto/SKILL.md`](../skills/hitokoto/SKILL.md)（家族側は [`skills/hitokoto-family/SKILL.md`](../skills/hitokoto-family/SKILL.md)）を開き、「Raw」表示にして全選択・コピーし、「カスタム指示」欄へ貼り付けて保存してください。
+5. 登録が済んだらスマホの Gemini アプリに戻り、入力欄で `/hitokoto`（家族側は `/hitokoto-family`）が候補に出るか確認します。候補に出ない場合は Gemini アプリを再起動して再度お試しください。
+6. （補足）Google ドライブでのフォルダ共有や「マイドライブへショートカットを追加」の操作も、スマホ版 Google ドライブアプリのフォルダ横「︙」メニュー（「共有」「ショートカットを追加」）から行えます。
 
 ---
 
@@ -97,7 +112,7 @@ Google の最新仕様である **Gemini Skills（`SKILL.md`）** と **Google �
 親側（`hitokoto`）と家族側（`hitokoto-family`）の2つのスキルが、親ごとに分かれた共有フォルダ **`ヒトコト_家族共有_[呼び名]`** を挟むことで、**「親は迷わず1行だけ見る → 不明点があれば家族が会話で答える → 次から親側AIも賢くなる」** 完全な見守りループが回ります。複数人を見守る場合でも、**対象者が明示されていない回答は推測せず「どちらの方の更新ですか？」と確認する取り違え防止ガード**付きです。
 
 ```text
-【親側】/hitokoto ──▶ 「✋ 触らず待って・家族へ連絡済」（裏で【要確認】を起票）
+【親側】/hitokoto ──▶ 「✋ 触らず家族へ連絡・メモ共有済」（裏で【要確認】を起票）
                            │
                ヒトコト_家族共有_母 / _父
                （家族プロフィール＋日別ログ）

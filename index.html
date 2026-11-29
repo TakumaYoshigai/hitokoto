@@ -754,7 +754,7 @@
           </div>
           <div class="ba-card ba-after">
             <span class="ba-label">/hitokoto（判断保留 → 育成後の1行）</span>
-            <div class="hitokoto-line">✋ 触らず待って・家族へ連絡済</div>
+            <div class="hitokoto-line">✋ 触らず家族へ連絡・メモ共有済</div>
             <p class="sub-note">初回は糖尿病薬の服用有無が不明なため推測せず保留。家族がチャットで「飲んでないよ」と1問答えると <code>家族プロフィール</code> が育ち、以降は <strong>🏥 火曜10時 保険証もつ</strong> と即断します。</p>
           </div>
         </div>
@@ -804,7 +804,7 @@
       <div class="prep-banner">
         <h3>📦 最初に2つのファイルをダウンロード（パソコンのブラウザ推奨）</h3>
         <p style="margin:0;font-size:13.5px;color:#1e3a8a;">
-          初回設定はパソコン（またはタブレット）のブラウザで行うとスムーズです。設定完了後は、親御さんはスマホから写真を撮るだけで使えます（ZIPは解凍せず、そのまま Gemini へアップロードします）。
+          初回設定はパソコン（またはタブレット）のブラウザで行うとスムーズです。設定完了後は、親御さんはスマホから写真を撮るだけで使えます（ZIPは解凍せず、そのまま Gemini へアップロードします）。パソコンがない場合も、スマホのブラウザを「PC版サイト」表示にすれば登録できます（STEP 1 の「スマホだけで導入する場合」を参照）。
         </p>
         <div class="prep-grid">
           <div class="who-card">
@@ -846,6 +846,19 @@
                   <li>親側（<code>hitokoto</code>）：<a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto/SKILL.md</a> の本文を「カスタム指示」に貼り付け、<a href="https://github.com/TakumaYoshigai/hitokoto/tree/main/skills/hitokoto/references" target="_blank" rel="noopener noreferrer">references 内の2ファイル</a>を知識ファイルに添付。</li>
                   <li>家族側（<code>hitokoto-family</code>）：<a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto-family/SKILL.md</a> と <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/references/family_context_template.md" target="_blank" rel="noopener noreferrer">family_context_template.md</a> を同様に設定。</li>
                 </ul>
+              </div>
+            </details>
+            <details class="fold">
+              <summary>▶ スマホだけで導入する場合（パソコンがないとき）</summary>
+              <div class="fold-body">
+                スマホ版 Gemini アプリ単体ではスキル登録画面が見つからないことがあるため、スマホのブラウザを「PC版サイト」表示に切り替えて登録します（表示名やメニュー配置は端末・アカウント環境により異なる場合があります）。
+                <ol>
+                  <li>Gemini アプリではなく、スマホのブラウザ（Android は Chrome、iPhone は Safari または Chrome）で <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">https://gemini.google.com/</a> を開きます（アプリが自動で起動する場合は、リンクを長押しして「新しいタブで開く」を選ぶか、アドレスバーへ直接入力してください）。</li>
+                  <li>ブラウザを <strong>PC版サイト表示</strong> に切り替えて再読み込みします（Android Chrome：右上「⋮」→「PC版サイト」／iPhone Safari：「ぁあ」または「AA」→「デスクトップ用Webサイトを表示」／iPhone Chrome：「…」→「PC版サイトを見る」）。</li>
+                  <li>ログイン中のアカウントを確認し、<strong>「カスタマイズ ＞ スキル ＞ 作成」</strong>（またはアップロード／インポート）からダウンロードした ZIP を選択します（Android は「ダウンロード」、iPhone は「ファイル」アプリ内。<strong>ZIP 自体はタップしないでください</strong>。iPhone ではタップすると解凍されてしまいます）。</li>
+                  <li>ZIP を選べない場合やボタンが出ない場合は、手動作成に切り替えます。GitHub で <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">hitokoto/SKILL.md</a>（家族側は <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">hitokoto-family/SKILL.md</a>）を開き、「Raw」表示で全選択・コピーして「カスタム指示」へ貼り付けます。</li>
+                  <li>登録後はスマホの Gemini アプリへ戻り、入力欄で <code>/hitokoto</code>（家族側は <code>/hitokoto-family</code>）が候補に出るか確認します（出ない場合はアプリを再起動してください）。</li>
+                </ol>
               </div>
             </details>
           </div>
@@ -1097,7 +1110,7 @@
         </details>
         <details class="faq-item">
           <summary>Q2. スマホしかありませんが導入できますか？</summary>
-          <p>最初の ZIP 登録やフォルダ共有の設定は、パソコン（またはタブレット）のブラウザで行うと画面が見やすく確実です。一度ご家族が設定を終えれば、親御さんはスマホの Gemini アプリから写真を撮って送るだけで使えます。</p>
+          <p>パソコンやタブレットのブラウザで行う方が画面が見やすく確実ですが、スマホだけでもブラウザ（Chrome / Safari）を「PC版サイト」表示に切り替えて <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> を開けば登録できます（詳しくは STEP 1 の「スマホだけで導入する場合」をご覧ください）。ZIP のアップロードがうまくいかない環境では、手動作成の画面に <code>SKILL.md</code> の内容を貼り付けて登録することも可能です。一度設定を終えれば、親御さんはスマホの Gemini アプリから写真を撮って送るだけで使えます。</p>
         </details>
         <details class="faq-item">
           <summary>Q3. Gemini の画面に「スキル」が見当たりません。</summary>
