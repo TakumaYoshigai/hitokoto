@@ -719,7 +719,7 @@
           <div class="ba-card ba-after">
             <span class="ba-label">/hitokoto（引き算の1行＋裏側ログ）</span>
             <div class="hitokoto-line">💰 12/25までに3千円振込</div>
-            <p class="sub-note">※背景確認済（非課税非該当）の場合。本人画面にはログ通知を出さず、裏側で日別フォルダへ静かに <code>【ログ】</code> を記録します（未確認時は推測せず判断保留）。</p>
+            <p class="sub-note">※背景確認済（非課税非該当）の場合。本人画面にはログ通知を出さず、裏側で共有フォルダへ静かに <code>【ログ】</code> を記録します（未確認時は推測せず判断保留）。</p>
           </div>
         </div>
         <div class="panel-footer">
@@ -776,12 +776,12 @@
         <div class="card">
           <span class="step-num">1. 親側 /hitokoto</span>
           <h3>1行だけを出力</h3>
-          <p>書類写真から20文字1行を返し、判読できた全書類を日別フォルダへ <code>【ログ】</code> 保存。迷う案件は <code>【要確認】</code> を起票します。</p>
+          <p>書類写真から20文字1行を返し、判読できた全書類を共有フォルダへ <code>【ログ】</code> 保存。迷う案件は <code>【要確認】</code> を起票します。</p>
         </div>
         <div class="card">
           <span class="step-num">2. Google ドライブ</span>
           <h3>共有フォルダで記録</h3>
-          <p><code>ヒトコト_家族共有_[呼び名]</code> 直下に <code>家族プロフィール</code>、日付フォルダ内に相談メモと監査ログを整理します。</p>
+          <p><code>ヒトコト_家族共有_[呼び名]</code> 直下に <code>家族プロフィール</code>、日付付きの相談メモ（<code>【要確認】</code>）と監査ログ（<code>【ログ】</code>）を整理します。</p>
         </div>
         <div class="card">
           <span class="step-num teal">3. 家族側 /hitokoto-family</span>
@@ -838,6 +838,9 @@
               <li><strong>「作成」</strong>（または「スキルをアップロード／インポート」）を押し、ダウンロードした <code>hitokoto.zip</code> を<strong>解凍せずにそのまま</strong>選択して保存します。</li>
               <li>同様に、ご家族側の Gemini アカウントにも <code>hitokoto-family.zip</code> を登録します。</li>
             </ol>
+            <div class="alert-box warn">
+              <strong>⚠️ 登録後に必ず（親側・家族側とも）：</strong>それぞれの Gemini で <strong>「設定 ＞ アプリ」</strong>（旧「拡張機能」など表示名は環境により異なり、スマホアプリの設定から確認できる場合もあります）を開き、<strong>Google Workspace（Google ドライブ）連携</strong>と<strong>「Gemini アプリ アクティビティ」</strong>をオンにしてください（初回にアクセス許可が出たら「許可」を押します）。オフのままだと1行判定だけになり、ドライブへの記録・家族との連携・<code>/hitokoto 初期設定</code> でのプロフィール自動作成が動きません。
+            </div>
             <details class="fold">
               <summary>▶ メニューに「スキル」が見当たらない場合（旧UI「Gem を作成」での登録）</summary>
               <div class="fold-body">
@@ -897,23 +900,23 @@
       <article class="guide-step">
         <div class="guide-step-head">
           <span class="who-tag">STEP 2｜親側アカウントで実施（約2分）</span>
-          <h3>親側で初期設定を実行し、共有フォルダを家族へ共有する</h3>
+          <h3>共有フォルダを手動作成して家族へ共有し、初期設定を実行する</h3>
         </div>
         <div class="guide-grid">
           <div class="guide-text">
             <ol>
+              <li>親側の Google ドライブで <code>ヒトコト_家族共有_母</code>（1人だけ見守る場合は <code>ヒトコト_家族共有</code>）フォルダを手動で新規作成し、「共有」から家族の Gmail アドレスを指定して <strong>「編集者」権限</strong> で共有します。</li>
               <li>親側の Gemini チャットを開き、下のコマンドをそのままコピーして送信します（1人だけ見守る場合は <code>母</code> の部分を <code>そのまま</code> に変更）。</li>
             </ol>
             <div class="copy-box">
               <span class="copy-text">/hitokoto 初期設定 母</span>
               <button class="copy-btn" type="button" data-copy="/hitokoto 初期設定 母">📋 コピー</button>
             </div>
-            <ol start="2">
-              <li>Google ドライブ上に <code>ヒトコト_家族共有_母</code> フォルダと、その直下の <code>家族プロフィール_母</code> が自動作成されます。</li>
-              <li>Google ドライブで <code>ヒトコト_家族共有_母</code> を開き、「共有」から家族の Gmail アドレスを指定して <strong>「編集者」権限</strong> で共有します。</li>
+            <ol start="3">
+              <li><code>ヒトコト_家族共有_母</code> フォルダの直下に <code>家族プロフィール_母</code> が自動作成されます。</li>
             </ol>
             <div class="alert-box warn">
-              <strong>⚠️ ここがポイント：</strong>「リンクを知っている全員」ではなく、必ず<strong>ご家族の Gmail アドレスを指定 ＋ 編集者</strong>で共有してください（日別フォルダにも自動で引き継がれます）。
+              <strong>⚠️ ここがポイント：</strong>「リンクを知っている全員」ではなく、必ず<strong>ご家族の Gmail アドレスを指定 ＋ 編集者</strong>で共有してください（フォルダ内に作成されるログやメモにも共有が自動で引き継がれます）。
             </div>
           </div>
           <div class="svg-frame">
@@ -1014,7 +1017,7 @@
               <button class="copy-btn" type="button" data-copy="/hitokoto-family 要確認ある？">📋 コピー</button>
             </div>
             <div class="alert-box tip">
-              💡 もしスマホ操作が苦手な親御さんの場合は、先に家族側で <code>/hitokoto-family 母を新規登録</code> と打ってフォルダを作り、親御さんへ共有する「逆共有」も使えます。
+              💡 もしスマホ操作が苦手な親御さんの場合は、先に家族側の Google ドライブで <code>ヒトコト_家族共有_母</code> フォルダを手動作成し、<code>/hitokoto-family 母を新規登録</code> でプロフィールを作成して親御さんへ共有する「逆共有」も使えます。
             </div>
           </div>
         </div>
@@ -1035,7 +1038,7 @@
         </div>
         <div class="card">
           <h3>全件見守り・監査ログ</h3>
-          <p>通常判定した書類も <code>【ログ】</code> として日別フォルダへ静かに保存し、家族側からの事後監査を可能にします。</p>
+          <p>通常判定した書類も <code>【ログ】</code> として共有フォルダへ静かに保存し、家族側からの事後監査を可能にします。</p>
         </div>
         <div class="card">
           <h3>複数人・複数案件の取り違え防止</h3>
@@ -1106,7 +1109,7 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Q1. 無料版の Gemini でも使えますか？</summary>
-          <p>はい、無料版・有料版いずれの Gemini でも利用できます。Google ドライブと連携する場合は、Gemini の設定で「Google Workspace 連携」をオンにしてください。</p>
+          <p>はい、無料版・有料版いずれの Gemini でも利用できます。ドライブへの記録や家族連携を使うには、親側・家族側の両方で Gemini の「設定 ＞ アプリ」（表示名は環境により異なります）から Google Workspace（Google ドライブ）連携と「Gemini アプリ アクティビティ」をオンにしてください（STEP 1 参照）。</p>
         </details>
         <details class="faq-item">
           <summary>Q2. スマホしかありませんが導入できますか？</summary>
@@ -1123,6 +1126,10 @@
         <details class="faq-item">
           <summary>Q5. Google ドライブ連携を使わずに単体でも試せますか？</summary>
           <p>はい。Google ドライブ連携がオフの環境でもエラー長文を出さず、通常判定なら「20文字1行」、判断保留なら「<code>✋ 触らず待って・家族に紙を見せて</code>」へ自動でフォールバックします。また、チャットで <code>/hitokoto 家族レポートも出して</code> と添えると、チャット画面内だけで親子2層表示も確認できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q6. 送った書類の写真（原本画像）も Google ドライブに保存されますか？</summary>
+          <p>いいえ。Gemini スキルから画像ファイル自体を Google ドライブへ保存することはできないため、ドライブには機微情報を伏せ字にした<strong>テキスト要約の Google ドキュメントのみ</strong>が記録されます（プライバシー保護の観点でも安全です）。原本の確認が必要な重要書類は、紙のまま手元に保管しておいてください。</p>
         </details>
       </div>
     </section>

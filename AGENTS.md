@@ -7,7 +7,7 @@
 ## 2スキル間の同期ルール
 
 - `skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` は、常に完全一致（同一内容）に保つこと。
-- 共有フォルダ命名規約（`ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有`、親フォルダ直下の `家族プロフィール_[呼び名]`、日別サブフォルダ `YYYY-MM-DD/`、ドキュメント接頭辞 `【要確認】` / `【ログ】`）を変更する場合は、`skills/hitokoto/SKILL.md`・`skills/hitokoto-family/SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させること。
+- 共有フォルダ命名規約（親フォルダ `ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有` は手動作成前提でスキルからフォルダ作成しない、親フォルダ直下の `家族プロフィール_[呼び名]`、日付付きドキュメント `YYYY-MM-DD_【要確認】` / `YYYY-MM-DD_【ログ】`）を変更する場合は、`skills/hitokoto/SKILL.md`・`skills/hitokoto-family/SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させること。
 
 ## 配布用 ZIP パッケージのビルドと検証
 

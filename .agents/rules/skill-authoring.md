@@ -24,7 +24,7 @@ description: "skills/ 配下の SKILL.md や references を編集する際の設
 
 - **取り違え防止ガード**：`ヒトコト_家族共有` で始まるフォルダ（対象者）が 2 人以上存在する場合、対象者が明示されておらず直前文脈からも 1 名に一意特定できない発言は、絶対に推測でドキュメントや `家族プロフィール` を更新せず、対象者を 1 行で確認する。
 - **2 段構え検索**：共有アイテム対策として、親フォルダ前方一致探索とファイル名キーワード直接検索（`【要確認】`・`【ログ】`・`家族プロフィール`）の 2 段構えを維持する。
-- **恒常情報と一時情報の分離**：恒常的な背景情報のみを親フォルダ直下（日別サブフォルダ内には入れない）の `家族プロフィール_[呼び名]` へ反映し、その日限りの一時情報は `【要確認】` メモのみへ記録する。
+- **恒常情報と一時情報の分離**：恒常的な背景情報のみを親フォルダ直下の `家族プロフィール_[呼び名]` へ反映し、その日限りの一時情報は `【要確認】` メモのみへ記録する。
 - **確定ヒトコトの 20 文字制約**：親へそのまま送る「確定ヒトコト」枠は、親側と同じく絵文字 1 個＋半角スペース＋日本語 20 文字以内を厳守する。
 
 ## 4. 機微情報マスク規約
@@ -35,5 +35,5 @@ description: "skills/ 配下の SKILL.md や references を編集する際の設
 ## 5. 同期・再パッケージ義務
 
 - `skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` は、常に完全一致（同一バイト内容）に保つこと。
-- 共有フォルダ命名規約（`ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有`、親フォルダ直下の `家族プロフィール_[呼び名]`、日別サブフォルダ `YYYY-MM-DD/`、接頭辞 `【要確認】` / `【ログ】`）を変更する場合は、両 `SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させる。
+- 共有フォルダ命名規約（親フォルダ `ヒトコト_家族共有_[呼び名]` / `ヒトコト_家族共有` は手動作成前提でスキルからフォルダ作成しない、親フォルダ直下の `家族プロフィール_[呼び名]`、日付付きドキュメント `YYYY-MM-DD_【要確認】` / `YYYY-MM-DD_【ログ】`）を変更する場合は、両 `SKILL.md`・両 `family_context_template.md`・`docs/gemini_skill_guide.md`・`README.md` を一括で整合させる。
 - `skills/` 配下を編集したあとは、必ず `.agents/skills/build-skill-packages/scripts/build_and_verify.ps1`（Linux / macOS 環境では `python3 .agents/skills/build-skill-packages/scripts/build_and_verify.py`）を実行し、POSIX 互換パスでのビルドと整合性検証が PASS することを確認すること（`dist/` は Git 管理外・Releases 配布のためコミットしない）。
