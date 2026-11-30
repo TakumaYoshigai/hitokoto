@@ -14,4 +14,4 @@ description: "samples/ 配下の検証用サンプルテキストを編集する
 
 ## 2. ドキュメント・トップページとの整合
 
-- 各サンプル（`sample_01_city_notice.txt`、`sample_02_scam_dm.txt`、`sample_03_hospital_slip.txt`、`sample_04_family_memo.txt`）を変更した場合は、`index.html`、`README.md`、`docs/gemini_skill_guide.md` 記載の期待出力・期限・金額・日時・罠条件と一致しているか確認・更新すること。
+- 各サンプル（`sample_01_city_notice.txt`、`sample_02_scam_dm.txt`、`sample_03_hospital_slip.txt`、`sample_04_family_memo.txt`）を変更した場合は、`index.html`、`README.md`、`docs/gemini_notebook_guide.md` 記載の期待出力・期限・金額・日時・罠条件と一致しているか確認・更新すること。
