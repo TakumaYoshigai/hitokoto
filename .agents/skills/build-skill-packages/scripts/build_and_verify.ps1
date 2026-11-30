@@ -46,13 +46,62 @@ function Get-StreamSha256 {
   }
 }
 
+$MAX_NAME_LEN = 64
+$MAX_DESC_LEN = 1024
+$MAX_COMPAT_LEN = 500
+$MAX_BODY_CHARS = 500000
+$MAX_SKILL_MD_BYTES = 10 * 1024 * 1024
+$MAX_PACKAGE_FILES = 100
+$MAX_PACKAGE_DEPTH = 3
+$MAX_PACKAGE_BYTES = 100 * 1024 * 1024
+
+function Get-FrontmatterScalar {
+  param(
+    [string]$Frontmatter,
+    [string]$Key
+  )
+  $lines = $Frontmatter -split "\r?\n"
+  $keyPattern = '^' + [regex]::Escape($Key) + ':[ \t]*(.*)$'
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    $m = [regex]::Match($lines[$i], $keyPattern)
+    if (-not $m.Success) { continue }
+    $rest = $m.Groups[1].Value.Trim()
+    if ($rest -match '^[>|][-+]?$') {
+      $blockLines = [System.Collections.Generic.List[string]]::new()
+      for ($j = $i + 1; $j -lt $lines.Count; $j++) {
+        $sub = $lines[$j]
+        if ([string]::IsNullOrWhiteSpace($sub)) {
+          $blockLines.Add('')
+          continue
+        }
+        if ($sub -match '^[ \t]+') {
+          $blockLines.Add($sub.Trim())
+        } else {
+          break
+        }
+      }
+      $joiner = if ($rest.StartsWith('>')) { ' ' } else { "`n" }
+      $nonEmpty = @($blockLines | Where-Object { $_ -ne '' })
+      return ($nonEmpty -join $joiner).Trim()
+    }
+    if ((($rest.StartsWith('"')) -and ($rest.EndsWith('"'))) -or
+        (($rest.StartsWith("'")) -and ($rest.EndsWith("'")))) {
+      if ($rest.Length -ge 2) {
+        $rest = $rest.Substring(1, $rest.Length - 2)
+      }
+    }
+    return $rest
+  }
+  return $null
+}
+
 function Get-SkillDiskFiles {
   param([string]$SkillDir)
   $excludedNames = @('.DS_Store', 'Thumbs.db', 'desktop.ini')
   Get-ChildItem -Force -Recurse -File $SkillDir | Where-Object {
-    if ($_.Name -in $excludedNames) { return $false }
+    if ($_.Name -in $excludedNames -or $_.Name.EndsWith('.pyc')) { return $false }
     $rel = $_.FullName.Substring($SkillDir.Length + 1).Replace('\', '/')
-    if ($rel -match '(^|/)\.local(/|$)') { return $false }
+    if ($rel -match '(^|/)\.local(/|$)' -or $rel -match '(^|/)__MACOSX(/|$)') { return $false }
     return $true
   } | Sort-Object FullName
 }
@@ -68,27 +117,70 @@ if ((Test-Path -LiteralPath $tpl1) -and (Test-Path -LiteralPath $tpl2)) {
   Add-CheckResult -Check 'テンプレート同期' -Passed $false -Detail 'テンプレートファイルが見つかりません'
 }
 
-# 2. SKILL.md フロントマター検証
+# 2. SKILL.md フロントマター・本文・参照ファイル検証
 $skillNames = @('hitokoto', 'hitokoto-family')
 foreach ($name in $skillNames) {
-  $skillMd = Join-Path $repoRoot "skills\$name\SKILL.md"
+  $skillDir = Join-Path $repoRoot "skills\$name"
+  $skillMd = Join-Path $skillDir 'SKILL.md'
   if (-not (Test-Path -LiteralPath $skillMd)) {
     Add-CheckResult -Check "フロントマター ($name)" -Passed $false -Detail 'SKILL.md が見つかりません'
+    Add-CheckResult -Check "SKILL.md 本文 ($name)" -Passed $false -Detail 'SKILL.md が見つかりません'
+    Add-CheckResult -Check "参照ファイル実在 ($name)" -Passed $false -Detail 'SKILL.md が見つかりません'
     continue
   }
-  $raw = [System.IO.File]::ReadAllText($skillMd, [System.Text.UTF8Encoding]::new($false))
-  $fmMatch = [regex]::Match($raw, '(?s)^---\r?\n(.*?)\r?\n---(?:\r?\n|$)')
+  $rawBytes = [System.IO.File]::ReadAllBytes($skillMd)
+  $raw = [System.Text.Encoding]::UTF8.GetString($rawBytes)
+  $fmMatch = [regex]::Match($raw, '(?s)^---\r?\n(.*?)\r?\n---(?:\r?\n(.*))?$')
   if (-not $fmMatch.Success) {
     Add-CheckResult -Check "フロントマター ($name)" -Passed $false -Detail 'YAML フロントマターがありません'
+    Add-CheckResult -Check "SKILL.md 本文 ($name)" -Passed $false -Detail 'YAML フロントマターがありません'
+    Add-CheckResult -Check "参照ファイル実在 ($name)" -Passed $false -Detail 'YAML フロントマターがありません'
     continue
   }
   $fm = $fmMatch.Groups[1].Value
-  $nameMatch = [regex]::Match($fm, '(?m)^name:\s*([^\r\n]+?)\s*$')
-  $nameOk = $nameMatch.Success -and ($nameMatch.Groups[1].Value.Trim('"', "'") -eq $name)
-  $descOk = ($fm -match '(?m)^description:\s*\S') -or ($fm -match '(?m)^description:\s*[>|][-+]?\r?\n\s+\S')
-  $ok = $nameOk -and $descOk
-  $detail = "name=$name ($nameOk), description=$descOk"
-  Add-CheckResult -Check "フロントマター ($name)" -Passed $ok -Detail $detail
+  $body = if ($fmMatch.Groups[2].Success) { $fmMatch.Groups[2].Value } else { '' }
+
+  $nameVal = Get-FrontmatterScalar -Frontmatter $fm -Key 'name'
+  if ($null -eq $nameVal) { $nameVal = '' }
+  $nameFmtOk = $nameVal -cmatch '^[a-z0-9]+(-[a-z0-9]+)*$'
+  $nameLenOk = ($nameVal.Length -ge 1) -and ($nameVal.Length -le $MAX_NAME_LEN)
+  $nameMatchOk = ($nameVal -ceq $name)
+  $nameOk = $nameFmtOk -and $nameLenOk -and $nameMatchOk
+
+  $descVal = Get-FrontmatterScalar -Frontmatter $fm -Key 'description'
+  $descLen = if ($null -ne $descVal) { $descVal.Trim().Length } else { 0 }
+  $descOk = ($descLen -ge 1) -and ($descLen -le $MAX_DESC_LEN)
+
+  $compatVal = Get-FrontmatterScalar -Frontmatter $fm -Key 'compatibility'
+  $compatLen = if ($null -ne $compatVal) { $compatVal.Trim().Length } else { 0 }
+  $compatOk = ($null -eq $compatVal) -or ($compatLen -le $MAX_COMPAT_LEN)
+
+  $fmDetail = "name=$nameVal (一致=$nameMatchOk, 形式=$nameFmtOk, $($nameVal.Length)/${MAX_NAME_LEN}文字), description=${descLen}/${MAX_DESC_LEN}文字"
+  if ($null -ne $compatVal) {
+    $fmDetail += ", compatibility=${compatLen}/${MAX_COMPAT_LEN}文字"
+  }
+  Add-CheckResult -Check "フロントマター ($name)" -Passed ($nameOk -and $descOk -and $compatOk) -Detail $fmDetail
+
+  $bodyNonEmpty = -not [string]::IsNullOrWhiteSpace($body)
+  $bodyChars = $body.Length
+  $trimmedBody = $body -replace "(\r?\n)+$", ''
+  $bodyLines = if ([string]::IsNullOrEmpty($trimmedBody)) { 0 } else { ($trimmedBody -split "\r?\n").Count }
+  $bodyCharsOk = ($bodyChars -le $MAX_BODY_CHARS)
+  $fileBytes = $rawBytes.Length
+  $fileBytesOk = ($fileBytes -lt $MAX_SKILL_MD_BYTES)
+  Add-CheckResult -Check "SKILL.md 本文 ($name)" -Passed ($bodyNonEmpty -and $bodyCharsOk -and $fileBytesOk) -Detail "本文=${bodyChars}/${MAX_BODY_CHARS}文字, ${bodyLines}行 (非空=$bodyNonEmpty), サイズ=${fileBytes}バイト (<10MB)"
+
+  $refMatches = [regex]::Matches($body, 'references/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*')
+  $refPaths = @($refMatches | ForEach-Object { $_.Value } | Sort-Object -Unique)
+  $missingRefs = @($refPaths | Where-Object {
+    -not (Test-Path -LiteralPath (Join-Path $skillDir ($_ -replace '/', '\')))
+  })
+  $refsDetail = if ($missingRefs.Count -eq 0) {
+    "参照 $($refPaths.Count) 件すべて実在"
+  } else {
+    "未検出: $($missingRefs -join ', ')"
+  }
+  Add-CheckResult -Check "参照ファイル実在 ($name)" -Passed ($missingRefs.Count -eq 0) -Detail $refsDetail
 }
 
 # 3. ビルド（-CheckOnly 未指定時）と ZIP エントリ・整合性検証
@@ -125,6 +217,29 @@ if (-not $CheckOnly) {
 foreach ($name in $skillNames) {
   $skillDir = Join-Path $repoRoot "skills\$name"
   $zipPath = Join-Path $distDir "$name.zip"
+  $diskMap = @{}
+  [long]$diskTotalBytes = 0
+  $deepEntries = [System.Collections.Generic.List[string]]::new()
+  foreach ($f in (Get-SkillDiskFiles -SkillDir $skillDir)) {
+    $rel = $f.FullName.Substring($skillDir.Length + 1).Replace('\', '/')
+    $key = "$name/$rel"
+    $diskTotalBytes += $f.Length
+    $diskMap[$key] = @{
+      Length = $f.Length
+      Hash   = (Get-FileHash -Algorithm SHA256 -LiteralPath $f.FullName).Hash
+    }
+    if ((($key -split '/').Count - 1) -gt $MAX_PACKAGE_DEPTH) {
+      $deepEntries.Add($key)
+    }
+  }
+
+  $hasRootSkillMd = $diskMap.ContainsKey("$name/SKILL.md")
+  $fileCountOk = ($diskMap.Count -le $MAX_PACKAGE_FILES)
+  $depthOk = ($deepEntries.Count -eq 0)
+  $uncompressedOk = ($diskTotalBytes -lt $MAX_PACKAGE_BYTES)
+  $pkgOk = $hasRootSkillMd -and $fileCountOk -and $depthOk -and $uncompressedOk
+  Add-CheckResult -Check "パッケージ制限 ($name)" -Passed $pkgOk -Detail "ファイル数=$($diskMap.Count)/$MAX_PACKAGE_FILES, 非圧縮合計=${diskTotalBytes}バイト (<100MB), 深さ<=$MAX_PACKAGE_DEPTH ($depthOk), ルートSKILL.md=$hasRootSkillMd"
+
   if (-not (Test-Path -LiteralPath $zipPath)) {
     if ($CheckOnly) {
       Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $true -Detail '未生成（Git管理外・配布時は自動ビルド、ローカル生成はオプションなしで実行）'
@@ -132,15 +247,6 @@ foreach ($name in $skillNames) {
       Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $false -Detail 'ZIP ファイルが存在しません'
     }
     continue
-  }
-  $diskMap = @{}
-  foreach ($f in (Get-SkillDiskFiles -SkillDir $skillDir)) {
-    $rel = $f.FullName.Substring($skillDir.Length + 1).Replace('\', '/')
-    $key = "$name/$rel"
-    $diskMap[$key] = @{
-      Length = $f.Length
-      Hash   = (Get-FileHash -Algorithm SHA256 -LiteralPath $f.FullName).Hash
-    }
   }
 
   $zipMap = @{}
@@ -151,10 +257,15 @@ foreach ($name in $skillNames) {
       $entryName = $entry.FullName
       if ($entryName.Contains('\') -or
           $entryName -match '(^|/)\.local(/|$)' -or
+          $entryName -match '(^|/)__MACOSX(/|$)' -or
+          $entryName.EndsWith('.pyc') -or
           $entryName -match '(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini)$') {
         $badEntries.Add($entryName)
       }
       if ($entryName.EndsWith('/')) { continue }
+      if ((($entryName -split '/').Count - 1) -gt $MAX_PACKAGE_DEPTH) {
+        $badEntries.Add($entryName)
+      }
       $stream = $entry.Open()
       try {
         $zipMap[$entryName] = @{
@@ -169,6 +280,8 @@ foreach ($name in $skillNames) {
     $zip.Dispose()
   }
 
+  $zipFileBytes = (Get-Item -LiteralPath $zipPath).Length
+  $zipSizeOk = ($zipFileBytes -lt $MAX_PACKAGE_BYTES)
   $diskKeys = ($diskMap.Keys | Sort-Object) -join '|'
   $zipKeys = ($zipMap.Keys | Sort-Object) -join '|'
   $keysMatch = ($diskKeys -eq $zipKeys)
@@ -177,11 +290,11 @@ foreach ($name in $skillNames) {
     ($zipMap[$_].Length -ne $diskMap[$_].Length) -or
     ($zipMap[$_].Hash -ne $diskMap[$_].Hash)
   })
-  $zipOk = ($badEntries.Count -eq 0) -and $keysMatch -and ($mismatchedFiles.Count -eq 0)
+  $zipOk = ($badEntries.Count -eq 0) -and $keysMatch -and ($mismatchedFiles.Count -eq 0) -and $zipSizeOk
   $zipDetail = if ($zipOk) {
-    "$($zipMap.Count) 件一致（POSIX パス・不要ファイル混入なし）"
+    "$($zipMap.Count) 件一致, ZIP=${zipFileBytes}バイト (<100MB, POSIX パス・不要ファイル混入なし)"
   } else {
-    "bad=$($badEntries.Count), keysMatch=$keysMatch, mismatch=$($mismatchedFiles -join ', ')"
+    "bad=$($badEntries.Count), keysMatch=$keysMatch, zipSizeOk=$zipSizeOk, mismatch=$($mismatchedFiles -join ', ')"
   }
   Add-CheckResult -Check "ZIP 検証 ($name.zip)" -Passed $zipOk -Detail $zipDetail
 }
@@ -244,8 +357,6 @@ foreach ($relPath in @(
   'LICENSE',
   'docs\gemini_skill_guide.md',
   'AGENTS.md',
-  '.agents\rules\skill-authoring.md',
-  '.agents\rules\sample-data.md',
   '.agents\skills\build-skill-packages\SKILL.md'
 )) {
   $full = Join-Path $repoRoot $relPath
@@ -253,7 +364,7 @@ foreach ($relPath in @(
     $publicDocFiles.Add((Get-Item -LiteralPath $full))
   }
 }
-foreach ($dirName in @('skills', 'samples', '.agents\agents')) {
+foreach ($dirName in @('skills', 'samples', '.agents\agents', '.agents\rules', '.agents\references')) {
   $fullDir = Join-Path $repoRoot $dirName
   if (Test-Path -LiteralPath $fullDir) {
     foreach ($f in (Get-ChildItem -Recurse -File $fullDir)) {

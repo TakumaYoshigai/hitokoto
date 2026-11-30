@@ -13,23 +13,63 @@ import zipfile
 from pathlib import Path
 
 EXCLUDED_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
+EXCLUDED_DIRS = {".local", "__MACOSX"}
 SKILL_NAMES = ["hitokoto", "hitokoto-family"]
+MAX_NAME_LEN = 64
+MAX_DESC_LEN = 1024
+MAX_COMPAT_LEN = 500
+MAX_BODY_CHARS = 500_000
+MAX_SKILL_MD_BYTES = 10 * 1024 * 1024
+MAX_PACKAGE_FILES = 100
+MAX_PACKAGE_DEPTH = 3
+MAX_PACKAGE_BYTES = 100 * 1024 * 1024
 
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest().upper()
 
 
+def extract_frontmatter_scalar(fm: str, key: str) -> str | None:
+    lines = fm.splitlines()
+    key_re = re.compile(rf"^{re.escape(key)}:[ \t]*(.*)$")
+    for idx, line in enumerate(lines):
+        m = key_re.match(line)
+        if not m:
+            continue
+        rest = m.group(1).strip()
+        if re.match(r"^[>|][-+]?$", rest):
+            block_lines: list[str] = []
+            for sub in lines[idx + 1 :]:
+                if sub.strip() == "":
+                    block_lines.append("")
+                    continue
+                if re.match(r"^[ \t]+", sub):
+                    block_lines.append(sub.strip())
+                else:
+                    break
+            joiner = " " if rest.startswith(">") else "\n"
+            return joiner.join(part for part in block_lines if part != "").strip()
+        if (rest.startswith('"') and rest.endswith('"')) or (
+            rest.startswith("'") and rest.endswith("'")
+        ):
+            if len(rest) >= 2:
+                rest = rest[1:-1]
+        return rest
+    return None
+
+
 def get_skill_disk_files(skill_dir: Path) -> list[Path]:
     files: list[Path] = []
     for root, dirs, filenames in os.walk(skill_dir):
-        dirs[:] = sorted(d for d in dirs if d != ".local")
+        dirs[:] = sorted(d for d in dirs if d not in EXCLUDED_DIRS)
         for filename in sorted(filenames):
-            if filename in EXCLUDED_NAMES:
+            if filename in EXCLUDED_NAMES or filename.endswith(".pyc"):
                 continue
             full_path = Path(root) / filename
             rel = full_path.relative_to(skill_dir).as_posix()
-            if re.search(r"(^|/)\.local(/|$)", rel):
+            if re.search(r"(^|/)\.local(/|$)", rel) or re.search(
+                r"(^|/)__MACOSX(/|$)", rel
+            ):
                 continue
             files.append(full_path)
     return sorted(files, key=lambda p: p.as_posix())
@@ -73,28 +113,80 @@ def main() -> int:
     else:
         add_result("テンプレート同期", False, "テンプレートファイルが見つかりません")
 
-    # 2. SKILL.md フロントマター検証
+    # 2. SKILL.md フロントマター・本文・参照ファイル検証
     for name in SKILL_NAMES:
-        skill_md = repo_root / f"skills/{name}/SKILL.md"
+        skill_dir = repo_root / "skills" / name
+        skill_md = skill_dir / "SKILL.md"
         if not skill_md.is_file():
             add_result(f"フロントマター ({name})", False, "SKILL.md が見つかりません")
+            add_result(f"SKILL.md 本文 ({name})", False, "SKILL.md が見つかりません")
+            add_result(f"参照ファイル実在 ({name})", False, "SKILL.md が見つかりません")
             continue
-        raw = skill_md.read_text(encoding="utf-8")
-        fm_match = re.match(r"(?s)^---\r?\n(.*?)\r?\n---(?:\r?\n|$)", raw)
+        raw_bytes = skill_md.read_bytes()
+        raw = raw_bytes.decode("utf-8")
+        fm_match = re.match(r"(?s)^---\r?\n(.*?)\r?\n---(?:\r?\n(.*))?$", raw)
         if not fm_match:
-            add_result(f"フロントマター ({name})", False, "YAML フロントマターがありません")
+            add_result(
+                f"フロントマター ({name})", False, "YAML フロントマターがありません"
+            )
+            add_result(
+                f"SKILL.md 本文 ({name})", False, "YAML フロントマターがありません"
+            )
+            add_result(
+                f"参照ファイル実在 ({name})", False, "YAML フロントマターがありません"
+            )
             continue
         fm = fm_match.group(1)
-        name_match = re.search(r"(?m)^name:\s*([^\r\n]+?)\s*$", fm)
-        name_ok = bool(name_match and name_match.group(1).strip("\"'") == name)
-        desc_ok = bool(
-            re.search(r"(?m)^description:\s*\S", fm)
-            or re.search(r"(?m)^description:\s*[>|][-+]?\r?\n\s+\S", fm)
+        body = fm_match.group(2) or ""
+
+        name_val = extract_frontmatter_scalar(fm, "name") or ""
+        name_fmt_ok = bool(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name_val))
+        name_len_ok = 1 <= len(name_val) <= MAX_NAME_LEN
+        name_match_ok = name_val == name
+        name_ok = name_fmt_ok and name_len_ok and name_match_ok
+
+        desc_val = extract_frontmatter_scalar(fm, "description")
+        desc_len = len(desc_val.strip()) if desc_val is not None else 0
+        desc_ok = 1 <= desc_len <= MAX_DESC_LEN
+
+        compat_val = extract_frontmatter_scalar(fm, "compatibility")
+        compat_len = len(compat_val.strip()) if compat_val is not None else 0
+        compat_ok = (compat_val is None) or (compat_len <= MAX_COMPAT_LEN)
+
+        fm_detail = (
+            f"name={name_val} (一致={name_match_ok}, 形式={name_fmt_ok}, {len(name_val)}/{MAX_NAME_LEN}文字), "
+            f"description={desc_len}/{MAX_DESC_LEN}文字"
         )
+        if compat_val is not None:
+            fm_detail += f", compatibility={compat_len}/{MAX_COMPAT_LEN}文字"
         add_result(
             f"フロントマター ({name})",
-            name_ok and desc_ok,
-            f"name={name} ({name_ok}), description={desc_ok}",
+            name_ok and desc_ok and compat_ok,
+            fm_detail,
+        )
+
+        body_nonempty = len(body.strip()) > 0
+        body_chars = len(body)
+        body_lines = len(body.splitlines())
+        body_chars_ok = body_chars <= MAX_BODY_CHARS
+        file_bytes = len(raw_bytes)
+        file_bytes_ok = file_bytes < MAX_SKILL_MD_BYTES
+        add_result(
+            f"SKILL.md 本文 ({name})",
+            body_nonempty and body_chars_ok and file_bytes_ok,
+            f"本文={body_chars}/{MAX_BODY_CHARS}文字, {body_lines}行 (非空={body_nonempty}), サイズ={file_bytes}バイト (<10MB)",
+        )
+
+        ref_paths = sorted(
+            set(re.findall(r"references/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", body))
+        )
+        missing_refs = [rp for rp in ref_paths if not (skill_dir / rp).is_file()]
+        add_result(
+            f"参照ファイル実在 ({name})",
+            len(missing_refs) == 0,
+            f"参照 {len(ref_paths)} 件すべて実在"
+            if not missing_refs
+            else f"未検出: {', '.join(missing_refs)}",
         )
 
     # 3. ビルド（--check-only 未指定時）と ZIP エントリ・整合性検証
@@ -125,6 +217,30 @@ def main() -> int:
     for name in SKILL_NAMES:
         skill_dir = repo_root / "skills" / name
         zip_path = dist_dir / f"{name}.zip"
+        disk_map: dict[str, tuple[int, str]] = {}
+        disk_total_bytes = 0
+        deep_entries: list[str] = []
+        for file_path in get_skill_disk_files(skill_dir):
+            rel = file_path.relative_to(skill_dir).as_posix()
+            entry_key = f"{name}/{rel}"
+            data = file_path.read_bytes()
+            disk_total_bytes += len(data)
+            disk_map[entry_key] = (len(data), sha256_bytes(data))
+            if (len(entry_key.split("/")) - 1) > MAX_PACKAGE_DEPTH:
+                deep_entries.append(entry_key)
+
+        has_root_skill_md = f"{name}/SKILL.md" in disk_map
+        file_count_ok = len(disk_map) <= MAX_PACKAGE_FILES
+        depth_ok = len(deep_entries) == 0
+        uncompressed_ok = disk_total_bytes < MAX_PACKAGE_BYTES
+        pkg_ok = has_root_skill_md and file_count_ok and depth_ok and uncompressed_ok
+        add_result(
+            f"パッケージ制限 ({name})",
+            pkg_ok,
+            f"ファイル数={len(disk_map)}/{MAX_PACKAGE_FILES}, 非圧縮合計={disk_total_bytes}バイト (<100MB), "
+            f"深さ<={MAX_PACKAGE_DEPTH} ({depth_ok}), ルートSKILL.md={has_root_skill_md}",
+        )
+
         if not zip_path.is_file():
             if args.check_only:
                 add_result(
@@ -136,12 +252,6 @@ def main() -> int:
                 add_result(f"ZIP 検証 ({name}.zip)", False, "ZIP ファイルが存在しません")
             continue
 
-        disk_map: dict[str, tuple[int, str]] = {}
-        for file_path in get_skill_disk_files(skill_dir):
-            rel = file_path.relative_to(skill_dir).as_posix()
-            data = file_path.read_bytes()
-            disk_map[f"{name}/{rel}"] = (len(data), sha256_bytes(data))
-
         zip_map: dict[str, tuple[int, str]] = {}
         bad_entries: list[str] = []
         with zipfile.ZipFile(zip_path, "r") as zf:
@@ -150,23 +260,34 @@ def main() -> int:
                 if (
                     "\\" in entry_name
                     or re.search(r"(^|/)\.local(/|$)", entry_name)
+                    or re.search(r"(^|/)__MACOSX(/|$)", entry_name)
+                    or entry_name.endswith(".pyc")
                     or re.search(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini)$", entry_name)
                 ):
                     bad_entries.append(entry_name)
                 if entry_name.endswith("/"):
                     continue
+                if (len(entry_name.split("/")) - 1) > MAX_PACKAGE_DEPTH:
+                    bad_entries.append(entry_name)
                 data = zf.read(entry_name)
                 zip_map[entry_name] = (len(data), sha256_bytes(data))
 
+        zip_file_bytes = zip_path.stat().st_size
+        zip_size_ok = zip_file_bytes < MAX_PACKAGE_BYTES
         keys_match = sorted(disk_map.keys()) == sorted(zip_map.keys())
         mismatched = [
             k for k, v in disk_map.items() if k not in zip_map or zip_map[k] != v
         ]
-        zip_ok = (len(bad_entries) == 0) and keys_match and (len(mismatched) == 0)
+        zip_ok = (
+            (len(bad_entries) == 0)
+            and keys_match
+            and (len(mismatched) == 0)
+            and zip_size_ok
+        )
         detail = (
-            f"{len(zip_map)} 件一致（POSIX パス・不要ファイル混入なし）"
+            f"{len(zip_map)} 件一致, ZIP={zip_file_bytes}バイト (<100MB, POSIX パス・不要ファイル混入なし)"
             if zip_ok
-            else f"bad={len(bad_entries)}, keysMatch={keys_match}, mismatch={', '.join(mismatched)}"
+            else f"bad={len(bad_entries)}, keysMatch={keys_match}, zipSizeOk={zip_size_ok}, mismatch={', '.join(mismatched)}"
         )
         add_result(f"ZIP 検証 ({name}.zip)", zip_ok, detail)
 
@@ -226,15 +347,13 @@ def main() -> int:
         "LICENSE",
         "docs/gemini_skill_guide.md",
         "AGENTS.md",
-        ".agents/rules/skill-authoring.md",
-        ".agents/rules/sample-data.md",
         ".agents/skills/build-skill-packages/SKILL.md",
     ]:
         full = repo_root / rel_path
         if full.is_file():
             public_doc_files.append(full)
 
-    for dir_name in ["skills", "samples", ".agents/agents"]:
+    for dir_name in ["skills", "samples", ".agents/agents", ".agents/rules", ".agents/references"]:
         full_dir = repo_root / dir_name
         if full_dir.is_dir():
             public_doc_files.extend(p for p in full_dir.rglob("*") if p.is_file())

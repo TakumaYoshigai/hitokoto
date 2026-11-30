@@ -37,7 +37,7 @@ description: skills/hitokoto と skills/hitokoto-family の配布用 ZIP（dist/
 以下がすべて `PASS` となり、終了コード `0` で完了することを確認します。
 
 1. **2 スキル間テンプレート同期**：`skills/hitokoto/references/family_context_template.md` と `skills/hitokoto-family/references/family_context_template.md` の SHA256 ハッシュが一致していること。
-2. **`SKILL.md` フロントマター**：`hitokoto` / `hitokoto-family` ともに `name` がフォルダ名と一致し、空でない `description` を持つこと。
-3. **ZIP エントリ・内容一致**：ビルド実行時（または `dist/*.zip` が存在する場合）に、バックスラッシュ `\` や OS 不要ファイル・非公開ローカルファイルを含まず、ファイル一覧・バイト長・SHA256 が `skills/<name>/` と完全一致すること。
+2. **`SKILL.md` フロントマター・本文・参照実在**：`hitokoto` / `hitokoto-family` ともに `name` が `^[a-z0-9]+(-[a-z0-9]+)*$`・64 文字以下でフォルダ名と一致、`description` が 1〜1,024 文字、`compatibility`（任意）が 500 文字以下、`SKILL.md` 本文が空欄でなく 500,000 文字以下かつ 10 MB 未満であること。また本文中の `references/...` 参照先がすべて実在すること。
+3. **パッケージ制限 ＆ ZIP エントリ・内容一致**：各スキルの総ファイル数が 100 以下、ディレクトリ深さが 3 レベル以内、非圧縮合計および ZIP サイズが 100 MB 未満、ルート直下に `<name>/SKILL.md` が存在すること。ビルド実行時（または `dist/*.zip` が存在する場合）に、バックスラッシュ `\` や OS 不要ファイル（`.DS_Store`・`Thumbs.db`・`desktop.ini`・`__MACOSX`・`.pyc`）・非公開ローカルファイルを含まず、ファイル一覧・バイト長・SHA256 が `skills/<name>/` と完全一致すること。
 4. **公開リンク切れ検証**：`README.md`、`index.html`、`docs/gemini_skill_guide.md` のローカル相対リンクがすべて実ファイルに解決すること。
 5. **非公開ローカルファイル非リーク・`AGENTS.md` 規約**：公開ドキュメント・スキル・サンプルへ非公開ローカルファイルへの言及が漏れていないこと、および `AGENTS.md` がフロントマターなし・24,000 バイト未満であること。
