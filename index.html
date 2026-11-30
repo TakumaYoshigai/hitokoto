@@ -646,12 +646,14 @@
           役所の通知、病院の予約票、怪しいDM…。文字だらけの書類から<strong>「絵文字1個＋20文字以内の1行」</strong>だけを数秒で返します。クラウド連携の待ち時間や複雑な設定はゼロ。スキル内に<strong>見守り者が少しずつ事前情報を書き足せる余白</strong>があり、未記入のまま始めて後から育てられます。
         </p>
         <div class="hero-actions">
-          <button class="btn primary sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 スキル本文をコピーしてすぐ使う</button>
+          <a class="btn primary" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ hitokoto.zip をダウンロード</a>
+          <button class="btn hero-ghost sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 本文をコピー</button>
           <a class="btn hero-ghost" href="#guide">📘 3分導入・育成ガイド</a>
-          <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">📄 SKILL.md を開く</a>
         </div>
         <div class="hero-links">
           <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+          ｜
+          <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">Releases 一覧</a>
           ｜
           <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/hitokoto_guide.md" target="_blank" rel="noopener noreferrer">詳細ガイド（Markdown）</a>
           ｜
@@ -802,13 +804,14 @@
       <p class="sec-desc">ZIP のやり取りすら不要。下のボタンで本文をコピーして Gemini へ貼るだけですぐ使えます。</p>
 
       <div class="prep-banner">
-        <h3>📋 ステップ0：スキル本文をワンクリックでコピー</h3>
+        <h3>📦 ステップ0：ZIP をダウンロード（または本文をワンクリックでコピー）</h3>
         <p style="margin:0 0 10px;font-size:13.5px;color:#1e3a8a;">
-          下のボタンを押すと、<a href="skills/hitokoto/SKILL.md">skills/hitokoto/SKILL.md</a> から先頭の管理ヘッダ（YAML）を除いた本体すべてをクリップボードへコピーします（チェックリストは <a href="skills/hitokoto/references/scam_and_noise_checklist.md">scam_and_noise_checklist.md</a>）。
+          PC からは <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> の <code>hitokoto.zip</code> を解凍せずアップロードするのが最も簡単です。スマホのみ等の環境では下の「📋 スキル本文をコピー」で <a href="skills/hitokoto/SKILL.md">SKILL.md</a> 本体（YAML ヘッダ除外）をコピーして貼り付けられます（チェックリストは <a href="skills/hitokoto/references/scam_and_noise_checklist.md">scam_and_noise_checklist.md</a>）。
         </p>
         <div class="sample-actions">
-          <button class="btn primary sm sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 スキル本文をコピー（推奨）</button>
-          <a class="btn teal sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/references/scam_and_noise_checklist.md" target="_blank" rel="noopener noreferrer">🛡️ 判定チェックリストを開く</a>
+          <a class="btn primary sm" href="https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip">⬇️ hitokoto.zip をダウンロード</a>
+          <button class="btn teal sm sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 スキル本文をコピー</button>
+          <a class="btn sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/references/scam_and_noise_checklist.md" target="_blank" rel="noopener noreferrer">🛡️ 判定チェックリストを開く</a>
           <a class="btn sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/hitokoto_guide.md" target="_blank" rel="noopener noreferrer">📘 詳細ガイド（Markdown）</a>
         </div>
       </div>
@@ -817,16 +820,17 @@
       <article class="guide-step">
         <div class="guide-step-head">
           <span class="who-tag">STEP 1｜Gemini へ登録（約1分・PC/スマホ対応）</span>
-          <h3>「カスタマイズ ＞ スキル ＞ 作成」（または「Gem を作成」）へ貼り付ける</h3>
+          <h3>ZIP をアップロード（または本文を貼り付け）して保存する</h3>
         </div>
         <div class="guide-grid">
           <div class="guide-text">
             <ol>
-              <li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a> を開き、左メニューの <strong>「カスタマイズ ＞ スキル ＞ 作成」</strong>（旧UIの場合は「Gem を作成」）を開きます（スマホのみの場合はブラウザの「PC版サイト」表示で開いてください）。</li>
-              <li>名前を <code>hitokoto</code> とし、上のボタンでコピーした<strong>スキル本文</strong>をカスタム指示欄へ貼り付けて保存します（知識ファイルを追加できる場合は <code>scam_and_noise_checklist.md</code> も添付）。</li>
+              <li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a> を開き、左メニューの <strong>「カスタマイズ ＞ スキル」</strong> を開きます（スマホのみの場合はブラウザの「PC版サイト」表示で開いてください）。</li>
+              <li><strong>ZIP を使う場合</strong>：「アップロード / インポート」からダウンロードした <code>hitokoto.zip</code> を<strong>解凍せずそのまま</strong>選んで保存します。</li>
+              <li><strong>コピペの場合</strong>：「作成」（旧UIでは「Gem を作成」）を開き、名前を <code>hitokoto</code> にしてコピーした本文を貼り付けます（可能であれば <code>scam_and_noise_checklist.md</code> も添付）。</li>
             </ol>
             <div class="alert-box tip">
-              💡 PC から ZIP 形式で入れたい場合は、リポジトリ上で <code>python3 scripts/build_and_verify.py</code> を実行して生成される <code>dist/hitokoto.zip</code> をそのままアップロードできます。
+              💡 外部連携（Google Workspace 連携等）は一切オンにする必要はありません。
             </div>
           </div>
           <div class="svg-frame">
@@ -998,7 +1002,7 @@
         </details>
         <details class="faq-item">
           <summary>Q6. 以前の Google ドライブ連携版や Gemini Notebook 版はどこにありますか？</summary>
-          <p>現在の <code>main</code> ブランチは連携なしの単体シンプル版へ一本化しています。旧 Google ドライブ連携版（<code>v1.5.1</code>）は <code>archive/gemini-skills</code> ブランチ、旧 Gemini Notebook 版は <code>archive/gemini-notebook</code> ブランチに保管しています。</p>
+          <p>現在の <code>main</code> ブランチは連携なしの単体シンプル版へ一本化しています。旧 Google ドライブ連携版は <code>archive/gemini-skills</code> ブランチ、旧 Gemini Notebook 版は <code>archive/gemini-notebook</code> ブランチに保管しています。</p>
         </details>
       </div>
     </section>
@@ -1008,6 +1012,8 @@
       <p>※ 掲載しているサンプルテキスト内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。</p>
       <p>
         <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub: TakumaYoshigai/hitokoto</a>
+        ｜
+        <a href="https://github.com/TakumaYoshigai/hitokoto/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
         ｜
         <a href="skills/hitokoto/SKILL.md">SKILL.md</a>
         ｜

@@ -13,9 +13,9 @@
 3. [skills/hitokoto/SKILL.md](../skills/hitokoto/SKILL.md) の先頭 YAML（`---` 〜 `---`）を除いた本文をコピーして「カスタム指示」へ貼り付けます（[Web ページ](../index.html) の「📋 スキル本文をコピー」ボタンでもワンクリックでコピーできます）。
 4. 同梱の知識ファイルを添付できる画面であれば、[skills/hitokoto/references/scam_and_noise_checklist.md](../skills/hitokoto/references/scam_and_noise_checklist.md)（および必要に応じて [family_profile.md](../skills/hitokoto/references/family_profile.md)）を添付して保存します。
 
-### 方法B：ZIP パッケージを作成してアップロード（PC 向け）
-1. リポジトリ直下で `python3 scripts/build_and_verify.py` を実行すると、`dist/hitokoto.zip` が生成されます。
-2. Gemini の **「カスタマイズ ＞ スキル ＞ アップロード / インポート」** から `dist/hitokoto.zip` を解凍せずそのまま選択して保存します。
+### 方法B：ZIP パッケージをダウンロードしてアップロード（PC 向け・おすすめ）
+1. [GitHub Releases](https://github.com/TakumaYoshigai/hitokoto/releases/latest) から [hitokoto.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip) をダウンロードします（ローカルで生成する場合は `python3 scripts/build_and_verify.py` を実行すると `dist/hitokoto.zip` が作られます）。
+2. Gemini の **「カスタマイズ ＞ スキル ＞ アップロード / インポート」** から `hitokoto.zip` を解凍せずそのまま選択して保存します。
 
 ---
 

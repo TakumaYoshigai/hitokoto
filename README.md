@@ -56,8 +56,9 @@ flowchart TD
 
 詳しい手順とサンプル検証は [docs/hitokoto_guide.md](docs/hitokoto_guide.md) をご覧ください。
 
-1. **スキル本文をコピーして Gemini へ登録する**
-   * [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) の本文（先頭 `---` 〜 `---` を除いた部分）をコピーし、Gemini の **「カスタマイズ ＞ スキル ＞ 作成」**（または「Gem を作成」）へ貼り付けて保存します（可能であれば [scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) も添付。PC からは `python3 scripts/build_and_verify.py` で作った `dist/hitokoto.zip` のアップロードも可）。
+1. **スキルを Gemini へ登録する（ZIP アップロード または コピペ）**
+   * **ZIP で登録する場合（PC 推奨）**：[GitHub Releases](https://github.com/TakumaYoshigai/hitokoto/releases/latest) から [hitokoto.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip) をダウンロードし、解凍せずにそのまま Gemini の **「カスタマイズ ＞ スキル ＞ アップロード / インポート」** へ登録します。
+   * **コピペで登録する場合（PC・スマホ両対応）**：[skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) の本文（先頭 `---` 〜 `---` を除いた部分）をコピーし、Gemini の **「カスタマイズ ＞ スキル ＞ 作成」**（または「Gem を作成」）へ貼り付けて保存します（可能であれば [scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) も添付）。
 2. **最初は「未記入」のまま使い始める（後から1行ずつ育成）**
    * 事前情報欄がすべて `（未記入）` のままでもすぐ使えます。すでに分かっている情報（例：糖尿病薬なし、通常課税世帯）があれば、スキル編集画面の「事前情報・カスタム設定」欄へ書き足しておけます。
 3. **サンプルテキストで動作確認する**
@@ -78,9 +79,10 @@ flowchart TD
 * [samples/sample_03_hospital_slip.txt](samples/sample_03_hospital_slip.txt) ― 架空の病院 外来予約票・注意書き（テキスト）
 * [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― 事前情報育成テスト用の架空の家族・ケアマネジャー背景メモ
 * [scripts/build_and_verify.py](scripts/build_and_verify.py) ― スキルパッケージ（`dist/hitokoto.zip`）ビルド＆整合性検証スクリプト
+* [GitHub Releases（配布用 ZIP）](https://github.com/TakumaYoshigai/hitokoto/releases/latest) ― `hitokoto.zip` をタグ連動で自動ビルド・配布
 * `assets/` ― GitHub Pages 用の説明イラスト一式（`.jpg`）
 * [AGENTS.md](AGENTS.md) ― Antigravity 向けリポジトリ開発ルール
-* `.github/workflows/verify.yml` ― CI 検証ワークフロー
+* `.github/workflows/` ― CI 検証・Release 自動配布ワークフロー（`verify.yml` / `release.yml`）
 
 ---
 
