@@ -12,7 +12,7 @@
 
 通常のAIが「親切にすべてを説明しようとする（足し算）」のに対し、ヒトコトは**「迷わせない1行だけを返す（引き算）」**ことと、**「判断に迷う背景不足は裏側で家族へ繋ぐ」**ことに徹しています。
 
-| 書類の例 | 通常のAI（足し算） | ヒトコト `/hitokoto`（引き算） | 裏側の見守り動作 |
+| 書類の例 | 通常のAI（足し算） | ヒトコト `@hitokoto`（引き算） | 裏側の見守り動作 |
 | :--- | :--- | :--- | :--- |
 | **役所の健診・納付通知**<br>（約800字・条例・3コース表・免除条件※1〜※6） | 長文の制度解説・コース比較・免除要件の箇条書きがズラッと返る | `💰 12/25までに3千円振込`<br>（※背景未確認時は判断保留） | 共有済みの固定台帳 `ヒトコト記録` 末尾へ静かに `【ログ】` を追記（本人画面に通知なし） |
 | **怪しい高額勧誘DM**<br>（赤帯の煽り・極小文字に月額12,800円×6回の定期購入罠） | 注意喚起と契約条件の解説が長文で返り、かえって判断に疲れる | `🗑️ 電話せずゴミ箱へ・家族共有済` | 家族向けに罠の詳細をまとめた `【要確認】` メモを起票 |
@@ -37,7 +37,7 @@
 
 ```mermaid
 flowchart TD
-    P["親側 /hitokoto（書類写真・PDFを送信）"] --> Check{"書類の判定と背景照合"}
+    P["親側 @hitokoto（書類写真・PDFを送信）"] --> Check{"書類の判定と背景照合"}
     Check -->|"低リスク・背景確認済（通常モード）"| Out1["本人画面：💰 12/25までに3千円振込（1行のみ）"]
     Check -->|"背景不明・詐欺・高額・期限切れ（家族相談モード）"| Out2["本人画面：✋ 触らず家族へ連絡・メモ共有済"]
 
@@ -49,7 +49,7 @@ flowchart TD
     Out1 -->|"裏側で静かに追記"| Logs
     Out2 -->|"確認1問付きで追記"| Logs
 
-    Logs -->|"ドキュメント直接検索で横断把握"| Fam["家族側 /hitokoto-family（チャットで1問回答：「母は糖尿病の薬は飲んでないよ」）"]
+    Logs -->|"ドキュメント直接検索で横断把握"| Fam["家族側 @hitokoto-family（チャットで1問回答：「母は糖尿病の薬は飲んでないよ」）"]
     Fam -->|"① 確認済を追記"| Logs
     Fam -->|"② 自動育成（次回から親側AIが即断）"| Prof
     Fam -->|"③ 親へ送れる確定1行を生成"| Final["LINE等で送信：🏥 火曜10時 保険証もつ"]
@@ -77,13 +77,13 @@ flowchart TD
    * スマホしかない場合は、ブラウザで `gemini.google.com` を「PC版サイト」表示にして登録できます（[導入ガイド](docs/gemini_skill_guide.md) の「方法C」参照）。
    * **Google ドライブ連携をオンにする**：親側・家族側の両方の Gemini で「設定 ＞ アプリ」（表示名は環境により異なります）から Google Workspace（Google ドライブ）連携と「Gemini アプリ アクティビティ」をオンにします（オフのままだと1行判定のみで、ドライブへの記録や家族連携は動きません）。
 2. **初期設定で固定2ファイルを作り、共有フォルダへ入れて共有する**
-   * 親側の Gemini チャットで **`/hitokoto 初期設定 母`**（1人運用なら `そのまま`）を実行すると、マイドライブ直下に `家族プロフィール_母` と `ヒトコト記録_母` の2ファイルが作成され、ファイル名（取得できた場合は URL）が表示されます。
+   * 親側の Gemini チャットで **`@hitokoto 初期設定 母`**（1人運用なら `そのまま`）を実行すると、マイドライブ直下に `家族プロフィール_母` と `ヒトコト記録_母` の2ファイルが作成され、ファイル名（取得できた場合は URL）が表示されます。（※お使いの環境・UI によっては `@` の代わりに `/`（`/hitokoto`・`/hitokoto-family`）で呼び出す場合があります。）
    * Google ドライブで **`ヒトコト_家族共有_母`** フォルダを手動作成してこの2ファイルを移動したうえで、家族の Gmail アドレスを指定して **「編集者」権限** で共有します（一度移動・共有すれば、次からは追記されるだけで自動共有されます）。
 3. **家族側でショートカット追加 ＆ 接続テスト**
    * 家族側の Google ドライブ「共有アイテム」から親フォルダを1度開き、**「整理 ＞ ショートカットを追加」** でマイドライブへ配置します。
-   * 家族側の Gemini チャットで **`/hitokoto-family 接続テスト`** を実行し、`✅ 接続OK` を確認します。
+   * 家族側の Gemini チャットで **`@hitokoto-family 接続テスト`** を実行し、`✅ 接続OK` を確認します。
 4. **サンプルテキストで動作確認する**
-   * `samples/` 配下の架空テキストサンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、`/hitokoto` と `/hitokoto-family` の動作をすぐ試せます（[Web配布・体験ページ](https://takumayoshigai.github.io/hitokoto/) からも確認できます）。
+   * `samples/` 配下の架空テキストサンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、`@hitokoto` と `@hitokoto-family` の動作をすぐ試せます（[Web配布・体験ページ](https://takumayoshigai.github.io/hitokoto/) からも確認できます）。
 
 > **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
 
@@ -114,7 +114,7 @@ flowchart TD
 * [samples/sample_01_city_notice.txt](samples/sample_01_city_notice.txt) ― 架空の自治体 健診・振込通知（テキスト）
 * [samples/sample_02_scam_dm.txt](samples/sample_02_scam_dm.txt) ― 架空の怪しい高額勧誘DM（テキスト）
 * [samples/sample_03_hospital_slip.txt](samples/sample_03_hospital_slip.txt) ― 架空の病院 外来予約票・注意書き（テキスト）
-* [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― `/hitokoto-family` 初期テスト用の架空の家族・ケアマネジャー背景メモ
+* [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― `@hitokoto-family` 初期テスト用の架空の家族・ケアマネジャー背景メモ
 * [AGENTS.md](AGENTS.md) ― Antigravity 向けリポジトリ開発ルール
 * `.github/workflows/` ― CI 整合性検証・タグ連動の自動リリースワークフロー
 * `.agents/` ― Antigravity 向け開発補助設定（詳細ルール・ZIP 生成検証スキル・QA/レビュー用サブエージェント）
