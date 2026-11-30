@@ -1,52 +1,37 @@
 # ヒトコト（Hitokoto） ― 情報過多を削ぎ落とす、たった1行の引き算AI
 
-複雑な役所通知・病院の予約票・怪しいDMなどの情報過多な書類から、高齢者やデジタル疲れを抱える人向けに **「絵文字1個＋20文字以内のたった1行」** だけを抽出し、離れて暮らす家族と安全に見守り連携できる **Gemini Notebook（旧 NotebookLM）用ソースリポジトリ** です。
+複雑な役所通知・病院の予約票・怪しいDMなどの情報過多な書類から、高齢者やデジタル疲れを抱える人向けに **「絵文字1個＋20文字以内のたった1行」** だけを返す、**外部連携なし・単体動作の Gemini スキル** です。
 
-専用アプリのインストールやサーバー構築、待機時間の長い Google ドライブ連携ツールの都度呼び出しは不要。**このリポジトリのルールページ／ファイルを Gemini Notebook の「ソース」として追加し、カスタム指示を貼るだけ** で今日から使えます。
+外部ストレージやチャットツールへの接続待ちを一切なくし、**「写真を撮って送れば数秒で1行が返る」** 体験に振り切りました。さらにスキルの中に **見守り者が少しずつ背景を書き足せる余白（事前情報欄）** を用意しており、最初は未記入のまま使い始めて、後から1行ずつ育てていけます。
 
-> **Webガイドページ（GitHub Pages）**：[https://takumayoshigai.github.io/hitokoto/](https://takumayoshigai.github.io/hitokoto/) ｜ **対応環境**：Gemini Notebook（旧 NotebookLM） ｜ **ライセンス**：[MIT](LICENSE)
+> **Web紹介・ワンクリックコピーページ**：[https://takumayoshigai.github.io/hitokoto/](https://takumayoshigai.github.io/hitokoto/) ｜ **対応環境**：Gemini（無料版・有料版） ｜ **ライセンス**：[MIT](LICENSE)
 >
-> ※ 従来の「Gemini スキル（ZIP）＋ Google ドライブ自動追記版（v1.5.1）」は、`archive/gemini-skills` ブランチに保管しています。
-
----
-
-## 🔗 Gemini Notebook へそのまま登録できるソース一覧
-
-Gemini Notebook の「ソースを追加」から、以下の URL またはファイルをそのままソースとして読み込めます。
-
-| 用途 | Gemini Notebook への登録方法（推奨） | リポジトリ内ファイル |
-| :--- | :--- | :--- |
-| **① ルールブック（必須）** | 「ウェブサイト」に `https://takumayoshigai.github.io/hitokoto/notebook/source.html` を追加（または [hitokoto_rules_source.md](notebook/hitokoto_rules_source.md) をアップロード） | [notebook/source.html](notebook/source.html)<br>[notebook/hitokoto_rules_source.md](notebook/hitokoto_rules_source.md) |
-| **② 家族プロフィール（背景）** | [family_profile_template.md](notebook/family_profile_template.md) を記入して「テキストを貼り付け」（または Google ドキュメントとして追加） | [notebook/family_profile_template.md](notebook/family_profile_template.md) |
-| **③ チャットカスタム指示** | 右上チャット設定 ＞「会話スタイルを定義 ＞ カスタム」へ全文コピペ | [notebook/chat_custom_instruction.md](notebook/chat_custom_instruction.md) |
-| **④ 動作確認用サンプル** | テスト時は [sample_04_family_memo.txt](samples/sample_04_family_memo.txt) 等をソース追加 | [samples/](samples/) |
-
-* GitHub Raw URL で取得する場合：`https://raw.githubusercontent.com/TakumaYoshigai/hitokoto/main/notebook/hitokoto_rules_source.md`
+> ※ 旧版の保管先：Google ドライブ連携版は `archive/gemini-skills` ブランチ、Gemini Notebook 版は `archive/gemini-notebook` ブランチに保管しています。
 
 ---
 
 ## 🔍 ビフォー／アフター（通常のAIとの違い）
 
-通常のAIが「親切にすべてを説明しようとする（足し算）」のに対し、ヒトコトは**「迷わせない1行だけを返す（引き算）」**ことと、**「判断に迷う背景不足は原本写真ごと家族へ繋ぐ」**ことに徹しています。
+通常のAIが「親切にすべてを説明しようとする（足し算）」のに対し、ヒトコトは**「迷わせない1行だけを返す（引き算）」**ことと、**「判断に迷う背景不足は安全に保留して家族へつなぐ」**ことに徹しています。
 
-| 書類の例 | 通常のAI（足し算） | ヒトコト：親モード（引き算） | 家族側の見守り動作（家族モード） |
+| 書類の例 | 通常のAI（足し算） | ヒトコト：通常モード（引き算） | 家族レポート ＆ 育成（見守り者向け） |
 | :--- | :--- | :--- | :--- |
-| **役所の健診・納付通知**<br>（約1,800字・条例・3コース表・免除条件※1〜※6） | 長文の制度解説・コース比較・免除要件の箇条書きがズラッと返る | `💰 12/25までに3千円振込`<br>（※背景未確認時は判断保留） | `家族：要確認ある？` で `📝 日常書類サマリー` として一覧確認 |
-| **怪しい高額勧誘DM**<br>（赤帯の煽り・極小文字に月額12,800円×6回の定期購入罠） | 注意喚起と契約条件の解説が長文で返り、かえって判断に疲れる | `🗑️ 電話せずゴミ箱へ・写真共有済` | `🚨 要確認` に罠の詳細付きで表示（画像原本もノートブック上で確認可） |
-| **病院の外来予約票**<br>（専門薬剤名・絶食注意・駐車場・精算機手順） | 検査前の食事・服薬分岐や院内手順の長い説明が並ぶ | 初回：`✋ 触らず家族へ連絡・写真共有済`<br>回答後：`🏥 火曜10時 保険証もつ` | 「確認したい1問」を表示 → 家族の回答から確定1行＋プロフィール追記行を生成 |
+| **役所の健診・納付通知**<br>（約1,800字・条例・3コース表・免除条件※1〜※6） | 長文の制度解説・コース比較・免除要件の箇条書きがズラッと返る | `💰 12/25までに3千円振込`<br>（※事前情報未記入時は安全に保留） | `家族レポート` を添えると除外理由や注意点を整理 |
+| **怪しい高額勧誘DM**<br>（赤帯の煽り・極小文字に月額12,800円×6回の定期購入罠） | 注意喚起と契約条件の解説が長文で返り、かえって判断に疲れる | `🗑️ 電話せずゴミ箱へ・家族に伝えて` | 極小文字の契約罠を検知して第1優先で電話を阻止 |
+| **病院の外来予約票**<br>（専門薬剤名・絶食注意・駐車場・精算機手順） | 検査前の食事・服薬分岐や院内手順の長い説明が並ぶ | 未記入時：`✋ 触らず待って・家族に紙を見せて`<br>育成後：`🏥 火曜10時 保険証もつ` | 「確認1問」表示 → 見守り者が答えると確定1行＋**事前情報欄用コピペメモ**を生成 |
 
 ---
 
 ## ✨ 主な特徴
 
-* **ドライブ接続待ちゼロ・高速＆安定応答**
-  * ルールと `家族プロフィール` をノートブックのソースとして常駐させるため、毎回外部の Google ドライブ検索ツールを待つ必要がありません。
-* **書類の原本写真・PDFをそのまま家族と共有**
-  * 親（または代理の家族）が写真をソースに追加した時点で、編集者共有された家族全員が原本画像と OCR テキストを確認できます。
-* **極限の引き算（20文字1行）＆ 判断保留ガード**
-  * デフォルト（親モード）では前置き・長文・複数選択肢をすべて禁止し、**`[絵文字1個] [日本語20文字以内の1行]`** のみを返します。服薬状況や免除区分が `家族プロフィール` で未確認の場合は推測せず **`✋ 触らず家族へ連絡・写真共有済`** と安全に保留します。
-* **1つのノートブックで親子2モード兼用**
-  * 「最新の書類を一言で」→ **親モード（20文字1行）**、`家族：要確認ある？` → **家族モード（要確認ブリーフィング＋確定ヒトコト＋プロフィール追記行生成）** に自動で切り替わります。
+* **外部連携ゼロ・待ち時間なしで即応**
+  * クラウドへの接続・検索・追記を一切行わないため、通信待ちやツール停止エラーが起きず、写真を送ってから数秒で1行が返ります。
+* **未記入のまま即使える ＆ 1行ずつ育てられる余白**
+  * [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) 内の「事前情報・カスタム設定」欄（および拡張用の [family_profile.md](skills/hitokoto/references/family_profile.md)）はすべて `（未記入）` のまま安全に動作します。分かることだけ見守り者が自由メモ欄に1行ずつ書き足すだけで精度が上がります。
+* **判断保留ガード（推測で即断しない）**
+  * 服薬状況（糖尿病薬・抗凝固薬など）や免除区分、契約有無が未記入・不明のまま AI が推測することはありません。迷う書類は必ず **`✋ 触らず待って・家族に紙を見せて`** と安全に止めます。
+* **家族レポート ＆ スキル育成メモ生成**
+  * 見守り者が「`家族レポート`」「`事前情報にまとめて`」と添えて確認すると、親へ LINE 等で送れる **確定1行**・**裏レポート**・**事前情報欄へ貼れる育成メモ** をチャット内でまとめて生成します。
 
 ---
 
@@ -54,63 +39,53 @@ Gemini Notebook の「ソースを追加」から、以下の URL またはフ�
 
 ```mermaid
 flowchart TD
-    S0["初期ソース登録：ルール（source.html / .md）＋ 家族プロフィール"] --> NB["共有 Gemini Notebook（例：ヒトコト_母）"]
-    P["親側（または代理家族）：書類写真・PDFをソースに追加"] --> NB
-    NB -->|"「最新の書類を一言で」"| Out1{"親モード（ルール＋プロフィール照合）"}
-    Out1 -->|"低リスク・背景確認済"| R1["💰 12/25までに3千円振込（20文字1行）"]
-    Out1 -->|"背景不明・詐欺・高額・期限切れ"| R2["✋ 触らず家族へ連絡・写真共有済（20文字1行）"]
+    P["親御さん：書類の写真を撮って @hitokoto へ送信"] --> Check{"スキル内の事前情報欄と照合<br>（未記入のままでOK）"}
+    Check -->|"低リスク・事前情報で確認済"| Out1["💰 12/25までに3千円振込（20文字1行）"]
+    Check -->|"背景未記入・高額・服薬リスク・期限切れ"| Out2["✋ 触らず待って・家族に紙を見せて"]
+    Check -->|"悪質詐欺・定期購入トラップ"| Out3["🗑️ 電話せずゴミ箱へ・家族に伝えて"]
 
-    NB -->|"「家族：要確認ある？」"| Fam["家族モード（全ソース横断ブリーフィング）"]
-    Fam -->|"❓ 確認1問に回答"| Gen["① 親へ送る確定1行生成 ＋ ② プロフィール追記行出力"]
-    Gen -->|"メモに保存→ソース変換 / 同期ドキュメント追記"| S0
-    Gen -->|"LINE等で送信"| R3["🏥 火曜10時 保険証もつ"]
+    Out2 -->|"親がLINE等で紙面の写真を送信"| Fam["見守り者：家族側の @hitokoto で「家族レポート」確認"]
+    Fam -->|"「母は糖尿病の薬は飲んでないよ」"| Grow["① 親へ送る確定1行を生成<br>② 事前情報欄へ貼る育成メモ出力"]
+    Grow -->|"LINE等で親へ返信"| Final["🏥 火曜10時 保険証もつ"]
+    Grow -->|"気づいた時にスキル編集画面へ1行追記"| Check
 ```
 
 ---
 
-## 🚀 クイックスタート（所要約5分・4ステップ）
+## 🚀 クイックスタート（所要約3分・3ステップ）
 
-詳しい手順と検証シナリオは [docs/gemini_notebook_guide.md](docs/gemini_notebook_guide.md) をご覧ください。
+詳しい手順とサンプル検証は [docs/hitokoto_guide.md](docs/hitokoto_guide.md) をご覧ください。
 
-1. **ノートブックを作成する**
-   * [Gemini Notebook](https://notebook.google/) で見守り対象ごとにノートブックを1つ作成します（例：`ヒトコト_母`）。
-2. **ソースを2つ追加する**
-   * **ルールソース**：「ソースを追加 ＞ ウェブサイト」で `https://takumayoshigai.github.io/hitokoto/notebook/source.html` を追加します（または [notebook/hitokoto_rules_source.md](notebook/hitokoto_rules_source.md) をアップロード）。
-   * **家族プロフィール**：[notebook/family_profile_template.md](notebook/family_profile_template.md) を記入し、「テキストを貼り付け」（または Google ドキュメントとして追加）から登録します（お試し時は [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) でも可）。
-3. **「チャットを設定」へカスタム指示を保存する**
-   * ノートブック画面右上の調整アイコン ＞「会話スタイルを定義 ＞ カスタム」へ [notebook/chat_custom_instruction.md](notebook/chat_custom_instruction.md) のプロンプト全文を貼り付けて保存します。
-4. **家族を「編集者」で共有し、サンプルで動作確認する**
-   * 右上の「共有」から家族の Gmail アドレスを **「編集者」** 権限で追加します。
-   * [samples/](samples/) 配下の架空サンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)）をソースに追加し、`最新の書類を一言で` や `家族：要確認ある？` で動作をすぐ試せます。
-
-> **運用上の注意**：Gemini Notebook のチャット履歴はユーザーごとに非共有のため、書類は「ソースを追加」で共有し、マイナンバー・暗証番号・パスワードが写った書類はソースに上げないでください（詳細は [Gemini Notebook 導入ガイド](docs/gemini_notebook_guide.md) 参照）。
+1. **スキル本文をコピーして Gemini へ登録する**
+   * [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) の本文（先頭 `---` 〜 `---` を除いた部分）をコピーし、Gemini の **「カスタマイズ ＞ スキル ＞ 作成」**（または「Gem を作成」）へ貼り付けて保存します（可能であれば [scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) も添付。PC からは `python3 scripts/build_and_verify.py` で作った `dist/hitokoto.zip` のアップロードも可）。
+2. **最初は「未記入」のまま使い始める（後から1行ずつ育成）**
+   * 事前情報欄がすべて `（未記入）` のままでもすぐ使えます。すでに分かっている情報（例：糖尿病薬なし、通常課税世帯）があれば、スキル編集画面の「事前情報・カスタム設定」欄へ書き足しておけます。
+3. **サンプルテキストで動作確認する**
+   * [samples/](samples/) 配下の架空サンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、通常判定・判断保留・`家族レポート` の動きをすぐ試せます。
 
 ---
 
 ## 📁 収録ファイル一覧
 
 * [README.md](README.md) ― 本ドキュメント
-* [index.html](index.html) ― GitHub Pages 用 紹介・ソースURL案内・ビジュアルガイド
-* [docs/gemini_notebook_guide.md](docs/gemini_notebook_guide.md) ― Gemini Notebook 導入・5分検証・運用ガイド
-* [notebook/source.html](notebook/source.html) ― Gemini Notebook「ウェブサイト」ソース登録用の軽量 HTML ルールブック
-* [notebook/hitokoto_rules_source.md](notebook/hitokoto_rules_source.md) ― Gemini Notebook 用 統合ルールソース（Markdown版）
-* [notebook/family_profile_template.md](notebook/family_profile_template.md) ― Gemini Notebook 用 家族プロフィールテンプレート
-* [notebook/chat_custom_instruction.md](notebook/chat_custom_instruction.md) ― チャット設定用 カスタム指示プロンプト（親子2モード兼用）
+* [index.html](index.html) ― GitHub Pages 用 紹介・ワンクリックコピー・ビジュアル導入ガイド
+* [docs/hitokoto_guide.md](docs/hitokoto_guide.md) ― 導入・スキル育成・動作確認ガイド
+* [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) ― 単体『ヒトコト』スキル本体（20文字1行ルール＋事前情報・育成余白＋家族レポートモード）
+* [skills/hitokoto/references/scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) ― 詐欺DM・判断保留・視覚ノイズ判定チェックリスト
+* [skills/hitokoto/references/family_profile.md](skills/hitokoto/references/family_profile.md) ― 拡張用 家族プロフィールテンプレート（未記入でもOK）
 * [samples/sample_01_city_notice.txt](samples/sample_01_city_notice.txt) ― 架空の自治体 健診・振込通知（テキスト）
 * [samples/sample_02_scam_dm.txt](samples/sample_02_scam_dm.txt) ― 架空の怪しい高額勧誘DM（テキスト）
 * [samples/sample_03_hospital_slip.txt](samples/sample_03_hospital_slip.txt) ― 架空の病院 外来予約票・注意書き（テキスト）
-* [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― 初期テスト用の架空の家族・ケアマネジャー背景メモ
-* [scripts/verify_notebook_sources.py](scripts/verify_notebook_sources.py) ― ソース同期・カスタム指示文字数・リンク切れ・非公開ファイル非リーク検証スクリプト
+* [samples/sample_04_family_memo.txt](samples/sample_04_family_memo.txt) ― 事前情報育成テスト用の架空の家族・ケアマネジャー背景メモ
+* [scripts/build_and_verify.py](scripts/build_and_verify.py) ― スキルパッケージ（`dist/hitokoto.zip`）ビルド＆整合性検証スクリプト
 * `assets/` ― GitHub Pages 用の説明イラスト一式（`.jpg`）
 * [AGENTS.md](AGENTS.md) ― Antigravity 向けリポジトリ開発ルール
-* `.github/workflows/verify.yml` ― CI 整合性検証ワークフロー
-
-> **旧版（Gemini Skills ＋ Google ドライブ連携）について**：ZIP パッケージ配布および Google ドライブ自動追記版のコード・ガイドは `archive/gemini-skills` ブランチ（タグ `v1.5.1`）に保管しています。
+* `.github/workflows/verify.yml` ― CI 検証ワークフロー
 
 ---
 
 ## ⚖️ 免責事項 ＆ ライセンス
 
-* 本ツールおよびルールソースは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。
+* 本スキルは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。
 * 本リポジトリに含まれるサンプル書類内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。
 * 本プロジェクトは [MIT License](LICENSE) のもとで公開されています。

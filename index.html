@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ヒトコト（Hitokoto） ― 情報過多を削ぎ落とす、たった1行の引き算AI</title>
-  <meta name="description" content="複雑な役所通知・病院の予約票・怪しいDMから、高齢者やデジタル疲れを抱える人向けに「絵文字1個＋20文字以内の1行」だけを抽出し、離れて暮らす家族と安全に見守り連携できる Gemini Notebook 用ソースリポジトリ＆ガイド。" />
+  <meta name="description" content="複雑な役所通知・病院の予約票・怪しいDMから、高齢者やデジタル疲れを抱える人向けに「絵文字1個＋20文字以内の1行」だけを返す、外部連携なし・単体動作の Gemini スキル。見守り者が少しずつ事前情報を書き足して育てられます。" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -627,9 +627,9 @@
     <div class="topnav-inner">
       <a class="brand" href="#">💬 ヒトコト（Hitokoto）</a>
       <div class="nav-links">
-        <a href="#what-is-notebook">Notebook版とは？</a>
+        <a href="#what-is-skill">特徴</a>
         <a href="#before-after">違いを見る</a>
-        <a href="#guide">導入ガイド</a>
+        <a href="#guide">導入・育成ガイド</a>
         <a href="#samples-heading">試してみる</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -639,23 +639,23 @@
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-badge">Gemini Notebook 対応｜接続待ちゼロ・原本写真共有</div>
+        <div class="hero-badge">外部連携なし・単体スキル｜待ち時間ゼロ・未記入でも即動作</div>
         <h1>ヒトコト（Hitokoto）</h1>
         <p class="hero-catch">複雑な手紙やチラシを「たった1行」に。<br />離れて暮らす親を守る、引き算のAI。</p>
         <p class="lead">
-          役所の通知、病院の予約票、怪しいDM…。文字だらけの書類から<strong>「絵文字1個＋20文字以内の1行」</strong>だけを取り出し、迷う案件は原本写真ごとご家族と安全に共有します。このページのルールソースを <strong>Gemini Notebook（旧 NotebookLM）</strong> に登録するだけですぐ始められます。
+          役所の通知、病院の予約票、怪しいDM…。文字だらけの書類から<strong>「絵文字1個＋20文字以内の1行」</strong>だけを数秒で返します。クラウド連携の待ち時間や複雑な設定はゼロ。スキル内に<strong>見守り者が少しずつ事前情報を書き足せる余白</strong>があり、未記入のまま始めて後から育てられます。
         </p>
         <div class="hero-actions">
-          <a class="btn primary" href="#guide">📘 5分でできる導入ガイド</a>
-          <a class="btn hero-ghost" href="notebook/source.html">🌐 ルールソースHTMLを開く</a>
-          <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/chat_custom_instruction.md" target="_blank" rel="noopener noreferrer">💬 チャットカスタム指示</a>
+          <button class="btn primary sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 スキル本文をコピーしてすぐ使う</button>
+          <a class="btn hero-ghost" href="#guide">📘 3分導入・育成ガイド</a>
+          <a class="btn hero-ghost" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">📄 SKILL.md を開く</a>
         </div>
         <div class="hero-links">
           <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
           ｜
-          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_notebook_guide.md" target="_blank" rel="noopener noreferrer">詳細ガイド（Markdown）</a>
+          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/hitokoto_guide.md" target="_blank" rel="noopener noreferrer">詳細ガイド（Markdown）</a>
           ｜
-          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/family_profile_template.md" target="_blank" rel="noopener noreferrer">家族プロフィール雛形</a>
+          <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/references/family_profile.md" target="_blank" rel="noopener noreferrer">拡張プロフィール雛形</a>
         </div>
       </div>
       <div class="hero-media">
@@ -665,34 +665,34 @@
   </header>
 
   <main class="container">
-    <!-- What is Gemini Notebook Hitokoto -->
-    <section id="what-is-notebook" aria-labelledby="nb-heading">
-      <h2 class="sec-title" id="nb-heading">💡 Gemini Notebook 版「ヒトコト」のしくみ</h2>
-      <p class="sec-desc">専用アプリや待ち時間の長いクラウド検索は不要。Gemini Notebook（旧 NotebookLM）にルールURLを1回入れるだけで始められます。</p>
+    <!-- What is Simple Hitokoto -->
+    <section id="what-is-skill" aria-labelledby="skill-heading">
+      <h2 class="sec-title" id="skill-heading">💡 連携なし・単体スキル「ヒトコト」のしくみ</h2>
+      <p class="sec-desc">外部サービス連携をすべて削ぎ落としたことで、接続待ちや設定トラブルなしで「1行だけの体験」に集中できます。</p>
       <div class="concept-box">
         <div class="concept-img">
-          <img src="assets/skill-concept.jpg" alt="山積みの複雑な書類が、ルールソースを入れたノートブックを通ってたった1枚のシンプルな結論カードになる仕組みのイラスト" />
+          <img src="assets/skill-concept.jpg" alt="山積みの複雑な書類が、ヒトコトを通ってたった1枚のシンプルな結論カードになる仕組みのイラスト" />
         </div>
         <div class="point-list">
           <div class="point-item">
             <span class="point-num">1</span>
             <div>
-              <strong>URL 登録1回・ドライブ接続待ちゼロ</strong>
-              <span>ルールブック（<code>source.html</code>）と <code>家族プロフィール</code> をノートブックのソースとして常駐させるため、毎回外部検索ツールを待たずに高速かつ安定して応答します。</span>
+              <strong>外部連携ゼロで2〜3秒の高速応答</strong>
+              <span>クラウド検索やファイル追記を行わないため、「接続しています…」で止まることがありません。親御さんが写真を撮って送ればすぐに1行が返ります。</span>
             </div>
           </div>
           <div class="point-item">
             <span class="point-num">2</span>
             <div>
-              <strong>書類の原本写真・PDFをそのまま家族と共有</strong>
-              <span>親御さん（または代理のご家族）が書類写真をノートブックへ追加した時点で、編集者共有したご家族全員が原本画像と OCR テキストを確認できます。</span>
+              <strong>未記入のまま即使えて、1行ずつ育てられる余白設計</strong>
+              <span>スキル内の「事前情報・カスタム設定」欄はすべて <code>（未記入）</code> でも安全に動作（判断保留）。分かることだけ見守り者が1行ずつ書き足して精度を上げられます。</span>
             </div>
           </div>
           <div class="point-item">
             <span class="point-num">3</span>
             <div>
-              <strong>1つのノートブックで親子2モードを自動切り替え</strong>
-              <span>普段の「最新の書類を一言で」では <strong>20文字以内の1行のみ</strong> を返し、ご家族が「<code>家族：要確認ある？</code>」と聞くと横断ブリーフィングと確定1行を生成します。</span>
+              <strong>迷う書類だけ家族レポート ＆ LINE 併用でフォロー</strong>
+              <span>判断に迷う紙面は <code>✋ 触らず待って・家族に紙を見せて</code> で安全にストップ。親御さんが普段使っている LINE 等で写真を送れば、家族が裏レポートで確認できます。</span>
             </div>
           </div>
         </div>
@@ -717,9 +717,9 @@
             <p>「令和8年度後期高齢者特別健診のご案内です。A・B・Cコースの対象条件を確認のうえ、12月25日までに3,000円を指定口座へお振り込みください。なお住民税非課税世帯の方は12月18日までに免除申請書と所得課税証明書を…」と長文解説と例外条件がズラッと返ります。</p>
           </div>
           <div class="ba-card ba-after">
-            <span class="ba-label">親モード（引き算の1行）</span>
+            <span class="ba-label">通常モード（引き算の1行）</span>
             <div class="hitokoto-line">💰 12/25までに3千円振込</div>
-            <p class="sub-note">※<code>家族プロフィール</code> で非課税非該当が確認済の場合。家族モード（<code>家族：要確認ある？</code>）では <code>📝 その他の日常書類サマリー</code> として一覧確認できます（未確認時は推測せず判断保留）。</p>
+            <p class="sub-note">※事前情報欄で非課税非該当が確認済の場合。未記入のままなら推測せず <code>✋ 触らず待って・家族に紙を見せて</code> と安全に判断保留します。</p>
           </div>
         </div>
         <div class="panel-footer">
@@ -735,9 +735,9 @@
             <p>「このチラシは公的機関の通知のように見えますが、下部の小さな文字に民間事業者の広告である旨と定期購入への自動移行条件が記載されています。電話をかける際は契約条件や解約方法をよく確認し…」と長い箇条書きが返り、読むだけで疲れてしまいます。</p>
           </div>
           <div class="ba-card ba-after">
-            <span class="ba-label">親モード（第1優先の遮断＋写真共有）</span>
-            <div class="hitokoto-line">🗑️ 電話せずゴミ箱へ・写真共有済</div>
-            <p class="sub-note">極小文字の「月額12,800円×6回・電話不可解約」の罠を検知。即座に廃棄を促しつつ、ノートブック上で原本写真ごと家族モードの <code>🚨 要確認</code> に表示されます。</p>
+            <span class="ba-label">通常モード（第1優先の遮断）</span>
+            <div class="hitokoto-line">🗑️ 電話せずゴミ箱へ・家族に伝えて</div>
+            <p class="sub-note">極小文字の「月額12,800円×6回・電話不可解約」の罠を検知。即座に電話を止めつつ、見守り者が「<code>家族レポート</code>」と聞くと罠の根拠も整理します。</p>
           </div>
         </div>
         <div class="panel-footer">
@@ -753,13 +753,13 @@
             <p>「次回は12月22日午前10時、採血のため30分前に1階採血室へ。前日21時以降は絶食し、糖尿病治療薬やインスリン使用中の方は当日朝中止、ワーファリン服用中は5分圧迫止血、駐車場料金改定は…」と専門用語と注意書きが並びます。</p>
           </div>
           <div class="ba-card ba-after">
-            <span class="ba-label">親モード（判断保留 → 回答後の1行）</span>
-            <div class="hitokoto-line">✋ 触らず家族へ連絡・写真共有済</div>
-            <p class="sub-note">初回は糖尿病薬の服用有無が未確認のため推測せず保留。家族がチャットで「母は糖尿病の薬は飲んでないよ」と答えると <strong>🏥 火曜10時 保険証もつ</strong> とプロフィール追記行が出力されます。</p>
+            <span class="ba-label">通常モード（未記入時は保留 → 育成後）</span>
+            <div class="hitokoto-line">✋ 触らず待って・家族に紙を見せて</div>
+            <p class="sub-note">初期状態（未記入）は推測せず保留。見守り者が「<code>家族レポート 母は糖尿病の薬は飲んでないよ</code>」と答えると <strong>🏥 火曜10時 保険証もつ</strong> と育成メモが出力され、事前情報欄へ1行貼れば次回から即断します。</p>
           </div>
         </div>
         <div class="panel-footer">
-          <span>医療リスクは独断せず家族へ確認1問を出し、回答後は親向け1行を自動生成</span>
+          <span>医療リスクは独断せず保留し、見守り者の1行追記でスキルが育ちます</span>
           <a class="btn sm" href="samples/sample_03_hospital_slip.txt">サンプルテキストを開く →</a>
         </div>
       </div>
@@ -767,96 +767,81 @@
 
     <!-- Family Loop -->
     <section id="flow" aria-labelledby="flow-heading">
-      <h2 class="sec-title" id="flow-heading">🔄 共有ノートブックで見守る4ステップ</h2>
-      <p class="sec-desc">親側・家族側で別々の複雑な設定は不要。1つの共有 Gemini Notebook の中で見守りループが回ります。</p>
+      <h2 class="sec-title" id="flow-heading">🔄 見守り ＆ スキル育成の4ステップ</h2>
+      <p class="sec-desc">難しいクラウド連携はなし。1つのスキルと普段の連絡（LINE 等）の組み合わせで自然にスキルが育ちます。</p>
       <div class="loop-banner">
-        <img src="assets/family-loop.jpg" alt="親と子のスマートフォンが中央の共有クラウドノートブックを通じて見守りループで繋がっているイラスト" />
+        <img src="assets/family-loop.jpg" alt="親と子のスマートフォンが見守りループで繋がっているイラスト" />
       </div>
       <div class="grid-4">
         <div class="card">
-          <span class="step-num">1. 初期準備</span>
-          <h3>ソース2つを登録</h3>
-          <p>ルールブック（<code>source.html</code>）と <code>家族プロフィール</code> を追加し、「チャットを設定」にカスタム指示を貼って家族を編集者共有します。</p>
+          <span class="step-num">1. かんたん導入</span>
+          <h3>1スキル登録（未記入OK）</h3>
+          <p><code>SKILL.md</code> の本文を Gemini に貼るだけ。事前情報欄はすべて <code>（未記入）</code> のままで始められます。</p>
         </div>
         <div class="card">
-          <span class="step-num">2. 親側（または代理）</span>
-          <h3>写真追加 → 1行確認</h3>
-          <p>書類の写真をソースに追加し「最新の書類を一言で」と送信。原本写真ごと共有しつつ、画面には20文字1行だけを返します。</p>
+          <span class="step-num">2. 親御さん</span>
+          <h3>写真を送って1行即応</h3>
+          <p>書類写真を撮って送れば数秒で20文字1行が返答。迷う紙は <code>✋ 触らず待って・家族に紙を見せて</code> で止まります。</p>
         </div>
         <div class="card">
-          <span class="step-num teal">3. 家族側</span>
-          <h3>要確認を横断把握</h3>
-          <p>家族が「<code>家族：要確認ある？</code>」と聞くと、原本ソースとプロフィールを照合して <code>🚨 要確認</code> と「確認したい1問」を一覧表示します。</p>
+          <span class="step-num teal">3. 見守り者</span>
+          <h3>家族レポートで確認</h3>
+          <p>LINE 等で届いた紙面写真を家族側の <code>@hitokoto</code> へ「<code>家族レポート</code>」付きで送り、確認ポイントを一瞬で把握します。</p>
         </div>
         <div class="card">
-          <span class="step-num teal">4. 確定ヒトコト</span>
-          <h3>親へ送信・背景育成</h3>
-          <p>1問答えるだけで親へ送れる確定1行（例：<code>🏥 火曜10時 保険証もつ</code>）と、プロフィール追記用テキストが出力されます。</p>
+          <span class="step-num teal">4. スキル育成</span>
+          <h3>1行追記で次回から即断</h3>
+          <p>返ってきた確定1行を親へ返信しつつ、育成メモ1行をスキル編集画面の事前情報欄へ貼れば次回から即断できます。</p>
         </div>
       </div>
     </section>
 
     <!-- Visual Setup Guide -->
     <section id="guide" aria-labelledby="guide-heading">
-      <h2 class="sec-title" id="guide-heading">📘 5分でできる Gemini Notebook 導入ガイド</h2>
-      <p class="sec-desc">見守り対象ごとにノートブックを1つ作り、ルールソース・家族プロフィール・カスタム指示を入れるだけですぐ使えます。</p>
+      <h2 class="sec-title" id="guide-heading">📘 3分でできる導入・スキル育成ガイド</h2>
+      <p class="sec-desc">ZIP のやり取りすら不要。下のボタンで本文をコピーして Gemini へ貼るだけですぐ使えます。</p>
 
       <div class="prep-banner">
-        <h3>🔗 最初に使う公式ソース URL（コピーしてそのまま登録）</h3>
-        <p style="margin:0 0 8px;font-size:13.5px;color:#1e3a8a;">
-          <a href="https://notebook.google/" target="_blank" rel="noopener noreferrer">Gemini Notebook</a> の「ソースを追加 ＞ ウェブサイト」へ下の URL を貼るだけでルール一式を読み込めます（ファイルで追加したい場合は <a href="notebook/hitokoto_rules_source.md">notebook/hitokoto_rules_source.md</a> をアップロードしてください）。
+        <h3>📋 ステップ0：スキル本文をワンクリックでコピー</h3>
+        <p style="margin:0 0 10px;font-size:13.5px;color:#1e3a8a;">
+          下のボタンを押すと、<a href="skills/hitokoto/SKILL.md">skills/hitokoto/SKILL.md</a> から先頭の管理ヘッダ（YAML）を除いた本体すべてをクリップボードへコピーします（チェックリストは <a href="skills/hitokoto/references/scam_and_noise_checklist.md">scam_and_noise_checklist.md</a>）。
         </p>
-        <div class="copy-box">
-          <span class="copy-text">https://takumayoshigai.github.io/hitokoto/notebook/source.html</span>
-          <button class="copy-btn" type="button" data-copy="https://takumayoshigai.github.io/hitokoto/notebook/source.html">📋 ソースURLをコピー</button>
-        </div>
-        <div class="prep-grid">
-          <div class="who-card">
-            <div>
-              <strong>💬 チャット設定へ貼り付ける指示</strong>
-              <span>親子2モード兼用・そのままコピペOK</span>
-            </div>
-            <a class="btn primary sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/chat_custom_instruction.md" target="_blank" rel="noopener noreferrer">開いてコピー</a>
-          </div>
-          <div class="who-card">
-            <div>
-              <strong>👪 家族プロフィール雛形</strong>
-              <span>持病・薬・契約の背景メモテンプレート</span>
-            </div>
-            <a class="btn teal sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/family_profile_template.md" target="_blank" rel="noopener noreferrer">テンプレートを開く</a>
-          </div>
+        <div class="sample-actions">
+          <button class="btn primary sm sample-copy-btn" type="button" data-src="skills/hitokoto/SKILL.md" data-strip-frontmatter="true">📋 スキル本文をコピー（推奨）</button>
+          <a class="btn teal sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/references/scam_and_noise_checklist.md" target="_blank" rel="noopener noreferrer">🛡️ 判定チェックリストを開く</a>
+          <a class="btn sm" href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/hitokoto_guide.md" target="_blank" rel="noopener noreferrer">📘 詳細ガイド（Markdown）</a>
         </div>
       </div>
 
       <!-- STEP 1 -->
       <article class="guide-step">
         <div class="guide-step-head">
-          <span class="who-tag">STEP 1｜ノートブック作成 ＋ ルールソース追加（約1分）</span>
-          <h3>見守り対象ごとにノートブックを作り、ルールソースを登録する</h3>
+          <span class="who-tag">STEP 1｜Gemini へ登録（約1分・PC/スマホ対応）</span>
+          <h3>「カスタマイズ ＞ スキル ＞ 作成」（または「Gem を作成」）へ貼り付ける</h3>
         </div>
         <div class="guide-grid">
           <div class="guide-text">
             <ol>
-              <li><a href="https://notebook.google/" target="_blank" rel="noopener noreferrer">Gemini Notebook</a>（旧 NotebookLM）を開き、<strong>「新規作成」</strong> を押します（例：<code>ヒトコト_母</code>）。</li>
-              <li><strong>「ソースを追加 ＞ ウェブサイト」</strong> を選び、上の <code>source.html</code> の URL を貼り付けて追加します（または <a href="notebook/hitokoto_rules_source.md">hitokoto_rules_source.md</a> をアップロード）。</li>
+              <li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a> を開き、左メニューの <strong>「カスタマイズ ＞ スキル ＞ 作成」</strong>（旧UIの場合は「Gem を作成」）を開きます（スマホのみの場合はブラウザの「PC版サイト」表示で開いてください）。</li>
+              <li>名前を <code>hitokoto</code> とし、上のボタンでコピーした<strong>スキル本文</strong>をカスタム指示欄へ貼り付けて保存します（知識ファイルを追加できる場合は <code>scam_and_noise_checklist.md</code> も添付）。</li>
             </ol>
             <div class="alert-box tip">
-              💡 これだけでヒトコトの20文字1行ルール・判断保留ガード・詐欺DMチェックリストがノートブックに常駐します。
+              💡 PC から ZIP 形式で入れたい場合は、リポジトリ上で <code>python3 scripts/build_and_verify.py</code> を実行して生成される <code>dist/hitokoto.zip</code> をそのままアップロードできます。
             </div>
           </div>
           <div class="svg-frame">
-            <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gemini Notebookで新規ノートブックを作りウェブサイトソースを追加する図解">
+            <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geminiのスキル作成画面にSKILL.md本文を貼り付けて保存する図解">
               <rect x="0" y="0" width="420" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" />
               <rect x="14" y="14" width="392" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
-              <text x="26" y="37" font-size="11.5" font-weight="700" fill="#1e40af">📒 ノートブック名：ヒトコト_母</text>
+              <text x="26" y="37" font-size="11.5" font-weight="700" fill="#1e40af">💬 カスタマイズ ＞ スキル ＞ 作成（名前：hitokoto）</text>
               <rect x="14" y="64" width="392" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
-              <text x="28" y="88" font-size="11" font-weight="700" fill="#0f172a">① ソースを追加 ＞ ウェブサイト</text>
-              <rect x="28" y="100" width="364" height="30" rx="6" fill="#ffffff" stroke="#3b82f6" />
-              <text x="38" y="119" font-size="10" fill="#1e293b">https://takumayoshigai.github.io/hitokoto/notebook/source.html</text>
+              <text x="28" y="88" font-size="11" font-weight="700" fill="#0f172a">① コピーしたスキル本文を貼り付け</text>
+              <text x="28" y="112" font-size="10.5" fill="#475569">（事前情報欄は未記入のままでも安全に動きます）</text>
+              <text x="28" y="130" font-size="10.5" fill="#475569">② 保存を押せばすぐチャットから呼び出せます</text>
               <rect x="14" y="158" width="392" height="36" rx="8" fill="#f0fdfa" stroke="#99f6e4" />
-              <text x="28" y="180" font-size="11" font-weight="700" fill="#0f766e">✅ ルールソース登録完了（ドライブ検索待ちなし）</text>
+              <text x="28" y="180" font-size="11" font-weight="700" fill="#0f766e">✅ 完了！外部連携設定は一切不要です</text>
             </svg>
-            <div class="svg-caption">ルールURLをソースに1回追加するだけで準備完了</div>
+            <div class="svg-caption">本文を貼って保存するだけで完了（外部連携オフでOK）</div>
           </div>
         </div>
       </article>
@@ -864,16 +849,19 @@
       <!-- STEP 2 -->
       <article class="guide-step">
         <div class="guide-step-head">
-          <span class="who-tag">STEP 2｜背景情報の登録（約1分）</span>
-          <h3><code>家族プロフィール</code> を追加する（お試し時はサンプル04でOK）</h3>
+          <span class="who-tag family">STEP 2｜見守り者向けのスキル育成（最初は未記入のままでOK）</span>
+          <h3>事前情報欄に少しずつ書き足して、親御さん専用AIへ育てる</h3>
         </div>
         <div class="guide-text">
-          <ol>
-            <li><a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/family_profile_template.md" target="_blank" rel="noopener noreferrer">家族プロフィール雛形</a> をコピーして、かかりつけ病院・糖尿病薬や抗凝固薬の服用有無・非課税区分などを記入し、「ソースを追加 ＞ テキストを貼り付け」（または Google ドキュメントとして追加）で登録します。</li>
-            <li>まずは動作確認だけ試したい場合は、下の <a href="#samples-heading">サンプル 04（家族背景メモ）</a> をそのまま「テキストを貼り付け」で登録しても動きます。</li>
-          </ol>
+          <p style="margin:0 0 8px;font-size:14px;">
+            スキル本文の冒頭にある<strong>「2. 事前情報・カスタム設定」</strong>欄（または拡張用の <a href="skills/hitokoto/references/family_profile.md">family_profile.md</a>）には、見守り者が後から追記できる余白があります。未記入のまま使い始めて、チャットで分かったことだけを1行ずつコピペで増やせます。
+          </p>
+          <div class="copy-box">
+            <span class="copy-text">@hitokoto 家族レポート 母は糖尿病の薬は飲んでないよ。事前情報にまとめて</span>
+            <button class="copy-btn" type="button" data-copy="@hitokoto 家族レポート 母は糖尿病の薬は飲んでないよ。事前情報にまとめて">📋 コピー</button>
+          </div>
           <div class="alert-box warn">
-            <strong>⚠️ プライバシー注意：</strong> マイナンバー・暗証番号・パスワード・生年月日は記入しないでください。口座番号・カード番号・個人の電話番号等を書く場合は末尾4桁以外を <code>****</code> で伏せ字にします。
+            <strong>⚠️ プライバシー注意：</strong> 事前情報欄にはマイナンバー・暗証番号・パスワード・生年月日を記入しないでください。口座番号・カード番号・個人の電話番号等を書く場合は末尾4桁以外を <code>****</code> で伏せ字にします。
           </div>
         </div>
       </article>
@@ -881,59 +869,24 @@
       <!-- STEP 3 -->
       <article class="guide-step">
         <div class="guide-step-head">
-          <span class="who-tag family">STEP 3｜チャット設定 ＋ 家族共有（約2分）</span>
-          <h3>「チャットを設定」へカスタム指示を貼り、家族を「編集者」共有する</h3>
-        </div>
-        <div class="guide-grid">
-          <div class="guide-text">
-            <ol>
-              <li>ノートブック画面右上のチャット設定（調整アイコン）＞ <strong>「会話スタイルを定義」＞「カスタム」</strong> を開き、<a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/notebook/chat_custom_instruction.md" target="_blank" rel="noopener noreferrer">chat_custom_instruction.md</a> のプロンプト全文を貼り付けて保存します。</li>
-              <li>右上の <strong>「共有」</strong> ボタンから、見守る家族の Gmail アドレスを追加して権限を <strong>「編集者」</strong> に設定します（「リンクを知っている全員」は使わないでください）。</li>
-            </ol>
-          </div>
-          <div class="svg-frame">
-            <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="チャット設定にカスタム指示を貼り家族のGmailを編集者権限で共有する図解">
-              <rect x="0" y="0" width="420" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" />
-              <rect x="14" y="14" width="392" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
-              <text x="28" y="38" font-size="11" font-weight="700" fill="#0f172a">① 調整アイコン ＞ 会話スタイルを定義 ＞ カスタム</text>
-              <text x="28" y="60" font-size="10.5" fill="#475569">chat_custom_instruction.md のプロンプトを貼り付けて保存</text>
-              <rect x="14" y="98" width="392" height="96" rx="10" fill="#eff6ff" stroke="#bfdbfe" />
-              <text x="28" y="122" font-size="11" font-weight="700" fill="#1e40af">② 右上「共有」＞ 家族の Gmail を追加</text>
-              <rect x="28" y="134" width="248" height="30" rx="6" fill="#ffffff" stroke="#3b82f6" />
-              <text x="38" y="153" font-size="10.5" fill="#1e293b">family-example@gmail.com</text>
-              <rect x="284" y="134" width="108" height="30" rx="6" fill="#1d4ed8" />
-              <text x="306" y="153" font-size="10.5" font-weight="700" fill="#ffffff">編集者 ▼</text>
-            </svg>
-            <div class="svg-caption">カスタム指示を貼り、家族を「編集者」共有したら設定完了</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- STEP 4 -->
-      <article class="guide-step">
-        <div class="guide-step-head">
-          <span class="who-tag both">STEP 4｜ふだんの使い方（親側・家族側）</span>
-          <h3>書類写真をソースに追加して、1行で確認・家族でフォロー</h3>
+          <span class="who-tag both">STEP 3｜ふだんの使い方（親御さん・見守り者）</span>
+          <h3>親は写真を撮って送るだけ、見守り者は必要な時だけ裏レポート</h3>
         </div>
         <div class="grid-2">
           <div>
-            <p style="margin:0 0 8px;font-size:14px;"><strong>👵 親側（または代理で写真を上げる方）</strong></p>
+            <p style="margin:0 0 8px;font-size:14px;"><strong>👵 親御さん（ふだんの使い方）</strong></p>
             <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">
-              届いた書類の写真（JPEG/PNG）やPDFを「ソースを追加」で登録し、チャット欄で次を送るだけで20文字1行が返ります。
+              Gemini チャットで <code>@hitokoto</code>（環境により <code>/hitokoto</code>）を選び、書類の写真やテキストを送るだけで20文字以内の1行が数秒で返ります。<code>✋ 触らず待って・家族に紙を見せて</code> が出たら LINE 等で紙面の写真を家族へ送ります。
             </p>
-            <div class="copy-box">
-              <span class="copy-text">最新の書類を一言で</span>
-              <button class="copy-btn" type="button" data-copy="最新の書類を一言で">📋 コピー</button>
-            </div>
           </div>
           <div>
-            <p style="margin:0 0 8px;font-size:14px;"><strong>👨‍👩‍👧 家族側（見守り・確認・確定1行）</strong></p>
+            <p style="margin:0 0 8px;font-size:14px;"><strong>👨‍👩‍👧 見守り者（家族レポートで裏側を確認）</strong></p>
             <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">
-              共有ノートブックを開いて下のように聞くと、要確認一覧と確認1問が表示されます。チャットで答えるとLINE用の確定1行とプロフィール追記行が出力されます。
+              送られてきた写真と一緒に下のように送信すると、親へそのまま送れる確定1行と、裏レポート・育成メモが返ります。
             </p>
             <div class="copy-box">
-              <span class="copy-text">家族：要確認ある？</span>
-              <button class="copy-btn" type="button" data-copy="家族：要確認ある？">📋 コピー</button>
+              <span class="copy-text">@hitokoto 家族レポートも出して</span>
+              <button class="copy-btn" type="button" data-copy="@hitokoto 家族レポートも出して">📋 コピー</button>
             </div>
           </div>
         </div>
@@ -946,23 +899,23 @@
       <div class="grid-3">
         <div class="card">
           <h3>20文字1行の出力強制</h3>
-          <p>絵文字1個＋本文20文字以内を厳守し、前置き・挨拶・長文解説・複数の選択肢を親モード画面から排除します。</p>
+          <p>絵文字1個＋本文20文字以内を厳守し、前置き・挨拶・長文解説・複数の選択肢を本人画面から排除します。</p>
         </div>
         <div class="card">
-          <h3>背景不足・期限切れの判断保留</h3>
-          <p>服薬有無・免除区分・契約状況が未確認、または期限切れの書類は推測で即断せず判断保留へ切り替えます。</p>
+          <h3>未記入でも安全な判断保留</h3>
+          <p>事前情報欄が <code>（未記入）</code> のまま推測して即断せず、必ず <code>✋ 触らず待って・家族に紙を見せて</code> へ安全に倒します。</p>
         </div>
         <div class="card">
-          <h3>原本写真そのまま共有</h3>
-          <p>ソース登録した書類は原本画像・PDFのまま家族にも共有されるため、AI の読み間違いを家族側でいつでも目視確認できます。</p>
+          <h3>育成余白と一時情報の分離</h3>
+          <p>1回限りの支払済など一時情報は育成メモに混ぜず、今後も使える恒常情報だけを事前情報欄へコピペして育てられます。</p>
         </div>
         <div class="card">
-          <h3>1ノートで親子2モード切替</h3>
-          <p>普段の質問は親向け1行のみ、<code>家族：要確認ある？</code> 等では確認1問付きブリーフィングとプロフィール追記行を返します。</p>
+          <h3>外部連携なしのゼロ待機設計</h3>
+          <p>外部ドライブや別サービスを呼び出さないため、通信待ち・認証切れ・未共有ファイル探索のトラブルが起きません。</p>
         </div>
         <div class="card">
-          <h3>機微情報の非アップロード＆マスク</h3>
-          <p>マイナンバー・暗証番号記載書類のソース追加を禁止し、要約・プロフィール追記時は口座・カード番号等を末尾4桁以外 <code>****</code> 化します。</p>
+          <h3>機微情報の記録禁止＆部分マスク</h3>
+          <p>マイナンバー・暗証番号・パスワード・生年月日は記入・転記禁止とし、口座・カード番号等は末尾4桁以外を <code>****</code> 化します。</p>
         </div>
         <div class="card">
           <h3>間接プロンプトインジェクション対策</h3>
@@ -974,7 +927,7 @@
     <!-- Sample Texts -->
     <section id="samples-heading" aria-labelledby="samples-title">
       <h2 class="sec-title" id="samples-title">📄 個人情報を使わずに試せるサンプルテキスト（架空データ）</h2>
-      <p class="sec-desc">ご自宅の郵便物を撮影する前に、架空サンプルの「📋 本文をコピー」ボタンから <strong>Gemini Notebook の「テキストを貼り付け」ソース</strong>へ貼ってすぐ動作を試せます。</p>
+      <p class="sec-desc">ご自宅の郵便物を撮影する前に、架空サンプルの「📋 本文をコピー」ボタンから Gemini チャットの <code>@hitokoto</code> へ貼ってすぐ動作を試せます。</p>
       <div class="grid-2">
         <div class="card sample-card">
           <div>
@@ -1008,8 +961,8 @@
         </div>
         <div class="card sample-card">
           <div>
-            <h3>04. 家族背景メモ（初期プロフィール登録用）</h3>
-            <p>Gemini Notebook の初期プロフィール登録用メモ（非課税非該当・抗凝固薬なし・糖尿病薬のみ未確認）。</p>
+            <h3>04. 家族背景メモ（事前情報育成テスト用）</h3>
+            <p>スキル内の事前情報欄へ書き足すテスト用メモ（非課税非該当・抗凝固薬なし・糖尿病薬のみ未確認）。</p>
           </div>
           <div class="sample-actions">
             <button class="btn teal sm sample-copy-btn" type="button" data-src="samples/sample_04_family_memo.txt">📋 本文をコピーして試す</button>
@@ -1024,41 +977,41 @@
       <h2 class="sec-title" id="faq-heading">❓ よくある質問（FAQ）</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Q1. 無料版の Gemini Notebook でも使えますか？</summary>
-          <p>はい、無料プランでも利用できます。1ノートブックあたりソース 50 件の上限があるため、確認済みの古い広告チラシなどは定期的にソースから整理してください。</p>
+          <summary>Q1. なぜ Google ドライブ連携や Gemini Notebook 版をやめて単体スキルにしたのですか？</summary>
+          <p>外部サービスとの連携を入れると「接続待ちの遅延」「権限や共有設定の手間」「ツール固有の操作ステップ」が増え、親御さんにとって最も大切な「迷わず一瞬で1行だけ得る」体験が損なわれるためです。単体スキル＋LINE 等の普段の連絡に割り切ることで、待ち時間ゼロで動かせるようにしました。</p>
         </details>
         <details class="faq-item">
-          <summary>Q2. 親側のチャット画面の内容も、家族のアカウントから見られますか？</summary>
-          <p>いいえ。Gemini Notebook の仕様上、チャット履歴はユーザーごとの個人専用（非共有）です。そのため、書類の写真・PDFは必ず<strong>「ソースを追加」</strong>から登録して共有し、家族側は「<code>家族：要確認ある？</code>」でノートブック内の全ソースから状況を把握する運用にします。</p>
+          <summary>Q2. スキル内の「事前情報・カスタム設定」が未記入のままでも使えますか？</summary>
+          <p>はい、すべて <code>（未記入）</code> のままで安全に動作します。未記入の項目（服薬状況や税区分など）が判定に関わる場合、AI は絶対に推測で即断せず <code>✋ 触らず待って・家族に紙を見せて</code> と判断保留にします。</p>
         </details>
         <details class="faq-item">
-          <summary>Q3. 家族が回答したあと、<code>家族プロフィール</code> は自動で書き換わりますか？</summary>
-          <p>いいえ。AI からソースを自動で直接編集することはできないため、家族モードが提示する追記用テキストを<strong>「メモに保存」→「ソースに変換」</strong>するか、Google ドキュメント版の <code>家族プロフィール</code> 末尾へ追記してください（Google ドキュメントをソースにしておけばドライブ側の更新をノートブックへ同期できます）。</p>
+          <summary>Q3. 見守り者がスキルを育てるにはどうすればよいですか？</summary>
+          <p>親御さんとのやり取りで分かった恒常情報（例：「糖尿病の薬は飲んでいない」「住民税非課税には該当しない」）を、スキル編集画面の「2. 事前情報・カスタム設定」欄（一番下の「自由メモ・追記欄」でもOK）へ 1 行ずつ書き足して保存するだけです。チャットで <code>@hitokoto 事前情報にまとめて</code> と送るとコピペ用の1行も自動生成できます。</p>
         </details>
         <details class="faq-item">
-          <summary>Q4. 親御さんが「ソース追加 → チャット質問」の2手順を操作できるか心配です。</summary>
-          <p>親御さんのスマホ操作が難しい場合は、紙面の写真をこれまで通り LINE 等で送ってもらい、ご家族がノートブックへ代理でソース登録して確定1行だけを返す運用にすると親御さん側の操作負担をゼロにできます。</p>
+          <summary>Q4. スマホしかありませんが登録できますか？</summary>
+          <p>はい。スマホのブラウザ（Chrome / Safari）を「PC版サイト」表示に切り替えて <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> を開き、「カスタマイズ ＞ スキル ＞ 作成」（または「Gem を作成」）へこのページからコピーした本文を貼り付ければ登録できます。</p>
         </details>
         <details class="faq-item">
-          <summary>Q5. 回答の末尾に <code>[1]</code> のような数字が付くことがあります。</summary>
-          <p>Gemini Notebook がどのソースを参照したかを示す自動引用バッジです。本文の 20 文字 1 行ルール自体は維持されるためそのままお使いいただけます。</p>
+          <summary>Q5. 家族への共有や全件ログはどうなりますか？</summary>
+          <p>外部クラウドへの自動保存は行いません。親御さんは判断保留（<code>✋</code>）や詐欺判定（<code>🗑️</code>）が出た書類だけを普段お使いの LINE 等で家族へ写真送信するシンプルな運用になります。</p>
         </details>
         <details class="faq-item">
-          <summary>Q6. 以前の Gemini Skills（ZIP）＋ Google ドライブ連携版はどこにありますか？</summary>
-          <p>Google ドライブ接続の待機時間・停止課題を回避するため、現在の <code>main</code> ブランチは Gemini Notebook 専用構成へ一本化しています。旧 Gemini Skills 版（<code>v1.5.1</code>）はリポジトリの <code>archive/gemini-skills</code> ブランチに保管しています。</p>
+          <summary>Q6. 以前の Google ドライブ連携版や Gemini Notebook 版はどこにありますか？</summary>
+          <p>現在の <code>main</code> ブランチは連携なしの単体シンプル版へ一本化しています。旧 Google ドライブ連携版（<code>v1.5.1</code>）は <code>archive/gemini-skills</code> ブランチ、旧 Gemini Notebook 版は <code>archive/gemini-notebook</code> ブランチに保管しています。</p>
         </details>
       </div>
     </section>
 
     <footer>
-      <p>※ 本ツールおよびルールソースは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。</p>
+      <p>※ 本スキルは書類の内容整理および家族間の見守り補助を目的としたものであり、医療・服薬・行政手続き・金銭・法務に関する最終判断は、必ずご本人・ご家族および医療機関・自治体等の公式窓口へご確認ください。</p>
       <p>※ 掲載しているサンプルテキスト内の自治体名・医療機関名・事業者名・氏名・住所・電話番号・口座番号はすべて動作確認用の架空データです。</p>
       <p>
         <a href="https://github.com/TakumaYoshigai/hitokoto" target="_blank" rel="noopener noreferrer">GitHub: TakumaYoshigai/hitokoto</a>
         ｜
-        <a href="notebook/source.html">ルールソース (HTML)</a>
+        <a href="skills/hitokoto/SKILL.md">SKILL.md</a>
         ｜
-        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/gemini_notebook_guide.md" target="_blank" rel="noopener noreferrer">導入・検証ガイド</a>
+        <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/docs/hitokoto_guide.md" target="_blank" rel="noopener noreferrer">導入・育成ガイド</a>
         ｜
         <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
       </p>
@@ -1125,19 +1078,23 @@
         });
       });
 
-      // Sample TXT fetch & copy buttons
+      // Sample TXT / SKILL.md fetch & copy buttons
       document.querySelectorAll('.sample-copy-btn').forEach(function (btn) {
         var original = btn.textContent;
         btn.addEventListener('click', function () {
           var src = btn.getAttribute('data-src');
           if (!src) { return; }
+          var stripFm = btn.getAttribute('data-strip-frontmatter') === 'true';
           fetch(src).then(function (res) {
             if (!res.ok) { throw new Error('fetch failed'); }
             return res.text();
           }).then(function (txt) {
+            if (stripFm) {
+              txt = txt.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+            }
             return copyTextWithFallback(txt);
           }).then(function () {
-            flashButton(btn, '✅ 本文をコピーしました', original);
+            flashButton(btn, '✅ コピーしました', original);
           }).catch(function () {
             window.open(src, '_blank', 'noopener,noreferrer');
           });
