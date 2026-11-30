@@ -723,7 +723,7 @@
           </div>
         </div>
         <div class="panel-footer">
-          <span>約800字の役所通知・3コース表・免除条件※1〜※6・マイナ広報を1行へ凝縮</span>
+          <span>約1,800字の役所通知・3コース表・免除条件※1〜※6・マイナ広報を1行へ凝縮</span>
           <a class="btn sm" href="samples/sample_01_city_notice.txt">サンプルテキストを開く →</a>
         </div>
       </div>
@@ -839,7 +839,7 @@
               <li>同様に、ご家族側の Gemini アカウントにも <code>hitokoto-family.zip</code> を登録します。</li>
             </ol>
             <div class="alert-box warn">
-              <strong>⚠️ 登録後に必ず（親側・家族側とも）：</strong>それぞれの Gemini で <strong>「設定 ＞ アプリ」</strong>（旧「拡張機能」など表示名は環境により異なり、スマホアプリの設定から確認できる場合もあります）を開き、<strong>Google Workspace（Google ドライブ）連携</strong>と<strong>「Gemini アプリ アクティビティ」</strong>をオンにしてください（初回にアクセス許可が出たら「許可」を押します）。オフのままだと1行判定だけになり、ドライブへの記録・家族との連携・<code>@hitokoto 初期設定</code> での固定2ファイル作成や記録の追記が動きません。
+              <strong>⚠️ 登録後に必ず（親側・家族側とも）：</strong>それぞれの Gemini で <strong>「設定 ＞ アプリ」</strong>（旧「拡張機能」など表示名は環境により異なり、スマホアプリの設定から確認できる場合もあります）を開き、<strong>Google Workspace（Google ドライブ）連携</strong>と<strong>「Gemini アプリ アクティビティ」</strong>をオンにしてください（初回にアクセス許可が出たら「許可」を押します）。オフのままだと1行判定だけになり、ドライブからのプロフィール参照や記録の追記・家族との連携が動きません。
             </div>
             <details class="fold">
               <summary>▶ メニューに「スキル」が見当たらない場合（旧UI「Gem を作成」での登録）</summary>
@@ -859,9 +859,19 @@
                   <li>Gemini アプリではなく、スマホのブラウザ（Android は Chrome、iPhone は Safari または Chrome）で <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">https://gemini.google.com/</a> を開きます（アプリが自動で起動する場合は、リンクを長押しして「新しいタブで開く」を選ぶか、アドレスバーへ直接入力してください）。</li>
                   <li>ブラウザを <strong>PC版サイト表示</strong> に切り替えて再読み込みします（Android Chrome：右上「⋮」→「PC版サイト」／iPhone Safari：「ぁあ」または「AA」→「デスクトップ用Webサイトを表示」／iPhone Chrome：「…」→「PC版サイトを見る」）。</li>
                   <li>ログイン中のアカウントを確認し、<strong>「カスタマイズ ＞ スキル ＞ 作成」</strong>（またはアップロード／インポート）からダウンロードした ZIP を選択します（Android は「ダウンロード」、iPhone は「ファイル」アプリ内。<strong>ZIP 自体はタップしないでください</strong>。iPhone ではタップすると解凍されてしまいます）。</li>
-                  <li>ZIP を選べない場合やボタンが出ない場合は、手動作成に切り替えます。GitHub で <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">hitokoto/SKILL.md</a>（家族側は <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">hitokoto-family/SKILL.md</a>）を開き、「Raw」表示で全選択・コピーして「カスタム指示」へ貼り付けます。</li>
+                  <li>ZIP を選べない場合やボタンが出ない場合は、手動作成に切り替えます。GitHub で <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto/SKILL.md</a>（家族側は <a href="https://github.com/TakumaYoshigai/hitokoto/blob/main/skills/hitokoto-family/SKILL.md" target="_blank" rel="noopener noreferrer">skills/hitokoto-family/SKILL.md</a>）を開き、「Raw」表示で先頭の YAML（<code>---</code> 〜 <code>---</code>）を除いた本文をコピーして「カスタム指示」へ貼り付けます（可能であれば <code>references/</code> 内のファイルも添付してください）。</li>
                   <li>登録後はスマホの Gemini アプリへ戻り、入力欄で <code>@hitokoto</code>（家族側は <code>@hitokoto-family</code>、環境により <code>/</code>）が候補に出るか確認します（出ない場合はアプリを再起動してください）。</li>
                 </ol>
+              </div>
+            </details>
+            <details class="fold">
+              <summary>▶ さらにラクな最新機能：スキル共有 ＆ 家族プロフィールのリアルタイム同期（段階展開中）</summary>
+              <div class="fold-body">
+                Google が 2026 年 11 月から個人アカウントを含め順次展開している Web 版 Gemini（<code>gemini.google.com</code>）の最新機能に対応しているアカウントでは、さらにラクに導入・運用できます（まだ機能が来ていないアカウントでも、STEP 2 以降の従来手順でそのまま動作します）。
+                <ul>
+                  <li><strong>スキル共有（家族が PC で入れて親へ送る）</strong>：ご家族が PC の Web 版「スキル」画面から <code>hitokoto.zip</code> を取り込み、親御さんの Google アカウントへ「閲覧者」で直接共有できます（管理・共有 UI は Web 版のみ。親御さんはメール通知から追加するだけです。※ドライブのファイル共有は別途 STEP 2 の設定が必要です）。</li>
+                  <li><strong>Google ドライブ資料の直接添付（リアルタイム同期）</strong>：Web 版のスキル編集画面で Google ドライブ上の <code>家族プロフィール_[呼び名]</code> を参照ファイルとして直接添付しておくと、常に最新版がリアルタイム同期され、検索待ちなしで背景を参照できます（上限 100 MB／スキル）。</li>
+                </ul>
               </div>
             </details>
           </div>
@@ -900,23 +910,23 @@
       <article class="guide-step">
         <div class="guide-step-head">
           <span class="who-tag">STEP 2｜親側アカウントで実施（約2分）</span>
-          <h3>初期設定で固定2ファイルを作り、共有フォルダへ移動して共有する</h3>
+          <h3>テンプレートを出力し、共有フォルダと固定2ファイルを作成して共有する</h3>
         </div>
         <div class="guide-grid">
           <div class="guide-text">
             <ol>
-              <li>親側の Gemini チャットを開き、下のコマンドをそのままコピーして送信します（1人だけ見守る場合は <code>母</code> の部分を <code>そのまま</code> に変更。環境・UI によっては <code>@</code> の代わりに <code>/</code> で呼び出す場合があります）。</li>
+              <li>親側（または設定代行するご家族）の Gemini チャットを開き、下のコマンドをそのままコピーして送信します（1人だけ見守る場合は <code>母</code> の部分を <code>そのまま</code> に変更。環境・UI によっては <code>@</code> の代わりに <code>/</code> で呼び出す場合があります）。</li>
             </ol>
             <div class="copy-box">
-              <span class="copy-text">@hitokoto 初期設定 母</span>
-              <button class="copy-btn" type="button" data-copy="@hitokoto 初期設定 母">📋 コピー</button>
+              <span class="copy-text">@hitokoto テンプレート 母</span>
+              <button class="copy-btn" type="button" data-copy="@hitokoto テンプレート 母">📋 コピー</button>
             </div>
             <ol start="2">
-              <li>マイドライブ直下に <code>家族プロフィール_母</code> と <code>ヒトコト記録_母</code> の2ファイルが作成され、ファイル名（取得できた場合は URL）が表示されます。</li>
-              <li>Google ドライブで <code>ヒトコト_家族共有_母</code>（1人だけ見守る場合は <code>ヒトコト_家族共有</code>）フォルダを手動で作成し、この2つのファイルをフォルダへ移動したうえで、「共有」から家族の Gmail アドレスを指定して <strong>「編集者」権限</strong> で共有します。</li>
+              <li>Google ドライブには接続せず、即座に <code>家族プロフィール_母</code> と <code>ヒトコト記録_母</code> の<strong>コピペ用テンプレート全文と手順</strong>が表示されます（<code>@hitokoto @Google ドライブ 設定確認</code> を実行しても、未作成時は同じテンプレートが出力されます）。</li>
+              <li>親側の Google ドライブで <code>ヒトコト_家族共有_母</code>（1人だけ見守る場合は <code>ヒトコト_家族共有</code>）フォルダと、その中に上記2つの Google ドキュメントを手動で作成してテンプレートを貼り付け、「共有」から家族の Gmail アドレスを指定して <strong>「編集者」権限</strong> で共有します。</li>
             </ol>
             <div class="alert-box warn">
-              <strong>⚠️ ここがポイント：</strong>「リンクを知っている全員」ではなく、必ず<strong>ご家族の Gmail アドレスを指定 ＋ 編集者</strong>で共有してください（一度2ファイルを移動・共有すれば、以降は追記が自動で家族へ共有されます）。
+              <strong>⚠️ ここがポイント：</strong>「リンクを知っている全員」ではなく、必ず<strong>ご家族の Gmail アドレスを指定 ＋ 編集者</strong>で共有してください（一度2ファイルを作成・共有すれば、以降は追記が自動で家族へ共有されます）。
             </div>
           </div>
           <div class="svg-frame">
@@ -947,20 +957,20 @@
       <article class="guide-step">
         <div class="guide-step-head">
           <span class="who-tag family">STEP 3｜家族側アカウントで実施（約1分）</span>
-          <h3>ドライブでショートカットを追加し、接続テストを確認する</h3>
+          <h3>ドライブでショートカットを追加し、設定確認を行う</h3>
         </div>
         <div class="guide-grid">
           <div class="guide-text">
             <ol>
               <li>家族側の Google ドライブを開き、左メニューの <strong>「共有アイテム」</strong> から <code>ヒトコト_家族共有_母</code> を1度開きます。</li>
               <li>フォルダを右クリックし、<strong>「整理 ＞ ショートカットを追加」</strong> で自分の「マイドライブ」へ配置します（これで Gemini スキルから安定して見つかります）。</li>
-              <li>家族側の Gemini 設定で <strong>「Google Workspace 連携」</strong> と <strong>「Gemini アプリ アクティビティ」</strong> がオンになっていることを確認し、チャットで次を実行します。</li>
+              <li>家族側の Gemini 設定で <strong>「Google Workspace 連携」</strong> と <strong>「Gemini アプリ アクティビティ」</strong> がオンになっていることを確認し、チャットで次を実行します（<code>@Google ドライブ</code> を同時に添えると安定して検索できます）。</li>
             </ol>
             <div class="copy-box">
-              <span class="copy-text">@hitokoto-family 接続テスト</span>
-              <button class="copy-btn" type="button" data-copy="@hitokoto-family 接続テスト">📋 コピー</button>
+              <span class="copy-text">@hitokoto-family @Google ドライブ 設定確認</span>
+              <button class="copy-btn" type="button" data-copy="@hitokoto-family @Google ドライブ 設定確認">📋 コピー</button>
             </div>
-            <p style="margin:6px 0 0;font-size:13.5px;color:#0f766e;font-weight:700;">→ 画面に「✅ 接続OK」と表示されればセットアップ完了です！</p>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#0f766e;font-weight:700;">→ 画面に「✅ 設定OK」と表示されればセットアップ完了です！</p>
           </div>
           <div class="svg-frame">
             <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="家族側ドライブの共有アイテムからマイドライブへショートカットを追加する図解">
@@ -983,7 +993,7 @@
 
               <rect x="142" y="160" width="260" height="54" rx="8" fill="#0f172a" />
               <text x="154" y="182" font-size="10.5" fill="#cbd5e1">③ 家族側 Gemini で実行：</text>
-              <text x="154" y="202" font-size="11.5" font-weight="700" fill="#5eead4">@hitokoto-family 接続テスト → ✅ 接続OK</text>
+              <text x="148" y="202" font-size="10.5" font-weight="700" fill="#5eead4">@hitokoto-family @Google ドライブ 設定確認 → ✅</text>
             </svg>
             <div class="svg-caption">共有アイテムからマイドライブへショートカットを置くことで安定連携</div>
           </div>
@@ -1017,7 +1027,7 @@
               <button class="copy-btn" type="button" data-copy="@hitokoto-family 要確認ある？">📋 コピー</button>
             </div>
             <div class="alert-box tip">
-              💡 もしスマホ操作が苦手な親御さんの場合は、先に家族側で <code>@hitokoto-family 母を新規登録</code> を実行して固定2ファイルを作り、共有フォルダ <code>ヒトコト_家族共有_母</code> へ移動して親御さんへ共有する「逆共有」も使えます（この場合は親御さん側のドライブでも「共有アイテム」からマイドライブへショートカットを追加してください）。
+              💡 もしスマホ操作が苦手な親御さんの場合は、先に家族側で <code>@hitokoto-family テンプレート 母</code>（または <code>@hitokoto-family 母を新規登録</code>）を実行してテンプレートを出力し、家族側ドライブで共有フォルダ <code>ヒトコト_家族共有_母</code> と固定2ファイルを手動作成して親御さんへ共有する「逆共有」も使えます（この場合は親御さん側のドライブでも「共有アイテム」からマイドライブへショートカットを追加してください）。
             </div>
           </div>
         </div>
@@ -1120,8 +1130,8 @@
           <p>アカウントの段階的な提供状況により、旧UIの「Gem を作成」のみ表示されている場合があります。その場合も STEP 1 の折りたたみ内にある手順で <code>SKILL.md</code> の本文と参照ファイルを「カスタム指示」へ登録すれば同じ動作になります。</p>
         </details>
         <details class="faq-item">
-          <summary>Q4. <code>@hitokoto-family 接続テスト</code> で親フォルダが見つかりません。</summary>
-          <p>① 親側で「リンク共有」ではなく家族の Gmail アドレス指定＋「編集者」権限で共有されているか、② 家族側 Google ドライブの「共有アイテム」から親フォルダを1度開き「整理 ＞ ショートカットを追加」でマイドライブに置いたか、③ Gemini 設定で「Google Workspace 連携」と「Gemini アプリ アクティビティ」がオンになっているか、の3点をご確認ください。また、接続や初期設定がうまく進まないときは、チャットで <code>@hitokoto 診断</code>（家族側は <code>@hitokoto-family 診断</code>）を実行すると、読み取り専用の診断ログで原因を切り分けられます。</p>
+          <summary>Q4. <code>@hitokoto-family @Google ドライブ 設定確認</code> でファイルが見つからない／接続中のまま止まります。</summary>
+          <p>① チャット入力時に <code>@Google ドライブ</code> を同時メンションしているか、② 親側で「リンク共有」ではなく家族の Gmail アドレス指定＋「編集者」権限で共有されているか、③ 家族側 Google ドライブの「共有アイテム」から親フォルダを1度開き「整理 ＞ ショートカットを追加」でマイドライブに置いたか、④ Gemini 設定で「Google Workspace 連携」と「Gemini アプリ アクティビティ」の両方がオンになっているか、をご確認ください。切り分けたいときは <code>@hitokoto @Google ドライブ 設定確認</code>（家族側は <code>@hitokoto-family @Google ドライブ 設定確認</code>）を実行すると、読み取り専用の確認ログ（未作成時はテンプレート全文つき）で確認できます。</p>
         </details>
         <details class="faq-item">
           <summary>Q5. Google ドライブ連携を使わずに単体でも試せますか？</summary>

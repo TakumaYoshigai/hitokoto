@@ -14,7 +14,7 @@
 
 | 書類の例 | 通常のAI（足し算） | ヒトコト `@hitokoto`（引き算） | 裏側の見守り動作 |
 | :--- | :--- | :--- | :--- |
-| **役所の健診・納付通知**<br>（約800字・条例・3コース表・免除条件※1〜※6） | 長文の制度解説・コース比較・免除要件の箇条書きがズラッと返る | `💰 12/25までに3千円振込`<br>（※背景未確認時は判断保留） | 共有済みの固定台帳 `ヒトコト記録` 末尾へ静かに `【ログ】` を追記（本人画面に通知なし） |
+| **役所の健診・納付通知**<br>（約1,800字・条例・3コース表・免除条件※1〜※6） | 長文の制度解説・コース比較・免除要件の箇条書きがズラッと返る | `💰 12/25までに3千円振込`<br>（※背景未確認時は判断保留） | 共有済みの固定台帳 `ヒトコト記録` 末尾へ静かに `【ログ】` を追記（本人画面に通知なし） |
 | **怪しい高額勧誘DM**<br>（赤帯の煽り・極小文字に月額12,800円×6回の定期購入罠） | 注意喚起と契約条件の解説が長文で返り、かえって判断に疲れる | `🗑️ 電話せずゴミ箱へ・家族共有済` | 家族向けに罠の詳細をまとめた `【要確認】` メモを起票 |
 | **病院の外来予約票**<br>（専門薬剤名・絶食注意・駐車場・精算機手順） | 検査前の食事・服薬分岐や院内手順の長い説明が並ぶ | 初回：`✋ 触らず家族へ連絡・メモ共有済`<br>回答後：`🏥 火曜10時 保険証もつ` | 「確認したい1問」付き `【要確認】` 起票 → 家族の回答でプロフィール自動育成 |
 
@@ -76,16 +76,16 @@ flowchart TD
    * [GitHub Releases](https://github.com/TakumaYoshigai/hitokoto/releases/latest) から親側 [hitokoto.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto.zip) と家族側 [hitokoto-family.zip](https://github.com/TakumaYoshigai/hitokoto/releases/latest/download/hitokoto-family.zip) をダウンロードし、[docs/gemini_skill_guide.md](docs/gemini_skill_guide.md) の手順に従って Gemini の「カスタマイズ ＞ スキル」へアップロードします。
    * スマホしかない場合は、ブラウザで `gemini.google.com` を「PC版サイト」表示にして登録できます（[導入ガイド](docs/gemini_skill_guide.md) の「方法C」参照）。
    * **Google ドライブ連携をオンにする**：親側・家族側の両方の Gemini で「設定 ＞ アプリ」（表示名は環境により異なります）から Google Workspace（Google ドライブ）連携と「Gemini アプリ アクティビティ」をオンにします（オフのままだと1行判定のみで、ドライブへの記録や家族連携は動きません）。
-2. **初期設定で固定2ファイルを作り、共有フォルダへ入れて共有する**
-   * 親側の Gemini チャットで **`@hitokoto 初期設定 母`**（1人運用なら `そのまま`）を実行すると、マイドライブ直下に `家族プロフィール_母` と `ヒトコト記録_母` の2ファイルが作成され、ファイル名（取得できた場合は URL）が表示されます。（※お使いの環境・UI によっては `@` の代わりに `/`（`/hitokoto`・`/hitokoto-family`）で呼び出す場合があります。）
-   * Google ドライブで **`ヒトコト_家族共有_母`** フォルダを手動作成してこの2ファイルを移動したうえで、家族の Gmail アドレスを指定して **「編集者」権限** で共有します（一度移動・共有すれば、次からは追記されるだけで自動共有されます）。
-3. **家族側でショートカット追加 ＆ 接続テスト**
+2. **テンプレートを出力し、共有フォルダと固定2ファイルを手動作成して共有する**
+   * 親側の Gemini チャットで **`@hitokoto テンプレート 母`**（1人運用なら `そのまま`）を実行すると、Google ドライブへ接続せず即座にコピペ用テンプレート全文（`家族プロフィール_母` と `ヒトコト記録_母`）と手順が表示されます（`@hitokoto @Google ドライブ 設定確認` を実行しても、未作成時は同じテンプレート一式が出力されます。※お使いの環境・UI によっては `@` の代わりに `/` で呼び出す場合があります）。
+   * Google ドライブで **`ヒトコト_家族共有_母`** フォルダと上記2つの Google ドキュメントを手動作成してテンプレートを貼り付け、フォルダを家族の Gmail アドレス指定＋ **「編集者」権限** で共有します（一度作成・共有すれば、次からは追記されるだけで自動共有されます）。
+3. **家族側でショートカット追加 ＆ 設定確認**
    * 家族側の Google ドライブ「共有アイテム」から親フォルダを1度開き、**「整理 ＞ ショートカットを追加」** でマイドライブへ配置します。
-   * 家族側の Gemini チャットで **`@hitokoto-family 接続テスト`** を実行し、`✅ 接続OK` を確認します。
+   * 家族側の Gemini チャットで **`@hitokoto-family @Google ドライブ 設定確認`**（`@Google ドライブ` を同時メンションすると安定接続します）を実行し、`✅ 設定OK` を確認します。
 4. **サンプルテキストで動作確認する**
    * `samples/` 配下の架空テキストサンプル（[役所通知](samples/sample_01_city_notice.txt)・[怪しいDM](samples/sample_02_scam_dm.txt)・[病院の予約票](samples/sample_03_hospital_slip.txt)・[家族背景メモ](samples/sample_04_family_memo.txt)）をコピーしてチャットへ貼るだけで、`@hitokoto` と `@hitokoto-family` の動作をすぐ試せます（[Web配布・体験ページ](https://takumayoshigai.github.io/hitokoto/) からも確認できます）。
 
-> **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
+> **動作環境について**：無料版・有料版いずれの Gemini でも利用でき、Google Workspace 連携がオフの環境でも単体の1行判定（安全フォールバック）として動作します。また、スキル共有や Google ドライブ資料の直接添付（リアルタイム同期・2026年11月より個人アカウント含め Web 版へ順次展開中）に対応したアカウントでは、親側へのスキル配布や `家族プロフィール` の直接参照も併用できます（詳細は [導入・活用ガイド](docs/gemini_skill_guide.md) を参照）。
 
 ---
 
@@ -106,10 +106,10 @@ flowchart TD
 * [LICENSE](LICENSE) ― MIT ライセンス全文
 * [docs/gemini_skill_guide.md](docs/gemini_skill_guide.md) ― スキルの導入手順 ＆ 2スキル連携・運用ガイド
 * [GitHub Releases（配布用 ZIP）](https://github.com/TakumaYoshigai/hitokoto/releases/latest) ― `hitokoto.zip` / `hitokoto-family.zip` を自動ビルド・配布（ローカル生成時は `build_and_verify.py` / `.ps1` を使用）
-* [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) ― 親側『ヒトコト』スキル本体定義（20文字以内ルール＋固定台帳 `ヒトコト記録` への `【ログ】`/`【要確認】` 追記記録＋セットアップモード）
+* [skills/hitokoto/SKILL.md](skills/hitokoto/SKILL.md) ― 親側『ヒトコト』スキル本体定義（20文字以内ルール＋固定台帳 `ヒトコト記録` への `【ログ】`/`【要確認】` 追記記録＋設定確認・テンプレート出力モード）
 * [skills/hitokoto/references/scam_and_noise_checklist.md](skills/hitokoto/references/scam_and_noise_checklist.md) ― スキル同梱の詐欺DM・判断保留・視覚ノイズ判定チェックリスト
 * [skills/hitokoto/references/family_context_template.md](skills/hitokoto/references/family_context_template.md) ― 家族プロフィール（背景メモ）テンプレート
-* [skills/hitokoto-family/SKILL.md](skills/hitokoto-family/SKILL.md) ― 家族側『ヒトコト・ファミリー』スキル本体定義（複数人横断要約＋取り違え防止ガード＋プロフィール自動育成＋接続テスト）
+* [skills/hitokoto-family/SKILL.md](skills/hitokoto-family/SKILL.md) ― 家族側『ヒトコト・ファミリー』スキル本体定義（複数人横断要約＋取り違え防止ガード＋プロフィール自動育成＋設定確認）
 * [skills/hitokoto-family/references/family_context_template.md](skills/hitokoto-family/references/family_context_template.md) ― 家族側スキル同梱の家族プロフィールテンプレート
 * [samples/sample_01_city_notice.txt](samples/sample_01_city_notice.txt) ― 架空の自治体 健診・振込通知（テキスト）
 * [samples/sample_02_scam_dm.txt](samples/sample_02_scam_dm.txt) ― 架空の怪しい高額勧誘DM（テキスト）
